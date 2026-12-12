@@ -8,6 +8,7 @@
 
 | ID | Titre | Intent | Auteur | Date | Verdict | Statut |
 |----|-------|--------|--------|------|---------|--------|
+| RESEARCH-042 | État de l'art de la plateforme agentique — ce qu'il permet et exige pour la 2.0 | INTENT-040 | Steeve Evers | 2026-12-12 | CONDITIONAL GO (proposé par l'agent) | à trancher par l'auteur |
 | RESEARCH-040 | Aligner /sdd gate et /sdd context sur la doctrine v1.9 | INTENT-033 | Steeve Evers | 2026-09-25 | GO (auteur) → CONDITIONAL GO (machine : 2 risques à traiter en SPEC) | go |
 | RESEARCH-041 | Synchroniser la doctrine livrée par le package sur le Drive | INTENT-034 | Steeve Evers | 2026-09-25 | GO (auteur) → CONDITIONAL GO (machine : 3 risques à traiter en SPEC) | go |
 | RESEARCH-039 | Archivage automatique des FACTs résolus | INTENT-029 | Steeve Evers | 2026-06-29 | GO 95 % | go |

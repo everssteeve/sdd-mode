@@ -62,3 +62,4 @@ Chaque Intent Statement possède un champ `status:` dans son frontmatter :
 | INTENT-037 | Refondre le dashboard — une vision globale et un onglet par rôle, avec un design system moderne | Steeve Evers | 2026-11-15 | SPEC-037-1/2 ready | active |
 | INTENT-038 | Retrouver dans le dashboard les métriques qu'expose AIAD | Steeve Evers | 2026-11-15 | SPEC-038-1/2 ready | active |
 | INTENT-039 | AIAD et SDD Mode 2.0 — de l'outil de recherche à l'outil utilisable en production | Steeve Evers | 2026-11-17 | SPEC-039-1/2/3/4 draft | active |
+| INTENT-040 | AIAD, SDD Mode et le site en 2.0 à l'état de l'art — des intentions de plus grande ambition, et un outil pour le Product Engineer | Steeve Evers | 2026-12-12 | SPEC-040-1/2/3/4/5 draft | active |
