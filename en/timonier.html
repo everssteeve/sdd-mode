@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timonier: the Product Engineer's tool for steering agents | AIAD</title>
+<meta name="description" content="Timonier is the tool that equips the AIAD approach. Its first step arrives with aiad-sdd 2.0 and works in Kilo Code, OpenCode and Claude Code without modifying them. The later steps are proposals. What exists, what is proposed, and why we are not starting from a fork.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Timonier: the Product Engineer's tool for steering agents | AIAD">
+<meta property="og:description" content="Timonier is the tool that equips the AIAD approach. Its first step arrives with aiad-sdd 2.0 and works in Kilo Code, OpenCode and Claude Code without modifying them. The later steps are proposals. What exists, what is proposed, and why we are not starting from a fork.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.aiad.ovh/en/timonier.html">
+<link rel="canonical" href="https://www.aiad.ovh/en/timonier.html">
+<link rel="alternate" hreflang="fr" href="../fr/timonier.html">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1d24'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f6f3ec' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23d9482b'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Skip to content</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/><path d="M16 2.5v8.3M16 21.2v8.3M2.5 16h8.3M21.2 16h8.3M6.5 6.5l5.8 5.8M19.7 19.7l5.8 5.8M25.5 6.5l-5.8 5.8M12.3 19.7l-5.8 5.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="brand-name">AIAD<span class="tag">Method · SDD Mode · Timonier</span></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-principal">Menu</button>
+    <nav class="site-nav" id="nav-principal" aria-label="Main navigation">
+      <ul>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">Method</button>
+          <ul class="submenu">
+            <li><a href="method.html">The AIAD method</a></li>
+            <li><a href="big-picture.html">Big Picture</a></li>
+            <li><a href="values.html">Values and pillars</a></li>
+            <li><a href="team/responsibilities.html">The 5 responsibilities</a></li>
+            <li><a href="team/rituals.html">Loops and rituals</a></li>
+            <li><a href="concepts/human-authorship.html">Human Authorship</a></li>
+            <li><a href="concepts/agent-autonomy.html">Agent autonomy</a></li>
+            <li><a href="metrics.html">Metrics</a></li>
+          </ul>
+        </li>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">SDD Mode</button>
+          <ul class="submenu">
+            <li><a href="sdd-mode.html">The framework in 2.0</a></li>
+            <li><a href="concepts/intent-statement.html">1. Intent Statement</a></li>
+            <li><a href="concepts/research.html">2. Research</a></li>
+            <li><a href="concepts/spec.html">3. SPEC</a></li>
+            <li><a href="concepts/execution-gate.html">4. Execution Gate</a></li>
+            <li><a href="concepts/execution.html">5. Execution</a></li>
+            <li><a href="concepts/validation.html">6. Validation</a></li>
+            <li><a href="concepts/drift-lock.html">7. Drift Lock</a></li>
+            <li><a href="concepts/mission.html">Missions <span class="nav-new">new</span></a></li>
+            <li><a href="concepts/evidence.html">Evidence file <span class="nav-new">new</span></a></li>
+            <li><a href="concepts/traceability.html">Traceability</a></li>
+            <li><a href="concepts/jnsp.html">JNSP</a></li>
+            <li><a href="concepts/context-budget.html">Context budget</a></li>
+            <li><a href="artifacts.html">The artifacts</a></li>
+          </ul>
+        </li>
+        <li><a href="timonier.html" aria-current="page">Timonier <span class="nav-new">new</span></a></li>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">Regulatory</button>
+          <ul class="submenu">
+            <li><a href="regulatory/finance.html">Banking and finance <span class="nav-new">new</span></a></li>
+            <li><a href="governance/index.html">Governance guides</a></li>
+          </ul>
+        </li>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">Reference</button>
+          <ul class="submenu">
+            <li><a href="commands/sdd.html">/sdd commands</a></li>
+            <li><a href="commands/aiad.html">/aiad commands</a></li>
+            <li><a href="commands/cli.html">npx aiad-sdd CLI</a></li>
+            <li><a href="glossary.html">Glossary</a></li>
+            <li><a href="spec-library.html">SPEC library</a></li>
+            <li><a href="whats-new.html">What's new</a></li>
+            <li><a href="search.html">Search</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </li>
+        <li class="nav-cta"><a class="btn btn-primary btn-small" href="get-started.html">Get started</a></li>
+        <li class="lang-switch" aria-label="Language selection">
+          <a href="../fr/timonier.html" hreflang="fr" lang="fr">FR</a>
+          <a href="timonier.html" hreflang="en" lang="en" aria-current="true">EN</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+<header class="page-tete">
+  <p class="kicker">The Product Engineer's tool</p>
+  <h1>Timonier</h1>
+  <p class="lede">The one at the helm is not the one rowing. Timonier gives the Product Engineer what is needed to steer several agents over several days: see where the mission stands, know which decision is waiting, and set off again with an evidence file.</p>
+</header>
+
+<section class="section" aria-labelledby="t-etat">
+  <div class="split inverse">
+    <div>
+      <p class="kicker">Where we are</p>
+      <h2 id="t-etat">One step delivered, two proposed</h2>
+      <p class="section-lede">Each step is useful on its own. For each one we say what exists and what remains an intention.</p>
+    </div>
+    <aside class="note-marge">
+      <h3>On the name</h3>
+      <p>"Timonier" (French for helmsman) is a working name. It was free on npm on 12 December 2026. Trademarks and domain names have not been checked: the decision belongs to the author of the method.</p>
+    </aside>
+  </div>
+
+  <ol class="marches">
+    <li>
+      <div>
+        <h3>Timonier Pack <span class="etat livre">with aiad-sdd 2.0</span></h3>
+        <p>One command puts a main agent, a reviewer and a verifier in your harness, along with the cycle commands and permissions, and links them to SDD Mode through an MCP server. Nothing to fork, nothing to host.</p>
+<pre class="terminal" tabindex="0" aria-label="Installing the Timonier Pack"><code><span class="inv">$</span> npx aiad-sdd emit-rules --runtime kilo
+<span class="inv">$</span> npx aiad-sdd emit-rules --runtime opencode
+<span class="inv">$</span> npx aiad-sdd mcp   <span class="dim"># local MCP server, launched by the harness</span></code></pre>
+        <p><strong>Known limit.</strong> The generated files follow the formats documented by Kilo and OpenCode, and are covered by tests. No real session of either tool has loaded them yet: that trial is the first exit criterion of this step.</p>
+      </div>
+    </li>
+    <li>
+      <div>
+        <h3>Timonier, the application <span class="etat propose">proposed</span></h3>
+        <p>A mission view and a queue of pending human decisions, on top of OpenCode's server core. It will only be built if step 0 shows what the extension points do not allow.</p>
+      </div>
+    </li>
+    <li>
+      <div>
+        <h3>Timonier Team <span class="etat propose">proposed</span></h3>
+        <p>A server the institution hosts itself: identities, separation of duties between people, a shared log, agents launched away from the workstation.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section class="section alt" aria-labelledby="t-journee">
+  <div class="inner">
+    <p class="kicker">In use</p>
+    <h2 id="t-journee">A day on a mission</h2>
+    <ol class="fil">
+      <li class="humain"><strong>Write the Intent</strong><span>Your words. The agent asks questions, it does not write.</span></li>
+      <li><strong>Break it down</strong><span>The agent proposes the lots and their dependencies.</span></li>
+      <li class="humain"><strong>Approve</strong><span>You sign the mission contract and open the Gates.</span></li>
+      <li><strong>Launch the wave</strong><span>Several agents, each on an isolated lot.</span></li>
+      <li><strong>Review</strong><span>Another agent compares the code with the SPEC. It helps, it does not prove.</span></li>
+      <li class="preuve"><strong>Verify</strong><span>Your checks run without a model. Outputs are kept.</span></li>
+      <li class="humain"><strong>Decide</strong><span>At the planned checkpoint, on budget reached or repeated failures.</span></li>
+      <li class="preuve"><strong>Hand over</strong><span>One file per change, one fingerprint per piece.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="t-outils">
+  <div class="split">
+    <div>
+      <p class="kicker">The bridge</p>
+      <h2 id="t-outils">Fifteen MCP tools, none to decide</h2>
+      <p>The <code>aiad-sdd mcp</code> server exposes to the agent what it may read and prepare: Intents, SPECs, Gate state, evidence, the current mission. It can run a verification and submit a lot.</p>
+      <p>There is no tool to open a Gate, approve a mission or cross a human checkpoint. Those actions go through the command line, held by a person.</p>
+      <p>The server speaks MCP over standard input and output, with no dependency, and reads only the project's <code>.aiad/</code> folder.</p>
+    </div>
+    <div class="table-wrapper">
+      <table class="registre">
+        <caption>What the agent can do through MCP</caption>
+        <thead><tr><th scope="col">Family</th><th scope="col">Read</th><th scope="col">Act</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Intents and SPECs</th><td>list, read</td><td>nothing</td></tr>
+          <tr><th scope="row">Gate</th><td>state, pre-check</td><td>nothing</td></tr>
+          <tr><th scope="row">Evidence</th><td>evidence state</td><td>run <code>verify</code>, assemble the file</td></tr>
+          <tr><th scope="row">Mission</th><td>state, next lots</td><td>submit a lot, record consumption</td></tr>
+          <tr><th scope="row">Human decisions</th><td>what is waiting for a person</td><td>nothing</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band band-night" aria-labelledby="t-fork">
+  <div class="inner">
+    <div class="split">
+      <div>
+        <p class="kicker">The choice of foundation</p>
+        <h2 id="t-fork">Why we are not starting from a fork of Kilo Code</h2>
+        <p>That was the initial idea, and it deserved study. Here is what the study found, and the recommendation that follows. The final decision belongs to the author.</p>
+      </div>
+      <div class="table-wrapper">
+        <table class="registre">
+          <caption>Three foundations compared, survey of 12 December 2026</caption>
+          <thead><tr><th scope="col">Foundation</th><th scope="col">For</th><th scope="col">Against</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Fork of Kilo Code</th><td>Editor extension, CLI and agent manager already there</td><td>Kilo is itself a fork of OpenCode. Acquired in July 2026, it moves fast and its cloud services are not in the repository.</td></tr>
+            <tr><th scope="row">Fork of OpenCode</th><td>A single upstream, a server core and an SDK</td><td>A redesign is under way: you have to follow it continuously.</td></tr>
+            <tr><th scope="row">Distribution without a fork</th><td>No upstream to rebase. Works in Kilo, OpenCode and Claude Code.</td><td>Limited to what the extension points allow.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>Recommendation: start without a fork, measure what is missing, and only fork OpenCode if a specific need proves it. That is step 0.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="t-marche">
+  <div class="split">
+    <div>
+      <p class="kicker">Against the market</p>
+      <h2 id="t-marche">What harnesses already do, and what none of them does</h2>
+      <p>Custom agents, parallel subagents, worktrees, pattern-based permissions, hooks, memory, MCP: current harnesses do all of this, and Timonier builds on it rather than redoing it.</p>
+      <p>What the study did not find in any tool is the combination a regulated sector expects: an approval tied to a named person and timestamped, a separation between author, reviewer and approver, a chained log, an evidence file per change.</p>
+      <p>That is where Timonier concentrates its effort.</p>
+    </div>
+    <div>
+      <ul class="dire">
+        <li><ins>It makes no institution "compliant".</ins></li>
+        <li><ins>It replaces neither tests nor human review.</ins></li>
+        <li><ins>It hosts no model: providers and hosting fall under your policy.</ins></li>
+        <li><ins>It does not decide in a person's place.</ins></li>
+        <li><ins>It does not lock you in: everything is a file in your repository, readable without it.</ins></li>
+      </ul>
+    </div>
+  </div>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="get-started.html">Try step 0</a>
+    <a class="btn btn-ghost" href="https://github.com/everssteeve/sdd-mode/tree/main/docs/timonier">Read the design document</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <h2>Method</h2>
+      <ul>
+        <li><a href="method.html">The AIAD method</a></li>
+        <li><a href="values.html">Values and pillars</a></li>
+        <li><a href="team/responsibilities.html">The 5 responsibilities</a></li>
+        <li><a href="big-picture.html">Big Picture</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>SDD Mode</h2>
+      <ul>
+        <li><a href="sdd-mode.html">The framework in 2.0</a></li>
+        <li><a href="concepts/mission.html">Missions</a></li>
+        <li><a href="concepts/evidence.html">Evidence file</a></li>
+        <li><a href="commands/cli.html">npx aiad-sdd CLI</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Tool and regulatory</h2>
+      <ul>
+        <li><a href="timonier.html" aria-current="page">Timonier</a></li>
+        <li><a href="regulatory/finance.html">Banking and finance</a></li>
+        <li><a href="governance/index.html">Governance guides</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Project</h2>
+      <ul>
+        <li><a href="whats-new.html">What's new</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="https://github.com/everssteeve/sdd-mode">Source code</a></li>
+        <li><a href="https://www.npmjs.com/package/aiad-sdd">npm package</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="legal">AIAD method 2.0 · aiad-sdd v<!--VERSION:START-->2.0.0<!--VERSION:END--> · Open source, MIT licence. Evidence support, not a compliance certificate.</p>
+</footer>
+
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

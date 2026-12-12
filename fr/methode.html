@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La méthode AIAD 2.0 : décider, autoriser, prouver | AIAD</title>
+<meta name="description" content="AIAD est la méthode. Elle dit qui décide quoi quand des agents IA écrivent le code, et ce qu'il faut pouvoir montrer ensuite. La version 2.0 sépare la méthode du framework SDD Mode et de l'outil Timonier, ajoute le niveau Mission et s'oriente vers les exigences européennes de la banque et de la finance.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="La méthode AIAD 2.0 : décider, autoriser, prouver | AIAD">
+<meta property="og:description" content="AIAD est la méthode. Elle dit qui décide quoi quand des agents IA écrivent le code, et ce qu'il faut pouvoir montrer ensuite. La version 2.0 sépare la méthode du framework SDD Mode et de l'outil Timonier, ajoute le niveau Mission et s'oriente vers les exigences européennes de la banque et de la finance.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.aiad.ovh/fr/methode.html">
+<link rel="canonical" href="https://www.aiad.ovh/fr/methode.html">
+<link rel="alternate" hreflang="en" href="../en/method.html">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1d24'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f6f3ec' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23d9482b'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/><path d="M16 2.5v8.3M16 21.2v8.3M2.5 16h8.3M21.2 16h8.3M6.5 6.5l5.8 5.8M19.7 19.7l5.8 5.8M25.5 6.5l-5.8 5.8M12.3 19.7l-5.8 5.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="brand-name">AIAD<span class="tag">Méthode · SDD Mode · Timonier</span></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-principal">Menu</button>
+    <nav class="site-nav" id="nav-principal" aria-label="Navigation principale">
+      <ul>
+        <li class="has-menu is-active">
+          <button class="menu-btn" aria-expanded="false">Méthode</button>
+          <ul class="submenu">
+            <li><a href="methode.html" aria-current="page">La méthode AIAD</a></li>
+            <li><a href="big-picture.html">Big Picture</a></li>
+            <li><a href="valeurs.html">Valeurs et piliers</a></li>
+            <li><a href="equipe/responsabilites.html">Les 5 responsabilités</a></li>
+            <li><a href="equipe/rituels.html">Boucles et rituels</a></li>
+            <li><a href="concepts/human-authorship.html">Human Authorship</a></li>
+            <li><a href="concepts/autonomie-agent.html">Autonomie de l'agent</a></li>
+            <li><a href="metriques.html">Métriques</a></li>
+          </ul>
+        </li>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">SDD Mode</button>
+          <ul class="submenu">
+            <li><a href="sdd-mode.html">Le framework en 2.0</a></li>
+            <li><a href="concepts/intent-statement.html">1. Intent Statement</a></li>
+            <li><a href="concepts/research.html">2. Research</a></li>
+            <li><a href="concepts/spec.html">3. SPEC</a></li>
+            <li><a href="concepts/execution-gate.html">4. Execution Gate</a></li>
+            <li><a href="concepts/execution.html">5. Exécution</a></li>
+            <li><a href="concepts/validation.html">6. Validation</a></li>
+            <li><a href="concepts/drift-lock.html">7. Drift Lock</a></li>
+            <li><a href="concepts/mission.html">Missions <span class="nav-new">nouveau</span></a></li>
+            <li><a href="concepts/preuves.html">Dossier de preuves <span class="nav-new">nouveau</span></a></li>
+            <li><a href="concepts/traceability.html">Traçabilité</a></li>
+            <li><a href="concepts/jnsp.html">JNSP</a></li>
+            <li><a href="concepts/context-budget.html">Budget de contexte</a></li>
+            <li><a href="artefacts.html">Les artefacts</a></li>
+          </ul>
+        </li>
+        <li><a href="timonier.html">Timonier <span class="nav-new">nouveau</span></a></li>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">Réglementaire</button>
+          <ul class="submenu">
+            <li><a href="reglementaire/finance.html">Banque et finance <span class="nav-new">nouveau</span></a></li>
+            <li><a href="gouvernance/index.html">Guides de gouvernance</a></li>
+          </ul>
+        </li>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">Référence</button>
+          <ul class="submenu">
+            <li><a href="commandes/sdd.html">Commandes /sdd</a></li>
+            <li><a href="commandes/aiad.html">Commandes /aiad</a></li>
+            <li><a href="commandes/cli.html">CLI npx aiad-sdd</a></li>
+            <li><a href="glossaire.html">Glossaire</a></li>
+            <li><a href="bibliotheque-specs.html">Bibliothèque de SPECs</a></li>
+            <li><a href="comparaison.html">Comparatif</a></li>
+            <li><a href="nouveautes.html">Nouveautés</a></li>
+            <li><a href="recherche.html">Recherche</a></li>
+            <li><a href="a-propos.html">À propos</a></li>
+          </ul>
+        </li>
+        <li class="nav-cta"><a class="btn btn-primary btn-small" href="demarrer.html">Démarrer</a></li>
+        <li class="lang-switch" aria-label="Choix de la langue">
+          <a href="methode.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
+          <a href="../en/method.html" hreflang="en" lang="en">EN</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+<header class="page-tete">
+  <p class="kicker">Méthode AIAD 2.0</p>
+  <h1>Une méthode pour décider, autoriser et prouver</h1>
+  <p class="lede">Quand un agent peut écrire en une nuit ce qu'une équipe écrivait en un mois, la question n'est plus de produire. Elle est de savoir ce qu'on a voulu, qui l'a autorisé, et si ce qui a été livré y correspond.</p>
+</header>
+
+<section class="section" aria-labelledby="m-etages">
+  <div class="split">
+    <div>
+      <p class="kicker">Le repositionnement</p>
+      <h2 id="m-etages">Méthode, framework, outil</h2>
+      <p>Dans les versions 1.x, AIAD et SDD Mode désignaient à peu près la même chose. La 2.0 distingue trois étages, parce qu'ils ne changent pas au même rythme et ne s'adressent pas aux mêmes personnes.</p>
+    </div>
+    <div class="table-wrapper">
+      <table class="registre">
+        <caption>Les trois étages d'AIAD 2.0</caption>
+        <thead><tr><th scope="col">Étage</th><th scope="col">Ce que c'est</th><th scope="col">Ce que ce n'est pas</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">AIAD, la méthode</th><td>Des valeurs, des responsabilités, un cycle, des règles de décision. Elle s'adresse à ceux qui répondent du résultat.</td><td>Un logiciel. Elle s'applique avec un tableur si vous y tenez.</td></tr>
+          <tr><th scope="row"><a href="sdd-mode.html">SDD Mode</a>, le framework</th><td>La mise en œuvre de la méthode dans un dépôt de code : fichiers, commandes, contrôles.</td><td>Un agent de code. Il s'installe à côté du vôtre.</td></tr>
+          <tr><th scope="row"><a href="timonier.html">Timonier</a>, l'outil</th><td>Le poste de conduite du Product Engineer pour mener des agents sur la durée.</td><td>Une obligation. Le framework fonctionne sans lui.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" aria-labelledby="m-stable">
+  <div class="inner">
+    <p class="kicker">Ce qui ne bouge pas</p>
+    <h2 id="m-stable">Le socle reste celui que vous connaissez</h2>
+    <div class="split">
+      <div class="prose">
+        <h3>L'intention appartient à son auteur</h3>
+        <p>Un Intent est écrit par la personne qui le porte, dans ses mots. L'agent peut questionner, reformuler pour vérifier qu'il a compris, signaler un flou. Il ne rédige pas le pourquoi à la place de quelqu'un. C'est la règle de <a href="concepts/human-authorship.html">Human Authorship</a>.</p>
+        <h3>Pas de code sans autorisation</h3>
+        <p>Entre la SPEC et l'exécution se tient l'<a href="concepts/execution-gate.html">Execution Gate</a>. Une SPEC trop floue ne passe pas, et c'est une personne qui ouvre.</p>
+        <h3>Dire « je ne sais pas »</h3>
+        <p>Un contrôle rend trois verdicts : réussi, échoué, ou <a href="concepts/jnsp.html">je ne sais pas</a>. Le troisième arrête le travail au lieu de laisser passer un doute.</p>
+      </div>
+      <div>
+        <ul class="dire">
+          <li><ins><a href="valeurs.html">Sept valeurs</a>, dont aucune n'est optionnelle</ins></li>
+          <li><ins><a href="equipe/responsabilites.html">Cinq responsabilités</a>, qu'une même personne peut cumuler</ins></li>
+          <li><ins><a href="big-picture.html">Un cycle en sept étapes</a>, de l'Intent au Drift Lock</ins></li>
+          <li><ins><a href="equipe/rituels.html">Des boucles et des rituels</a> pour que l'équipe apprenne</ins></li>
+          <li><ins>Un changement par SPEC, de la taille d'une relecture humaine</ins></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="m-nouveau">
+  <p class="kicker">Ce que la 2.0 ajoute</p>
+  <h2 id="m-nouveau">Quatre pratiques pour tenir une ambition plus grande</h2>
+  <p class="section-lede">Les sources que nous avons étudiées convergent : un agent tient la distance si le travail est découpé, borné, vérifié par un autre que lui, et prouvé. La puissance du modèle ne suffit pas.</p>
+
+  <ol class="tiers">
+    <li>
+      <span class="rang" aria-hidden="true">1</span>
+      <div><h3>La mission</h3><p class="role">Un contrat d'exécution</p></div>
+      <div>
+        <p>Un Intent ambitieux ne tient pas dans une SPEC. La mission le découpe en lots, chacun porté par une SPEC, ordonnés par vagues selon leurs dépendances. Elle fixe un budget, des critères d'arrêt et les points où une personne doit se prononcer.</p>
+        <p>Ce n'est pas un niveau au-dessus de l'Intent : c'est la façon de l'exécuter. <a href="concepts/mission.html">Les missions en détail</a></p>
+      </div>
+    </li>
+    <li>
+      <span class="rang" aria-hidden="true">2</span>
+      <div><h3>La Gate enregistrée</h3><p class="role">Une décision attribuée</p></div>
+      <div>
+        <p>Ouvrir une Gate laisse un enregistrement : qui, quand, sur quel texte exact. Si la SPEC est modifiée ensuite, l'enregistrement ne vaut plus. Un agent ne peut pas produire cet enregistrement à votre place.</p>
+      </div>
+    </li>
+    <li>
+      <span class="rang" aria-hidden="true">3</span>
+      <div><h3>La preuve exécutée</h3><p class="role">Des faits, pas un récit</p></div>
+      <div>
+        <p>« Les tests passent » n'est plus une phrase de l'agent. C'est la sortie d'une commande que l'équipe a déclarée, lancée sans modèle, avec son code de retour et son empreinte. <a href="concepts/preuves.html">Le dossier de preuves</a></p>
+      </div>
+    </li>
+    <li>
+      <span class="rang" aria-hidden="true">4</span>
+      <div><h3>La séparation des tâches</h3><p class="role">Deux profils</p></div>
+      <div>
+        <p>Le profil <code>noyau</code> laisse une personne écrire et approuver. Le profil <code>regule</code> l'interdit : celui qui a écrit n'approuve pas. La méthode demande aussi que l'exécutant soit distinct du demandeur, ce que le logiciel ne contrôle pas encore. <a href="reglementaire/finance.html">Le lien avec les textes européens</a></p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section class="band band-night" aria-labelledby="m-roles">
+  <div class="inner">
+    <div class="split">
+      <div>
+        <p class="kicker">Qui fait quoi</p>
+        <h2 id="m-roles">L'agent prépare. La personne tranche.</h2>
+        <p>La ligne de partage est la même à chaque étape. Tout ce qui engage l'équipe est décidé par quelqu'un qui peut en répondre. Tout le reste peut être délégué, à condition d'être vérifié.</p>
+      </div>
+      <div class="table-wrapper">
+        <table class="registre">
+          <caption>Répartition du travail entre l'agent et la personne, par moment</caption>
+          <thead><tr><th scope="col">Moment</th><th scope="col">L'agent</th><th scope="col">La personne</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Intent</th><td>questionne, relève les flous</td><td>écrit, avec ses mots</td></tr>
+            <tr><th scope="row">SPEC</th><td>rédige, propose les critères</td><td>relit, corrige</td></tr>
+            <tr><th scope="row">Gate</th><td>prépare le pré-contrôle</td><td>ouvre ou refuse, et signe</td></tr>
+            <tr><th scope="row">Mission</th><td>propose le découpage</td><td>approuve le contrat, franchit les points</td></tr>
+            <tr><th scope="row">Exécution</th><td>écrit le code, dans le périmètre</td><td>n'intervient que sur arrêt</td></tr>
+            <tr><th scope="row">Validation</th><td>lance les contrôles</td><td>lit la preuve, accepte ou non</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="m-limites">
+  <div class="split inverse">
+    <div class="prose">
+      <p class="kicker">Honnêteté</p>
+      <h2 id="m-limites">Ce que la méthode ne prétend pas</h2>
+      <ul>
+        <li>Elle ne rend pas un établissement conforme à un règlement. Elle aide à produire les traces que ses contrôles demandent.</li>
+        <li>Elle ne garantit pas la qualité du code. Elle fait tourner vos contrôles et garde leur résultat.</li>
+        <li>Elle n'a pas été validée par une autorité de supervision.</li>
+        <li>Elle n'a pas de mesure indépendante de productivité à présenter.</li>
+        <li>Elle ne supprime pas la relecture humaine : elle la place là où elle compte.</li>
+      </ul>
+    </div>
+    <aside class="note-marge">
+      <h3>D'où vient ce texte</h3>
+      <p>La doctrine d'AIAD est tenue par son auteur. Cette page présente l'orientation 2.0 telle qu'elle est proposée dans le dépôt, avec le framework qui la met en œuvre.</p>
+      <p><a href="a-propos.html">À propos du projet</a></p>
+    </aside>
+  </div>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="sdd-mode.html">Voir le framework</a>
+    <a class="btn btn-ghost" href="valeurs.html">Lire les sept valeurs</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <h2>Méthode</h2>
+      <ul>
+        <li><a href="methode.html" aria-current="page">La méthode AIAD</a></li>
+        <li><a href="valeurs.html">Valeurs et piliers</a></li>
+        <li><a href="equipe/responsabilites.html">Les 5 responsabilités</a></li>
+        <li><a href="big-picture.html">Big Picture</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>SDD Mode</h2>
+      <ul>
+        <li><a href="sdd-mode.html">Le framework en 2.0</a></li>
+        <li><a href="concepts/mission.html">Missions</a></li>
+        <li><a href="concepts/preuves.html">Dossier de preuves</a></li>
+        <li><a href="commandes/cli.html">CLI npx aiad-sdd</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Outil et réglementaire</h2>
+      <ul>
+        <li><a href="timonier.html">Timonier</a></li>
+        <li><a href="reglementaire/finance.html">Banque et finance</a></li>
+        <li><a href="gouvernance/index.html">Guides de gouvernance</a></li>
+        <li><a href="comparaison.html">Comparatif</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Projet</h2>
+      <ul>
+        <li><a href="nouveautes.html">Nouveautés</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a href="https://github.com/everssteeve/sdd-mode">Code source</a></li>
+        <li><a href="https://www.npmjs.com/package/aiad-sdd">Paquet npm</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="legal">Méthode AIAD 2.0 · aiad-sdd v<!--VERSION:START-->2.0.0<!--VERSION:END--> · Open source, licence MIT. Aide à la preuve, pas certificat de conformité.</p>
+</footer>
+
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

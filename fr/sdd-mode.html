@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDD Mode 2.0 : le framework qui trace l'intention jusqu'à la preuve | AIAD</title>
+<meta name="description" content="SDD Mode est le framework de développement de la méthode AIAD. Des fichiers dans votre dépôt et une ligne de commande sans dépendance, aiad-sdd. La 2.0 ajoute la Gate enregistrée par une personne, les preuves exécutées, les missions, un serveur MCP et le support de Kilo Code et OpenCode.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="SDD Mode 2.0 : le framework qui trace l'intention jusqu'à la preuve | AIAD">
+<meta property="og:description" content="SDD Mode est le framework de développement de la méthode AIAD. Des fichiers dans votre dépôt et une ligne de commande sans dépendance, aiad-sdd. La 2.0 ajoute la Gate enregistrée par une personne, les preuves exécutées, les missions, un serveur MCP et le support de Kilo Code et OpenCode.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.aiad.ovh/fr/sdd-mode.html">
+<link rel="canonical" href="https://www.aiad.ovh/fr/sdd-mode.html">
+<link rel="alternate" hreflang="en" href="../en/sdd-mode.html">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1d24'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f6f3ec' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23d9482b'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/><path d="M16 2.5v8.3M16 21.2v8.3M2.5 16h8.3M21.2 16h8.3M6.5 6.5l5.8 5.8M19.7 19.7l5.8 5.8M25.5 6.5l-5.8 5.8M12.3 19.7l-5.8 5.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="brand-name">AIAD<span class="tag">Méthode · SDD Mode · Timonier</span></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-principal">Menu</button>
+    <nav class="site-nav" id="nav-principal" aria-label="Navigation principale">
+      <ul>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">Méthode</button>
+          <ul class="submenu">
+            <li><a href="methode.html">La méthode AIAD</a></li>
+            <li><a href="big-picture.html">Big Picture</a></li>
+            <li><a href="valeurs.html">Valeurs et piliers</a></li>
+            <li><a href="equipe/responsabilites.html">Les 5 responsabilités</a></li>
+            <li><a href="equipe/rituels.html">Boucles et rituels</a></li>
+            <li><a href="concepts/human-authorship.html">Human Authorship</a></li>
+            <li><a href="concepts/autonomie-agent.html">Autonomie de l'agent</a></li>
+            <li><a href="metriques.html">Métriques</a></li>
+          </ul>
+        </li>
+        <li class="has-menu is-active">
+          <button class="menu-btn" aria-expanded="false">SDD Mode</button>
+          <ul class="submenu">
+            <li><a href="sdd-mode.html" aria-current="page">Le framework en 2.0</a></li>
+            <li><a href="concepts/intent-statement.html">1. Intent Statement</a></li>
+            <li><a href="concepts/research.html">2. Research</a></li>
+            <li><a href="concepts/spec.html">3. SPEC</a></li>
+            <li><a href="concepts/execution-gate.html">4. Execution Gate</a></li>
+            <li><a href="concepts/execution.html">5. Exécution</a></li>
+            <li><a href="concepts/validation.html">6. Validation</a></li>
+            <li><a href="concepts/drift-lock.html">7. Drift Lock</a></li>
+            <li><a href="concepts/mission.html">Missions <span class="nav-new">nouveau</span></a></li>
+            <li><a href="concepts/preuves.html">Dossier de preuves <span class="nav-new">nouveau</span></a></li>
+            <li><a href="concepts/traceability.html">Traçabilité</a></li>
+            <li><a href="concepts/jnsp.html">JNSP</a></li>
+            <li><a href="concepts/context-budget.html">Budget de contexte</a></li>
+            <li><a href="artefacts.html">Les artefacts</a></li>
+          </ul>
+        </li>
+        <li><a href="timonier.html">Timonier <span class="nav-new">nouveau</span></a></li>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">Réglementaire</button>
+          <ul class="submenu">
+            <li><a href="reglementaire/finance.html">Banque et finance <span class="nav-new">nouveau</span></a></li>
+            <li><a href="gouvernance/index.html">Guides de gouvernance</a></li>
+          </ul>
+        </li>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">Référence</button>
+          <ul class="submenu">
+            <li><a href="commandes/sdd.html">Commandes /sdd</a></li>
+            <li><a href="commandes/aiad.html">Commandes /aiad</a></li>
+            <li><a href="commandes/cli.html">CLI npx aiad-sdd</a></li>
+            <li><a href="glossaire.html">Glossaire</a></li>
+            <li><a href="bibliotheque-specs.html">Bibliothèque de SPECs</a></li>
+            <li><a href="comparaison.html">Comparatif</a></li>
+            <li><a href="nouveautes.html">Nouveautés</a></li>
+            <li><a href="recherche.html">Recherche</a></li>
+            <li><a href="a-propos.html">À propos</a></li>
+          </ul>
+        </li>
+        <li class="nav-cta"><a class="btn btn-primary btn-small" href="demarrer.html">Démarrer</a></li>
+        <li class="lang-switch" aria-label="Choix de la langue">
+          <a href="sdd-mode.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
+          <a href="../en/sdd-mode.html" hreflang="en" lang="en">EN</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+<header class="page-tete">
+  <p class="kicker">Le framework de développement</p>
+  <h1>SDD Mode 2.0</h1>
+  <p class="lede">Spec Driven Development : on écrit ce qu'on veut avant de l'obtenir. SDD Mode installe cette discipline dans votre dépôt, sous forme de fichiers lisibles et d'une ligne de commande. Il ne remplace pas votre agent de code, il l'encadre.</p>
+</header>
+
+<section class="section" aria-labelledby="s-install">
+  <div class="split">
+    <div>
+      <p class="kicker">Installation</p>
+      <h2 id="s-install">Une commande, aucun service</h2>
+      <p>Le paquet <code>aiad-sdd</code> n'a aucune dépendance et n'appelle aucun serveur. Il demande Node 22 ou plus récent. Tout ce qu'il crée vit dans le dossier <code>.aiad/</code> de votre dépôt et se relit sans lui.</p>
+      <p>Il fournit les règles à l'agent que vous utilisez : Claude Code, Cursor, Codex, Copilot, Gemini, Kiro, et depuis la 2.0 Kilo Code et OpenCode.</p>
+      <p><a href="demarrer.html">Le guide de démarrage</a></p>
+    </div>
+    <div>
+<pre class="terminal" tabindex="0" aria-label="Installation de SDD Mode"><code><span class="inv">$</span> npx aiad-sdd init
+<span class="dim"># crée .aiad/ et les commandes de votre agent</span>
+
+<span class="inv">$</span> npx aiad-sdd doctor
+<span class="dim"># vérifie l'installation</span>
+
+<span class="inv">$</span> npx aiad-sdd emit-rules --runtime all
+<span class="dim"># émet les règles pour chaque agent pris en charge</span></code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" aria-labelledby="s-nouveau">
+  <div class="inner">
+    <p class="kicker">Ce que la 2.0 apporte</p>
+    <h2 id="s-nouveau">Cinq capacités nouvelles</h2>
+    <div class="table-wrapper">
+      <table class="registre">
+        <caption>Capacités nouvelles de la 2.0, avec leur commande</caption>
+        <thead><tr><th scope="col">Capacité</th><th scope="col">Commande</th><th scope="col">Ce qu'elle change</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Gate enregistrée</th><td class="ref">aiad-sdd gate</td><td>L'ouverture d'une Gate devient un fichier : nom, date, note de qualité, empreinte de la SPEC. La commande est refusée à une session d'agent.</td></tr>
+          <tr><th scope="row">Preuves exécutées</th><td class="ref">aiad-sdd verify</td><td>Vos contrôles (lint, tests, analyse) sont déclarés une fois, puis lancés sans modèle. Sorties et codes de retour sont gardés.</td></tr>
+          <tr><th scope="row"><a href="concepts/preuves.html">Dossier de preuves</a></th><td class="ref">aiad-sdd evidence</td><td>Un dossier par changement réunit SPEC, Gate, preuve et journal, avec une empreinte par pièce. Il peut être signé et revérifié plus tard.</td></tr>
+          <tr><th scope="row"><a href="concepts/mission.html">Missions</a></th><td class="ref">aiad-sdd mission</td><td>Un Intent ambitieux s'exécute par vagues de lots, sous budget, avec des points humains. L'état se déduit des Gates et des preuves.</td></tr>
+          <tr><th scope="row">Serveur MCP</th><td class="ref">aiad-sdd mcp</td><td>Votre agent lit l'état du projet et lance les vérifications par un protocole standard. Aucun outil ne lui permet de décider.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>S'y ajoutent deux profils, <code>noyau</code> et <code>regule</code>, et les règles pour <a href="timonier.html">Kilo Code et OpenCode</a>.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="s-cycle">
+  <p class="kicker">Le cycle</p>
+  <h2 id="s-cycle">De l'intention au verrou</h2>
+  <p class="section-lede">Chaque étape produit un fichier. On ne saute pas d'étape, et chacune a sa page.</p>
+  <ol class="fil">
+    <li class="humain"><strong><a href="concepts/intent-statement.html">Intent</a></strong><span>Pourquoi, pour qui, jusqu'où.</span></li>
+    <li><strong><a href="concepts/research.html">Research</a></strong><span>Vérifier avant de s'engager.</span></li>
+    <li><strong><a href="concepts/spec.html">SPEC</a></strong><span>Un changement, ses critères.</span></li>
+    <li class="humain"><strong><a href="concepts/execution-gate.html">Gate</a></strong><span>Note de qualité, puis décision.</span></li>
+    <li><strong><a href="concepts/execution.html">Exécution</a></strong><span>L'agent, dans son périmètre.</span></li>
+    <li class="preuve"><strong><a href="concepts/validation.html">Validation</a></strong><span>Contrôles exécutés.</span></li>
+    <li class="preuve"><strong><a href="concepts/drift-lock.html">Drift Lock</a></strong><span>Code et SPEC restent liés.</span></li>
+  </ol>
+  <ul class="legende">
+    <li class="humain">Décision humaine, enregistrée</li>
+    <li class="preuve">Preuve exécutée, conservée</li>
+  </ul>
+</section>
+
+<section class="band band-night" aria-labelledby="s-depot">
+  <div class="inner">
+    <div class="split">
+      <div>
+        <p class="kicker">Dans votre dépôt</p>
+        <h2 id="s-depot">Tout est fichier</h2>
+        <p>Pas de base de données, pas de compte à créer. Le contenu de <code>.aiad/</code> se versionne avec le code, se relit dans une revue et se contrôle dans votre intégration continue.</p>
+        <p>Si vous arrêtez d'utiliser SDD Mode, vos Intents, vos SPEC et vos preuves restent là, en Markdown et en JSON.</p>
+      </div>
+      <div>
+<pre class="terminal" tabindex="0" aria-label="Arborescence du dossier .aiad"><code>.aiad/
+├── intents/     <span class="dim">le pourquoi, écrit par son auteur</span>
+├── research/    <span class="dim">les faits, sourcés</span>
+├── specs/       <span class="dim">un changement par fichier</span>
+├── gates/       <span class="dim">qui a ouvert, quand, sur quel texte</span>
+├── missions/    <span class="dim">lots, vagues, budget, points humains</span>
+├── evidence/    <span class="dim">sorties des contrôles, dossiers</span>
+├── audit/       <span class="dim">journal chaîné</span>
+├── gouvernance/ <span class="dim">règles injectées dans les sessions</span>
+├── verify.json  <span class="dim">vos contrôles</span>
+└── config.yml   <span class="dim">profil noyau ou regule</span></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="s-migrer">
+  <div class="split inverse">
+    <div class="prose">
+      <p class="kicker">Vous venez de la 1.x</p>
+      <h2 id="s-migrer">Rien ne casse, tout s'active</h2>
+      <p>La 2.0 lit vos projets existants. Les nouveautés ne s'imposent pas : une Gate enregistrée n'est exigée que si vous l'utilisez, et le profil par défaut reste <code>noyau</code>.</p>
+      <p>Un point à connaître : <code>emit-rules --runtime all</code> écrit désormais aussi les fichiers de Kilo Code et d'OpenCode. Si vous ne les voulez pas, nommez les agents un par un.</p>
+      <p><a href="nouveautes.html">Notes de version</a> · <a href="commandes/cli.html">Référence de la ligne de commande</a></p>
+    </div>
+    <aside class="note-marge">
+      <h3>Limites connues de la 2.0</h3>
+      <p>Les fichiers pour Kilo Code et OpenCode n'ont pas encore été chargés par une session réelle de ces outils.</p>
+      <p>La signature du dossier de preuves utilise un secret partagé, pas une clé publique.</p>
+      <p>La détection d'une session d'agent repose sur l'environnement d'exécution. Rejouez le contrôle de Gate dans votre intégration continue.</p>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <h2>Méthode</h2>
+      <ul>
+        <li><a href="methode.html">La méthode AIAD</a></li>
+        <li><a href="valeurs.html">Valeurs et piliers</a></li>
+        <li><a href="equipe/responsabilites.html">Les 5 responsabilités</a></li>
+        <li><a href="big-picture.html">Big Picture</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>SDD Mode</h2>
+      <ul>
+        <li><a href="sdd-mode.html" aria-current="page">Le framework en 2.0</a></li>
+        <li><a href="concepts/mission.html">Missions</a></li>
+        <li><a href="concepts/preuves.html">Dossier de preuves</a></li>
+        <li><a href="commandes/cli.html">CLI npx aiad-sdd</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Outil et réglementaire</h2>
+      <ul>
+        <li><a href="timonier.html">Timonier</a></li>
+        <li><a href="reglementaire/finance.html">Banque et finance</a></li>
+        <li><a href="gouvernance/index.html">Guides de gouvernance</a></li>
+        <li><a href="comparaison.html">Comparatif</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Projet</h2>
+      <ul>
+        <li><a href="nouveautes.html">Nouveautés</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a href="https://github.com/everssteeve/sdd-mode">Code source</a></li>
+        <li><a href="https://www.npmjs.com/package/aiad-sdd">Paquet npm</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="legal">Méthode AIAD 2.0 · aiad-sdd v<!--VERSION:START-->2.0.0<!--VERSION:END--> · Open source, licence MIT. Aide à la preuve, pas certificat de conformité.</p>
+</footer>
+
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>
