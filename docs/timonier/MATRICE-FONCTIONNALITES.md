@@ -11,7 +11,7 @@
 - **Dans Timonier** :
   - *socle* : attendue du harness (OpenCode, Kilo ou Claude Code). Sauf mention, c'est une **hypothèse** à vérifier lors des essais : l'étude n'établit pour OpenCode que le cœur serveur, le SDK, les plugins et la TUI (§ 2.1).
   - *AIAD-SDD, livré* : présent dans le paquet `aiad-sdd`.
-  - *marche 0, écrit* : écrit, testé et branché dans la ligne de commande le 2026-12-12. Non publié, non essayé dans un harness réel.
+  - *marche 0, écrit* : écrit, testé et branché dans la ligne de commande le 2026-12-12, publié avec aiad-sdd 2.0.0. Non essayé dans un harness réel.
   - *marche 1* ou *marche 2* : proposé, non développé.
   - *hors périmètre* : avec la raison.
 
@@ -100,9 +100,9 @@ Référence : RESEARCH-042 § 2.4 (seconde main et déduction) et § 1.3 (déduc
 
 | Apport | Ce que c'est | État réel au 2026-12-12 | Limite à dire |
 |---|---|---|---|
-| Approbation humaine nominative liée à l'empreinte de la SPEC | Enregistrement `.aiad/gates/<SPEC>.json` : qui ouvre, quand, sur quelle version de la SPEC ; invalidé si elle change | Écrit : bibliothèque, commande et tests dans le worktree (`lib/gate-record.js`), SPEC-040-1 en `draft`. Non commité, non publié | L'identité est un nom git et une signature de commit. Le contrôle opposable est celui rejoué en CI, sur branche protégée |
+| Approbation humaine nominative liée à l'empreinte de la SPEC | Enregistrement `.aiad/gates/<SPEC>.json` : qui ouvre, quand, sur quelle version de la SPEC ; invalidé si elle change | Écrit : bibliothèque, commande et tests dans le worktree (`lib/gate-record.js`), SPEC-040-1 en `draft`. Publié avec aiad-sdd 2.0.0 | L'identité est un nom git et une signature de commit. Le contrôle opposable est celui rejoué en CI, sur branche protégée |
 | Séparation des tâches opposable | En profil `regule`, l'approbateur n'est pas l'auteur de la SPEC ; le relecteur n'est pas l'auteur du code | Règle auteur / approbateur écrite et testée dans la même bibliothèque. Application dans un outil : marche 1, proposée | Deux agents distincts ne font pas une indépendance au sens d'un contrôle interne |
-| Contrat de mission avec budget et arrêts | Graphe de lots par vagues, budget, critères d'arrêt, points humains, empreinte du contrat | Écrit et testé : `lib/mission-graphe.js`, `lib/mission.js`, SPEC-040-3 en `draft`. Non commité, non publié | La consommation est déclarée, pas mesurée |
-| Dossier de preuves par changement | Intent, SPEC, Gate, preuve d'exécution, une empreinte par pièce ; `verify` conserve sorties et codes retour | Écrit et testé : `lib/verify.js`, `lib/evidence.js`, SPEC-040-2 en `draft`. Non commité, non publié | Signature HMAC : ni clé publique, ni attestation SLSA ou in-toto. Une preuve dit qu'une commande a rendu tel code, pas que les tests sont bons |
+| Contrat de mission avec budget et arrêts | Graphe de lots par vagues, budget, critères d'arrêt, points humains, empreinte du contrat | Écrit et testé : `lib/mission-graphe.js`, `lib/mission.js`, SPEC-040-3 en `draft`. Publié avec aiad-sdd 2.0.0 | La consommation est déclarée, pas mesurée |
+| Dossier de preuves par changement | Intent, SPEC, Gate, preuve d'exécution, une empreinte par pièce ; `verify` conserve sorties et codes retour | Écrit et testé : `lib/verify.js`, `lib/evidence.js`, SPEC-040-2 en `draft`. Publié avec aiad-sdd 2.0.0 | Signature HMAC : ni clé publique, ni attestation SLSA ou in-toto. Une preuve dit qu'une commande a rendu tel code, pas que les tests sont bons |
 | Table exigence réglementaire vers preuve | Pour chaque exigence retenue du RTS (UE) 2024/1774, art. 16 et 17, la pièce du dossier qui peut alimenter le contrôle de l'entité | Proposé. Aucune table trouvée dans le worktree à l'heure du relevé ; seuls des commentaires de modules citent les articles | À faire relire par un juriste ou un responsable conformité avant toute présentation comme référence (RESEARCH-042 § 5). Elle prépare des preuves ; elle n'atteste rien |
 | Attestation de provenance du code d'agent | Citée par l'étude parmi les manques (§ 2.4) | Non proposé dans ces trois marches : aucun standard adopté (§ 1.3) | Le paquet signe sa propre publication ; ce n'est pas une provenance du code produit par un agent |
