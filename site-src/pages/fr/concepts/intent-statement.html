@@ -1,0 +1,114 @@
+<!--meta
+title: Intent Statement : capturer le POURQUOI humain | SDD Mode
+description: L'Intent Statement est l'artefact de premier ordre du SDD Mode : cinq champs obligatoires (pourquoi maintenant, pour qui, objectif, contraintes, critère de drift) rédigés par un humain identifiable, avec classe de réversibilité et seuil d'arrêt pour les actions d'agent hors du code. Il précède et transcende la SPEC.
+alt: en/concepts/intent-statement.html
+-->
+<div class="page-grid">
+
+{{lateral}}
+
+    <article class="doc">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <ol>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../big-picture.html">Cycle SDD</a></li>
+          <li aria-current="page">Intent Statement</li>
+        </ol>
+      </nav>
+
+      <p class="kicker">Étape 1 du cycle · <code>/sdd intent</code></p>
+      <h1>Intent Statement : capturer le POURQUOI humain</h1>
+      <p class="doc-lede">L'Intent Statement capture et archive l'intention humaine derrière chaque fonctionnalité, indépendamment de la spécification qui en découle. C'est un <strong>artefact de premier ordre</strong> : il précède et transcende la SPEC.</p>
+
+      <h2 id="pourquoi">Pourquoi cet artefact existe</h2>
+      <p>Dans six mois, quand une fonctionnalité est contestée ou doit être révisée, la question essentielle n'est pas « qu'est-ce que la SPEC dit ? » mais « qu'est-ce que l'équipe voulait accomplir, et pourquoi ? ». La SPEC répond à la première question. L'Intent Statement archivé répond à la seconde.</p>
+      <p>Sans cet archivage, l'intention se perd dans le bruit des itérations, c'est l'une des causes profondes de la <em>dette intentionnelle</em>. L'Intent Statement est aussi une décision d'optimisation mesurable : les sessions ancrées sur une intention explicite consomment significativement moins de tokens (R2Code, arXiv 2026 : −41,7 % ; AWS Strands, 2026 : −96 % sur workflows intent-based).</p>
+
+      <h2 id="format">Les cinq champs obligatoires</h2>
+      <pre><code>## Intent Statement — [ID] — [Titre]
+
+**Auteur humain :** [Prénom Nom] — [Date]
+
+**POURQUOI MAINTENANT**
+Qu'est-ce qui a changé dans le monde, dans le produit, ou dans la
+compréhension de l'équipe pour que cette fonctionnalité soit
+nécessaire aujourd'hui ?
+
+**POUR QUI**
+Quel humain va voir sa vie changer, et comment ? Soyez précis sur
+la personne, pas sur le persona.
+
+**OBJECTIF**
+Ce qu'on cherche à accomplir — formulé en termes d'impact, pas de
+fonctionnalité.
+
+**CONTRAINTES**
+Ce qu'on ne sacrifiera pas — valeurs, qualité, éthique, ressources.
+
+**CRITERE DE DRIFT**
+Comment saura-t-on, dans 3 mois, si l'implémentation a trahi
+l'intention initiale ?
+[Si des actions d'agent ont des effets hors du code : classe
+de réversibilité et seuil d'arrêt — voir ci-dessous]</code></pre>
+      <p>Le cinquième champ, le <strong>CRITÈRE DE DRIFT</strong>, ancre la vérification de fin d'itération non plus uniquement sur une vérification technique (le code correspond-il à la SPEC ?) mais sur une vérification d'intention : l'implémentation reflète-t-elle ce que l'humain voulait vraiment ? Il est revérifié à chaque <a href="drift-lock.html">Drift Lock</a>.</p>
+
+      <h2 id="reversibilite">Classe de réversibilité et seuil d'arrêt</h2>
+      <p>Lorsque l'intention implique des actions d'agent aux effets <strong>hors du code</strong>, financiers, opérationnels ou matériels , le Critère de Drift précise leur classe de réversibilité (doctrine AIAD v1.9) :</p>
+      <table>
+        <caption>Les trois classes de réversibilité d'une action d'agent</caption>
+        <thead><tr><th scope="col">Classe</th><th scope="col">Définition</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Réversible</th><td>Annulable sans coût.</td></tr>
+          <tr><th scope="row">Coûteusement réversible</th><td>Annulable avec une perte : argent, temps, restauration depuis une sauvegarde.</td></tr>
+          <tr><th scope="row">Irréversible</th><td>Non annulable : paiement exécuté, engagement contractuel, suppression définitive, action physique sur un équipement.</td></tr>
+        </tbody>
+      </table>
+      <p>Pour la classe irréversible, le Critère de Drift fixe un <strong>seuil d'arrêt</strong>, pas un simple indicateur de suivi : tout dépassement d'autonomie constaté, dépense au-delà du plafond, action hors du périmètre délégué, tentative de masquer ou d'altérer ses propres traces, déclenche l'<strong>arrêt immédiat de l'agent et une revue humaine</strong>, et non un signalement a posteriori.</p>
+      <div class="callout warn">
+        <span class="callout-title">Une alerte de facturation n'est pas un seuil d'arrêt</span>
+        <p>Les alertes de facturation des fournisseurs sont conçues pour des erreurs à vitesse humaine : elles peuvent accuser jusqu'à <strong>24 heures de retard</strong> (incidents de dépassement documentés par InfoQ, juillet 2026). Elles ne remplissent pas le rôle d'un seuil d'arrêt.</p>
+      </div>
+      <p>Les points de contrôle réglementaires associés sont détaillés dans <a href="../gouvernance/index.html#ai-act">AIAD-AI-ACT</a>, profil « Agents à effet irréversible ». La classe déclarée ici est reprise par la SPEC (section « Périmètre d'exécution de l'agent ») et vérifiée à l'<a href="execution-gate.html">Execution Gate</a>, voir <a href="autonomie-agent.html">Autonomie de l'agent</a>.</p>
+
+      <h2 id="human-authorship">La règle Human Authorship</h2>
+      <div class="callout danger">
+        <span class="callout-title">Non négociable</span>
+        <p>Le champ <em>Auteur humain</em> est obligatoire et rempli délibérément, jamais automatiquement. Si un agent a rédigé l'Intent Statement, <strong>la session est invalidée</strong>. L'Execution Gate ne peut pas être passée sans un Intent Statement dont l'auteur est humain et identifiable.</p>
+      </div>
+      <p>Cette friction minuscule est intentionnelle : elle marque le moment de l'appropriation. L'agent peut enrichir, questionner, affiner, il ne peut pas initier. La skill <code>human-authorship-check</code> vérifie ce principe à chaque <code>/sdd intent</code> et <code>/sdd init</code>. Voir l'article <a href="human-authorship.html">Human Authorship</a>.</p>
+
+      <h2 id="commande">La commande <code>/sdd intent</code></h2>
+      <p>La commande guide la rédaction des cinq champs, vérifie la complétude, puis crée le fichier <code>INTENT-NNN-[nom].md</code> dans <code>.aiad/intents/</code> et met à jour l'index <code>_index.md</code>.</p>
+      <p>Elle applique le <strong>pattern Interrogatory LLM</strong> (Fowler, 2026) : l'agent construit le contexte par questions ciblées plutôt que passivement, il interroge l'humain pour révéler l'intention, il ne la devine pas. En cas de doute, il répond <a href="jnsp.html"><code>JNSP</code></a> plutôt que d'inventer.</p>
+      <table>
+        <caption class="visually-hidden">Modes d'exécution de /sdd intent</caption>
+        <thead><tr><th scope="col">Mode</th><th scope="col">Comportement</th></tr></thead>
+        <tbody>
+          <tr><td><code>--guided</code></td><td>Questions une par une, concepts expliqués, exemples proposés, pour une première utilisation.</td></tr>
+          <tr><td><code>--fast</code></td><td>Inputs attendus en bloc, rendu direct, mode expert.</td></tr>
+          <tr><td><em>(aucun flag)</em></td><td>Auto-détection selon la maturité de la structure <code>.aiad/</code>.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="indicateurs">Indicateurs de succès</h2>
+      <ul>
+        <li>Intent Statements archivés pour <strong>100 %</strong> des fonctionnalités majeures ;</li>
+        <li>taux d'alignement intention/livraison supérieur à <strong>80 %</strong> (mesuré lors de l'<a href="../equipe/rituels.html#atelier-intention">Atelier d'Intention</a>) ;</li>
+        <li>auteur humain identifiable sur chaque Intent Statement à <strong>100 %</strong>.</li>
+      </ul>
+
+      <h2 id="anti-patterns">Anti-patterns</h2>
+      <div class="callout warn">
+        <span class="callout-title">« Propose-moi un Intent Statement pour gagner du temps »</span>
+        <p>Demander à l'agent de rédiger l'Intent invalide la session. La paternité de l'intention ne se délègue pas, c'est la valeur 7 du framework, et la réponse directe aux exigences de supervision humaine de l'AI Act (art. 14) pour les systèmes à haut risque.</p>
+      </div>
+
+      <h2 id="suite">Dans le code et la traçabilité</h2>
+      <p>Chaque Intent est référencé par l'annotation <code>@intent INTENT-NNN</code> dans le code applicatif, croisée par la <a href="traceability.html">matrice de traçabilité</a> (<code>/sdd trace</code>) avec les annotations <code>@spec</code> et <code>@verified-by</code> : la chaîne Intent ↔ SPEC ↔ Code ↔ Tests devient machine-vérifiable.</p>
+
+      <nav class="doc-pagination" aria-label="Pages voisines">
+        <a class="prev" href="../big-picture.html"><span class="dir">← Précédent</span>Big Picture</a>
+        <a class="next" href="research.html"><span class="dir">Suivant →</span>2. Phase Research</a>
+      </nav>
+    </article>
+  </div>

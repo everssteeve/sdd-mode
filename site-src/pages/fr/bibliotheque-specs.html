@@ -1,0 +1,71 @@
+<!--meta
+title: Bibliothèque de SPECs : des gabarits éprouvés | SDD Mode
+description: La bibliothèque de SPECs du SDD Mode : neuf gabarits EARS prêts à adapter (auth OIDC, paiement PCI, export RGPD, multi-tenant, RAG/LLM…), livrés dans .aiad/specs-library/ avec leur gouvernance Tier 1 pré-câblée. L'équivalent SDD de l'Extended Guidance.
+alt: en/spec-library.html
+-->
+<div class="page-grid">
+
+{{lateral}}
+
+    <article class="doc">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <ol>
+          <li><a href="index.html">Accueil</a></li>
+          <li aria-current="page">Bibliothèque de SPECs</li>
+        </ol>
+      </nav>
+
+      <p class="kicker">Ressources · guidance étendue</p>
+      <h1>Bibliothèque de SPECs : des gabarits éprouvés</h1>
+      <p class="doc-lede">Neuf SPECs de référence pour les domaines techniques récurrents, livrées par <code>npx aiad-sdd init</code> dans <code>.aiad/specs-library/</code>. C'est l'équivalent SDD de l'« Extended Guidance » : un point de départ structuré, jamais un raccourci autour du cycle.</p>
+
+      <h2 id="principe">Ce que contient un gabarit</h2>
+      <p>Chaque gabarit est une SPEC au <a href="concepts/spec.html#ears">format EARS</a> (<code>Format&nbsp;: EARS</code> déclaré en entête) avec un frontmatter pré-rempli : domaine, statut <code>draft</code>, champs <code>title</code> et <code>parent_intent</code> à substituer, et surtout la <strong>gouvernance Tier&nbsp;1 pré-câblée</strong>, les agents réglementaires concernés sont déjà déclarés dans le champ <code>governance</code>. À la <a href="concepts/execution-gate.html">Gate</a>, le linter <code>ears-validator</code> passe donc d'office en mode strict.</p>
+      <div class="callout info">
+        <span class="callout-title">Un gabarit n'est pas une SPEC validée</span>
+        <p>Le statut est <code>draft</code> par construction : un gabarit n'a ni Intent parent, ni auteur humain, ni contexte projet. Il ne franchit jamais l'Execution Gate tel quel.</p>
+      </div>
+
+      <h2 id="catalogue">Le catalogue</h2>
+      <table>
+        <caption class="visually-hidden">Les neuf gabarits de la bibliothèque et leur gouvernance</caption>
+        <thead><tr><th scope="col">Gabarit</th><th scope="col">Domaine</th><th scope="col">Gouvernance pré-câblée</th></tr></thead>
+        <tbody>
+          <tr><td><code>auth-oidc</code></td><td>Authentification OpenID Connect / OAuth 2</td><td>AIAD-RGPD, AIAD-CRA</td></tr>
+          <tr><td><code>payment-pci</code></td><td>Paiement conforme PCI DSS</td><td>AIAD-RGPD, AIAD-CRA, AIAD-PSD2</td></tr>
+          <tr><td><code>billing-stripe-tax</code></td><td>Facturation et taxes (Stripe Tax)</td><td>AIAD-RGPD, AIAD-CRA</td></tr>
+          <tr><td><code>gdpr-data-export</code></td><td>Export de données personnelles (droit à la portabilité)</td><td>AIAD-RGPD</td></tr>
+          <tr><td><code>multi-tenant-saas</code></td><td>Isolation multi-tenant SaaS</td><td>AIAD-RGPD, AIAD-CRA, AIAD-AI-ACT</td></tr>
+          <tr><td><code>notifications-multi-channel</code></td><td>Notifications multi-canal (e-mail, push, in-app)</td><td>AIAD-RGPD, AIAD-CRA, AIAD-RGAA</td></tr>
+          <tr><td><code>observability-otel</code></td><td>Observabilité OpenTelemetry</td><td>AIAD-RGPD, AIAD-RGESN, AIAD-CRA</td></tr>
+          <tr><td><code>rag-llm</code></td><td>Pipeline RAG / composant LLM</td><td>AIAD-AI-ACT, AIAD-RGPD, AIAD-RGESN</td></tr>
+          <tr><td><code>search-elasticsearch</code></td><td>Recherche full-text Elasticsearch</td><td>AIAD-RGPD, AIAD-CRA, AIAD-RGESN</td></tr>
+        </tbody>
+      </table>
+      <p>Le câblage de gouvernance suit la logique des déclencheurs <a href="gouvernance/index.html">Tier&nbsp;1</a> : tout gabarit manipulant des données utilisateur embarque AIAD-RGPD ; <code>rag-llm</code> et <code>multi-tenant-saas</code> (scoring d'usage) déclenchent AIAD-AI-ACT ; <code>notifications-multi-channel</code> produit de l'interface, donc AIAD-RGAA ; les domaines gourmands en ressources (observabilité, recherche, inférence) embarquent AIAD-RGESN.</p>
+
+      <h2 id="quand">Quand partir d'un gabarit</h2>
+      <ul>
+        <li><strong>Domaine régulé ou contractuel</strong>, paiement, export RGPD, composant IA : le format EARS strict et la gouvernance pré-câblée évitent les angles morts coûteux.</li>
+        <li><strong>Pattern d'architecture connu</strong>, multi-tenant, OIDC, OTel : le gabarit encode les cas limites que l'on découvre d'habitude en production.</li>
+        <li><strong>Montée en compétence</strong>, un gabarit est aussi un exemple de SPEC bien structurée pour calibrer ses propres rédactions.</li>
+      </ul>
+
+      <h2 id="adapter">Comment adapter un gabarit</h2>
+      <ol>
+        <li><strong>Capturer l'intention d'abord</strong> : <code>/sdd intent</code>, le gabarit ne remplace ni le POURQUOI ni l'<a href="concepts/human-authorship.html">auteur humain</a> ; renseignez <code>parent_intent</code>.</li>
+        <li><strong>Vérifier la viabilité</strong> : <code>/sdd research</code> ancre le gabarit dans votre code réel, un gabarit générique peut être inadapté à votre architecture (verdict <a href="concepts/research.html">DEFER ou NO-GO</a> possible).</li>
+        <li><strong>Adapter la SPEC</strong> : copier le gabarit dans <code>.aiad/specs/</code>, substituer les champs, restreindre le périmètre à une tâche atomique (<code>/sdd split</code> si besoin).</li>
+        <li><strong>Repasser la Gate</strong> : <code>/sdd gate</code>, le <a href="metriques.html#sqs">SQS</a> s'applique au gabarit adapté comme à toute SPEC ; 0 violation EARS donne le bonus sur le critère Testabilité.</li>
+      </ol>
+      <div class="callout warn">
+        <span class="callout-title">Anti-pattern</span>
+        <p>Lancer <code>/sdd exec</code> directement sur un gabarit brut. Sans Intent parent ni adaptation au contexte, c'est précisément le code générique que le SDD Mode existe pour éviter, et la Gate le bloquera de toute façon (pas d'auteur humain identifiable).</p>
+      </div>
+
+      <nav class="doc-pagination" aria-label="Pages voisines">
+        <a class="prev" href="nouveautes.html"><span class="dir">← Précédent</span>Nouveautés</a>
+        <a class="next" href="a-propos.html"><span class="dir">Suivant →</span>À propos</a>
+      </nav>
+    </article>
+  </div>

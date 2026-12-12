@@ -1,0 +1,66 @@
+<!--meta
+title: Recherche : explorer toute la documentation | SDD Mode
+description: Recherche instantanée sur toute la documentation du SDD Mode (méthode AIAD) : concepts, commandes /sdd et /aiad, gouvernance Tier 1, métriques, glossaire. Index statique local : aucune donnée envoyée, conforme RGPD et RGESN.
+alt: en/search.html
+js: search
+-->
+<div class="page-grid">
+
+{{lateral}}
+
+    <article class="doc">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <ol>
+          <li><a href="index.html">Accueil</a></li>
+          <li aria-current="page">Recherche</li>
+        </ol>
+      </nav>
+
+      <p class="kicker">Ressources</p>
+      <h1>Recherche : explorer toute la documentation</h1>
+      <p class="doc-lede">Trouvez en quelques frappes le concept, la commande ou la règle de gouvernance que vous cherchez, la recherche couvre l'intégralité du site et renvoie directement vers la section pertinente de chaque article.</p>
+
+      <p>La recherche est <strong>instantanée</strong> et porte sur les 30 pages du site : titres, descriptions et sections de chaque article. Elle fonctionne entièrement dans votre navigateur, à partir d'un <strong>index statique local</strong> chargé une seule fois, aucune requête vers un service externe, <strong>aucune donnée envoyée</strong> nulle part. C'est une recherche conforme RGPD (zéro collecte) et RGESN (sobriété : un seul fichier JSON, pas de moteur tiers), à l'image du reste du site. Les accents sont ignorés (« traçabilité » et « tracabilite » donnent les mêmes résultats) et tous les termes saisis doivent être présents.</p>
+
+      <div class="search-box"><label class="visually-hidden" for="search-input">Rechercher dans la documentation</label><input type="search" id="search-input" placeholder="SQS, drift, gouvernance, EARS…" autocomplete="off"></div>
+<p id="search-status" role="status" aria-live="polite"></p>
+<ul id="search-results"></ul>
+
+      <h2 id="parcours">Parcours de lecture suggérés</h2>
+      <p>Si vous ne savez pas encore quoi chercher, ces trois parcours couvrent les besoins les plus fréquents, chacun se lit dans l'ordre proposé.</p>
+
+      <h3 id="parcours-debutant">Vous découvrez le SDD Mode</h3>
+      <ol>
+        <li><a href="demarrer.html">Démarrer</a>, installer le framework et comprendre le cycle en 10 minutes.</li>
+        <li><a href="concepts/intent-statement.html">Intent Statement</a>, capturer le POURQUOI humain avant toute ligne de code.</li>
+        <li><a href="concepts/spec.html">SPEC</a>, rédiger la spécification qui sert de contrat avec l'agent.</li>
+        <li><a href="concepts/execution-gate.html">Execution Gate &amp; SQS</a>, valider la SPEC (score ≥ 4/5) avant de lancer l'agent.</li>
+      </ol>
+
+      <h3 id="parcours-praticien">Vous pratiquez déjà : aller plus loin</h3>
+      <ol>
+        <li><a href="commandes/sdd.html">Commandes /sdd</a>, les sous-commandes du cycle, leurs modes <code>--guided</code> / <code>--fast</code>.</li>
+        <li><a href="concepts/autonomie-agent.html">Autonomie de l'agent</a>, doser l'autonomie : continuum d'autorité, points d'arrêt, périmètre d'exécution et seuil d'arrêt.</li>
+        <li><a href="concepts/drift-lock.html">Drift Lock</a>, garder code et SPEC synchronisés dans chaque PR, dernier maillon de la chaîne de preuve.</li>
+        <li><a href="concepts/traceability.html">Traçabilité machine-vérifiable</a>, annotations <code>@intent</code> / <code>@spec</code> et matrice générée en CI.</li>
+      </ol>
+
+      <h3 id="parcours-conformite">Vous êtes responsable de la conformité</h3>
+      <ol>
+        <li><a href="gouvernance/index.html">Gouvernance Tier 1</a>, les 4 agents Tier 1 AI-ACT, RGPD, RGAA, RGESN et leur droit de veto fail-closed, plus l'agent CRA livré en complément.</li>
+        <li><a href="concepts/autonomie-agent.html">Autonomie de l'agent</a>, actions irréversibles, credentials et trace de délégation : ce que la Gate vérifie et ce que la trace prouve.</li>
+        <li><a href="concepts/jnsp.html">JNSP, politique d'incertitude</a>, pourquoi « je ne sais pas » est un verdict de première classe.</li>
+        <li><a href="concepts/validation.html">Validation</a>, quatre axes, une vérification conçue, et la boucle qui compose linter EARS, drift-detection et veto réglementaire.</li>
+      </ol>
+
+      <div class="callout info">
+        <span class="callout-title">Astuce</span>
+        <p>La recherche accepte un paramètre d'URL : <code>recherche.html?q=drift</code> pré-remplit le champ. Pratique pour partager un lien de recherche ou créer un raccourci navigateur.</p>
+      </div>
+
+      <nav class="doc-pagination" aria-label="Pages voisines">
+        <a class="prev" href="glossaire.html"><span class="dir">← Précédent</span>Glossaire</a>
+        <a class="next" href="nouveautes.html"><span class="dir">Suivant →</span>Nouveautés</a>
+      </nav>
+    </article>
+  </div>

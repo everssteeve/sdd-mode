@@ -1,0 +1,110 @@
+<!--meta
+title: Iterative loops and rituals : rhythm without artificial cadence | SDD Mode
+description: The AIAD loops (Plan, Implement, Validate, Integrate) match the rhythm to the actual complexity of the work. Intentional synchronisations : standup, demo, tech review, retro, Intent Workshop, strategic sync : replace prescribed ceremonies. Verification designed rather than bought, review exemplars, the chain of evidence for automated deployment.
+alt: fr/equipe/rituels.html
+-->
+<div class="page-grid">
+
+{{lateral}}
+
+    <article class="doc">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../index.html">Home</a></li>
+          <li aria-current="page">Loops &amp; rituals</li>
+        </ol>
+      </nav>
+
+      <p class="kicker">Continuous flow</p>
+      <h1>Iterative loops and rituals : rhythm without artificial cadence</h1>
+      <p class="doc-lede">AIAD loops are not prescribed fixed-duration cycles: their duration is dictated by the <strong>actual complexity of the work</strong>. A bug fix: two hours. A new feature: three days. A domain exploration: one week. Each task finds its natural cadence.</p>
+
+      <p>Fixed-duration cycles create artificial friction with the velocity of AI-assisted development: they produce either over-commitment or padding. Four characteristics define an AIAD loop: <strong>continuous flow</strong> (as soon as one feature is integrated, the next one starts), <strong>variable duration</strong> (complexity dictates duration, not the calendar), <strong>dynamic priority</strong> (feedback can redirect the next feature) and <strong>absolute focus</strong> (a single feature at a time per <a href="responsibilities.html#pe">PE</a>). What matters is not following a calendar, it is delivering value continuously.</p>
+
+      <h2 id="initialization">The initialization phase</h2>
+      <p>Before the first loop, an initialization phase lays the foundations, once per product, or at every major pivot. Without it, agents generate code without context and debt accumulates from day one. It produces <strong>seven deliverables</strong>: the product vision and Product Goal (PM), the initial PRD (PM), the ARCHITECTURE document (Tech Lead), the AGENT-GUIDE (AE + PE), the Definitions of Done (team), the repository with CI/CD (PE) and the first ready SPEC (PM + PE). The team must be able to start implementation <strong>between the fifth and the seventh day</strong>. Symmetrical anti-patterns: the initialization that drags on for weeks, no artifact is perfect at the start, or the rushed start without artifacts, whose first weeks cost months of debt.</p>
+
+      <h2 id="plan">Loop 1 : Plan</h2>
+      <p>The Plan loop turns a business intent into a specification that agents can implement. Without explicit planning, the PE interprets the PM's intent, the interpretation diverges, and the delivered code does not match the need. Five steps: the PM presents the next priority, the PE questions and clarifies, the team decides on the decomposition, writes the <a href="../concepts/spec.html">SPEC</a> collaboratively, then validates it. It produces a SPEC ready for implementation, defined Outcome Criteria and a shared PM/PE understanding. Indicators: the agent can implement <strong>without clarification</strong>, expected tests are 100% explicit, all edge cases are documented. Anti-patterns: the four-hour planning marathon as much as the three-line "Add login" SPEC, two anti-investments.</p>
+
+      <h2 id="implement">Loop 2 : Implement</h2>
+      <p>This is where value materialises: a PE who orchestrates well produces more than a traditional team of five developers. The loop unfolds in <strong>seven steps</strong>: prepare the context (SPEC + ARCHITECTURE + AGENT-GUIDE, within the <a href="../concepts/context-budget.html">Context Engineering Budget</a>), ask the agent for a plan before coding, validate continuously (compilation, linting, types), generate the tests, iterate if needed, three times maximum , finalise (green tests, local commit), then carry out the artifact Sync micro-phase.</p>
+      <div class="callout danger">
+        <span class="callout-title">Artifact Sync micro-phase : 15 minutes, non-negotiable</span>
+        <p>Under the PE's responsibility, four questions: does the SPEC reflect the implemented behaviour? Is the Drift Criterion still valid? Was a notable agent error fixed manually (→ Lessons Learned)? Has a new convention emerged (→ AGENT-GUIDE patterns)?</p>
+      </div>
+      <p>Indicators: first-time-correct code &gt; 70%, generated/manual code ratio &gt; 80/20, coverage &gt; 80% backend and 70% frontend. Anti-pattern: the PE who fixes 80% of the generated code, a signal of a deficient SPEC or AGENT-GUIDE, not of a bad agent.</p>
+
+      <h2 id="validate">Loop 3 : Validate</h2>
+      <p>Code that compiles is not necessarily code that works; code that works is not necessarily code that delivers value. Validation unfolds in <strong>five steps</strong> with distinct owners:</p>
+      <table>
+        <caption class="visually-hidden">The five steps of the Validate loop</caption>
+        <thead><tr><th scope="col">Step</th><th scope="col">Owner</th><th scope="col">Content</th></tr></thead>
+        <tbody>
+          <tr><td>Technical validation</td><td>PE</td><td>CI, coverage, linting, DoOD</td></tr>
+          <tr><td>Functional validation</td><td>QA</td><td>Tests, acceptance criteria</td></tr>
+          <tr><td>Usability validation</td><td>QA + PM</td><td>UX, accessibility, performance</td></tr>
+          <tr><td>Business validation</td><td>PM</td><td>Intent respected, outcomes</td></tr>
+          <tr><td>Decision</td><td>Team</td><td><strong>VALIDATED</strong>, <strong>FIXES</strong> or <strong>REJECTED</strong></td></tr>
+        </tbody>
+      </table>
+      <p>It produces a validation report, a list of minor fixes where applicable, and the green light for integration. Indicators: first-try validation &gt; 70%, zero critical bugs, fewer than three minor bugs per feature. Anti-patterns: the rushed "it seems to work" validation (hidden debt) and the endless QA/PE ping-pong (needless friction).</p>
+
+      <h3 id="verification">Verification is designed, not bought</h3>
+      <p>AIAD bets that the quality of verification depends first on the <strong>design of the process</strong>, what is checked, when and by whom, rather than on the power of the reviewing model. It is a position, not a demonstrated result: the evidence converges, none of it is sufficient on its own. It translates into four rules:</p>
+      <ol>
+        <li><strong>The critical conversation happens first at the <a href="../concepts/execution-gate.html">Execution Gate</a>.</strong> That is where we discuss what we want; code review then checks conformance to an intent already discussed. It remains the place where misunderstandings are detected, not where we discover what we wanted.</li>
+        <li><strong>Two classes of defects.</strong> Structurally detectable defects (compilation, types, tooled architecture rules, secrets) are delegated to tooling and agents. Semantic defects, fidelity to intent, business correctness, design boundaries, remain under human review, relying on the Stranger Test.</li>
+        <li><strong>Separate the producer from the critic.</strong> When review is entrusted to an agent, AIAD recommends, without mandating it, a reviewer from a different model family than the producing agent: a 2026 study on mathematics problems measured 35% false rejections in self-review versus 2% in cross-review. The cost (several providers, contracts, GDPR analysis) must be weighed.</li>
+        <li><strong>Design before testing step by step.</strong> In an agent loop, complete upfront design, architecture, types, edge cases, contracts, in other words a SPEC, appears more effective than incremental TDD, which cost 3 to 8.5 times more tokens with no net gain in an exploratory 2026 experiment. An indication to be confirmed, not a rule.</li>
+      </ol>
+      <p><strong>Review exemplars.</strong> An organisation's review knowledge, what a senior reviewer spots and why, can be extracted into annotated examples, versioned in dedicated files (for example <code>.aiad/review-exemplars/</code>) and loaded <strong>only in review sessions</strong>, not in the AGENT-GUIDE, which is injected into every session and reserved for permanent instructions. An exemplar is built from real reviews, revised like an artifact and retired when it no longer reflects the team's standards.</p>
+      <p><strong>Verification Tax.</strong> A 2026 literature review uses this name for the gap between the productivity gain in writing code and the much smaller gain in delivering reliable software. This is what the upfront investment in the SPEC and the Gate seeks to reduce.</p>
+
+      <h2 id="integrate">Loop 4 : Integrate</h2>
+      <p>Undeployed code has no value. The loop unfolds in <strong>eight steps</strong>: code review (self or peer depending on criticality), pull main and resolve conflicts, push, PR and CI/CD, staging then production deployment, post-deployment verification, CHANGELOG and AGENT-GUIDE update, <strong>Anti-Drift Check</strong>, and context cleanup with ticket closure.</p>
+      <div class="callout danger">
+        <span class="callout-title">Anti-Drift Check : 10 minutes, three questions</span>
+        <p>Before closing the ticket, the PE answers for each SPEC used: does the delivered behaviour match exactly what the SPEC describes? Is the list of impacted files still exhaustive? Does the DRIFT CRITERION of the parent <a href="../concepts/intent-statement.html">Intent Statement</a> signal a gap? If any answer is no, the SPEC is updated, committed in the <em>same PR</em> as the code: that is the <a href="../concepts/drift-lock.html">Drift Lock</a>.</p>
+      </div>
+      <p><strong>At the end of the iteration (doctrine v1.10).</strong> Three checks are added: the AGENT-GUIDE's next review date is not overdue and expired agent memory is purged; the <a href="../concepts/agent-autonomy.html#approbation-persistee">persisted approval</a> files are reread, nothing stale, no secret, nothing written by a third-party tool; and the retrospective revisits the <a href="../concepts/execution-gate.html#porte-reelle">oversight thresholds by reversibility class</a>, rereading five validations at random to check that they are reasoned.</p>
+      <p>Four deployment strategies are available: Continuous Deployment (non-critical features), Staged Rollout (major features), Feature Flags (experiments, A/B tests) and Manual Release (critical, compliance). AIAD recommendation: Continuous Deployment with Feature Flags. Indicators: merge → production in under one hour (ideally fifteen minutes), rollback &lt; 5%, zero downtime.</p>
+
+      <h3 id="chain-of-evidence">Automated deployment: trust is a chain of evidence</h3>
+      <p>Deployment without human intervention is only admissible if the code is <em>trusted</em> in the sense of a <strong>verifiable chain of evidence</strong>, <a href="../concepts/intent-statement.html">Intent Statement</a>, SPEC validated at the Gate, traced checks, <a href="../concepts/drift-lock.html">Drift Lock</a>, and not of declarative trust in the tool or the model. This is the criterion Roblox set for accepting agentic code in production (2026); AIAD makes it the entry criterion for Continuous Deployment of agent-produced code. For an organisation with more modest engineering resources, the practical consequence is to reserve automated deployment for features whose chain of evidence is complete. In the <a href="../concepts/agent-autonomy.html">authority continuum</a>, deployment authorisation remains a human act distinct from write authorisation.</p>
+
+      <h2 id="rituals">Intentional synchronisations</h2>
+      <p>Synchronisations are not ceremonies: they are moments of collective decision triggered by a real need, timeboxed, actionable and documented. Each one is supported by an <a href="../commands/aiad.html"><code>/aiad</code></a> command that prepares the data, never replaces the conversation.</p>
+      <ul>
+        <li><strong>Daily standup</strong> (optional, 15 min max, <code>/aiad standup</code>): structured around three SDD questions, which SPEC today? what Context Engineering Budget? any drift to report? Over 80% of blockers resolved within the day.</li>
+        <li><strong>Demo &amp; Feedback</strong> (weekly, or after each major feature, 30-60 min, <code>/aiad demo</code>): the demonstration is <strong>structured by the Intent Statements</strong>, first the original why, then what was delivered, before qualitative user feedback and backlog adaptation. Target: more than three actionable insights per session.</li>
+        <li><strong>Tech Review</strong> (monthly, or after a major architectural change, 1-2 h, <code>/aiad tech-review</code>): checks the coherence between ARCHITECTURE.md and the actual code, pattern drift, undocumented dependencies, ADRs to write, technical debt, agent ecosystem review.</li>
+        <li><strong>Retrospective</strong> (weekly or bi-weekly, 45-60 min, <code>/aiad retro</code>): a classic retrospective, then an AI retrospective, collecting <strong>Lessons Learned</strong> (recurring agent errors) and <strong>Human Learnings</strong> (intent/delivery gaps) fed into the AGENT-GUIDE, along with the iteration metrics (average SQS, drifts detected, first-time success rate). <strong>Oversight failures</strong>, an agent acting without approval, automated reviews stacked with no human left to decide, form a separate category of Human Learnings, with a dedicated question: <em>"at what point should a human have been consulted, and why weren't they?"</em> One to three actions maximum, with owners.</li>
+      </ul>
+
+      <h3 id="intent-workshop">The Intent Workshop : a purely human space</h3>
+      <p>The Intent Workshop (Atelier d'Intention) is AIAD's fundamental synchronisation: monthly, <strong>60 minutes</strong>, the whole team. The other synchronisations ask "what did we deliver?", "does it work?"; this one alone asks the question that the agent cannot ask in our place: <em>"Are we still building what we really wanted to build?"</em> Four phases: reading the Intent Statements out loud (10 min), confronting them with reality (20 min), gap hypotheses (20 min), alignment or revision decision (10 min).</p>
+      <div class="callout danger">
+        <span class="callout-title">Non-negotiable rule: no AI</span>
+        <p>Agents have <strong>no role</strong> in this workshop, no automatic summary, no AI analysis of the gaps. The <code>/aiad intention</code> command serves only to <em>prepare</em> the briefing pack (the month's Intent Statements, alignment metrics, Human Learnings), never to intervene during. It is a purely human space, including in <code>--fast</code> mode.</p>
+      </div>
+      <p>Target: intent/delivery alignment rate &gt; 80%, two to five documented gap hypotheses, 100% participation. Anti-pattern: the workshop drifting into a technical review or a bug post-mortem, the questions stay at the level of intent.</p>
+
+      <h3 id="sync-strat">Strategic Alignment synchronisation</h3>
+      <p>Monthly or bi-monthly, or when a Product Goal is reached, or after a pivot , <strong>1 h 30</strong> to 2 h (<code>/aiad sync-strat</code>), with the PM, PE, Tech Lead, QA, stakeholders and Supporters: outcome review, Product Goal review, backlog prioritisation, including what we decide <em>not</em> to do , Supporter feedback on organisational obstacles, documented decisions. It relies on the <a href="../metrics.html">DORA and Flow metrics</a> to adjust priorities.</p>
+
+      <h2 id="anti-patterns">Loop and synchronisation anti-patterns</h2>
+      <ul>
+        <li><strong>"We plan everything at the start of the week."</strong> Back to batch mode: priorities change but the plan is frozen. Plan just before implementing, while the context is fresh.</li>
+        <li><strong>"Implementation always takes longer than expected."</strong> Insufficient SPECs or a poorly prepared agent context: thirty extra minutes of planning save hours of implementation.</li>
+        <li><strong>"We validate at the end, just before the release."</strong> Bugs pile up, validation becomes a bottleneck. Validate each feature immediately.</li>
+        <li><strong>"We hold every sync every week."</strong> Meeting overload: adapt the frequency to the real need, space them out as the team matures.</li>
+        <li><strong>"Nobody prepares the syncs."</strong> Inefficient improvisation sessions: every synchronisation has an owner who prepares the agenda and the inputs.</li>
+      </ul>
+
+      <nav class="doc-pagination" aria-label="Adjacent pages">
+        <a class="prev" href="responsibilities.html"><span class="dir">← Previous</span>The 5 responsibilities</a>
+        <a class="next" href="../metrics.html"><span class="dir">Next →</span>Metrics</a>
+      </nav>
+    </article>
+  </div>

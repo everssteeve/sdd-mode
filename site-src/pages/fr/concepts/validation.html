@@ -1,0 +1,138 @@
+<!--meta
+title: Validation : quatre axes, un verdict | SDD Mode
+description: La validation SDD porte sur quatre axes : technique (lint, types, tests, build), fonctionnel (cas de test de la SPEC), métier (intention et Critère de Drift) et gouvernance (4 agents Tier 1, veto fail-closed), guidés par quatre règles de vérification, avec la distinction entre contrôles appliqués et déclaratifs. Verdict VALIDÉ / CORRECTIONS / REJET, complété par /sdd security et /sdd audit persistés dans .aiad/metrics/.
+alt: en/concepts/validation.html
+-->
+<div class="page-grid">
+
+{{lateral}}
+
+    <article class="doc">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <ol>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../big-picture.html">Cycle SDD</a></li>
+          <li aria-current="page">Validation</li>
+        </ol>
+      </nav>
+
+      <p class="kicker">Étape 6 du cycle · <code>/sdd validate</code></p>
+      <h1>Validation : quatre axes, un verdict</h1>
+      <p class="doc-lede">Le code qui compile n'est pas forcément le code qui fonctionne, et le code qui fonctionne n'est pas forcément le code qui respecte l'intention. La validation SDD porte sur <strong>quatre axes</strong>, technique, fonctionnel, métier, gouvernance, et le code n'est jamais terminé tant que la SPEC n'est pas synchronisée (<a href="drift-lock.html">Drift Lock</a>).</p>
+
+      <h2 id="technique">Axe 1 : Validation technique</h2>
+      <p>Le socle objectif : la chaîne d'outillage du projet, exécutée intégralement et reportée en tableau. Aucun jugement, des faits.</p>
+      <table>
+        <caption class="visually-hidden">Checks de la validation technique</caption>
+        <thead><tr><th scope="col">Check</th><th scope="col">Commande</th><th scope="col">Résultat</th></tr></thead>
+        <tbody>
+          <tr><td>Lint</td><td><code>[commande projet]</code></td><td>PASS / FAIL</td></tr>
+          <tr><td>Types</td><td><code>[type-check]</code></td><td>PASS / FAIL</td></tr>
+          <tr><td>Tests unitaires</td><td><code>[test]</code></td><td>PASS / FAIL</td></tr>
+          <tr><td>Tests d'intégration</td><td><code>[test:integration]</code></td><td>PASS / FAIL</td></tr>
+          <tr><td>Build</td><td><code>[build]</code></td><td>PASS / FAIL</td></tr>
+          <tr><td>Couverture</td><td><code>[coverage]</code></td><td>X %</td></tr>
+        </tbody>
+      </table>
+      <div class="callout danger">
+        <span class="callout-title">Deux interdits absolus</span>
+        <p>Ne JAMAIS valider un code qui ne passe pas les tests. Ne JAMAIS valider un code contenant des <code>TODO-JNSP:</code> non résolus, ces marqueurs sont des questions en attente de décision humaine, pas des détails cosmétiques.</p>
+      </div>
+
+      <h2 id="fonctionnelle">Axe 2 : Validation fonctionnelle</h2>
+      <p>L'axe fonctionnel confronte le code aux <strong>cas de test de la SPEC</strong>, critère par critère, contre le code lui-même, pas seulement contre les tests. Entrées spécifiées respectées, étapes de traitement suivies, format de sortie produit, chaque cas limite couvert par un test, tous les critères d'acceptation cochés. Côté équipe, la validation fonctionnelle est portée par le QA Engineer, et l'utilisabilité, UX, accessibilité, performance, par le QA avec le PM.</p>
+
+      <h2 id="metier">Axe 3 : Validation métier</h2>
+      <p>La validation métier, portée par le Product Manager, pose la question que les tests ne posent pas : <strong>l'intention est-elle respectée, et les outcomes visés sont-ils atteignables ?</strong> Le <strong>Critère de Drift de l'<a href="intent-statement.html">Intent parent</a></strong> est relu : le signal observable de trahison de l'intention est-il absent ? C'est l'axe où l'on vérifie la fidélité à l'intention, un défaut sémantique qu'aucune chaîne d'outillage ne détecte.</p>
+
+      <h2 id="gouvernance">Axe 4 : Validation gouvernance</h2>
+      <p>Les <a href="../gouvernance/index.html">quatre agents Tier 1</a>, AIAD-AI-ACT, AIAD-RGPD, AIAD-RGAA, AIAD-RGESN, sont appliqués via la skill <code>regulatory-veto</code>. Chacun dispose d'un <strong>droit de veto</strong> : un VETO bloque, un WARN exige un plan de remédiation avant merge. Cette validation n'est pas optionnelle pour les projets concernés.</p>
+      <div class="callout warn">
+        <span class="callout-title">UNKNOWN = VETO (fail-closed)</span>
+        <p>Quand un agent de gouvernance ne peut pas décider, référentiel non applicable de façon certaine, information manquante, il retourne <code>UNKNOWN</code>. Ce verdict est traité comme un <strong>VETO</strong> : on ne merge pas sur un doute réglementaire. C'est la déclinaison gouvernance de la politique <a href="jnsp.html">JNSP</a>.</p>
+      </div>
+
+      <h2 id="verification">La vérification se conçoit, elle ne s'achète pas</h2>
+      <p>La doctrine v1.9 fait un pari : la qualité de la vérification dépend d'abord du <strong>design du processus</strong>, ce qu'on vérifie, quand et par qui, plutôt que de la puissance du modèle qui relit. C'est une position, pas un résultat démontré : les indices convergent, aucun ne suffit seul. Elle se traduit en quatre règles.</p>
+      <table>
+        <caption>Les quatre règles de vérification (doctrine AIAD v1.9)</caption>
+        <thead><tr><th scope="col">Règle</th><th scope="col">Ce qu'elle implique</th><th scope="col">Force de l'appui</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">La conversation critique a lieu d'abord à l'Execution Gate</th><td>On discute ce qu'on veut à la <a href="execution-gate.html">Gate</a> ; la revue de code vérifie ensuite la conformité à une intention déjà discutée. Elle détecte ce qui a été mal compris, elle ne découvre pas ce qu'on voulait.</td><td>Règle de processus</td></tr>
+          <tr><th scope="row">Deux classes de défauts</th><td>Les défauts structurellement détectables (compilation, types, règles d'architecture outillées, secrets) se délèguent à l'outillage et aux agents. Les défauts sémantiques, fidélité à l'intention, justesse métier, frontières de conception, restent sous revue humaine, en s'appuyant sur le Test de l'Étranger.</td><td>Règle de processus</td></tr>
+          <tr><th scope="row">Séparer celui qui produit de celui qui critique</th><td>Quand la revue est confiée à un agent, AIAD <strong>recommande, sans l'imposer</strong>, un relecteur d'une autre famille de modèles que l'agent producteur. Le coût (plusieurs fournisseurs, contrats, analyse RGPD) doit être pesé. Le paquet le permet via <code>/sdd validate --cross-model</code> (revue additive-only en contexte frais).</td><td>Une étude de 2026, sur des problèmes de mathématiques et non de code : 35 % de faux rejets en auto-revue contre 2 % en revue croisée</td></tr>
+          <tr><th scope="row">Concevoir avant de tester pas à pas</th><td>En boucle agent, une conception complète en amont, architecture, types, cas limites, contrats, c'est-à-dire une SPEC, semble plus efficace qu'un TDD incrémental.</td><td><strong>Indice à confirmer, pas règle</strong> : 3 à 8,5 fois plus de tokens sans gain net pour le TDD incrémental, dans une expérience exploratoire de 2026</td></tr>
+        </tbody>
+      </table>
+      <h3 id="exemplars">Exemplars de revue</h3>
+      <p>Le savoir de revue d'une organisation, ce qu'un relecteur senior repère et pourquoi, peut être extrait en exemples annotés, versionnés dans des fichiers dédiés (par exemple <code>.aiad/review-exemplars/</code>) et chargés <strong>uniquement dans les sessions de revue</strong>, pas dans l'AGENT-GUIDE, injecté à chaque session et réservé aux consignes permanentes. Roblox a décrit cette pratique en 2026. Un exemplar se constitue à partir de revues réelles, se révise comme un artefact, et se retire quand il ne reflète plus les standards de l'équipe.</p>
+      <h3 id="verification-tax">Verification Tax</h3>
+      <p>Une synthèse de littérature de 2026 nomme ainsi l'écart entre le gain de productivité à l'écriture du code et le gain, bien plus faible, à la livraison d'un logiciel fiable. Le terme décrit ce que l'investissement amont en SPEC et en Gate cherche à réduire. Corollaire côté équipe : l'efficacité n'est pas la qualité, une revue plus rapide n'est pas une revue meilleure (voir le rôle du <a href="../equipe/responsabilites.html#qa">QA Engineer</a>).</p>
+
+      <h2 id="controles">Contrôle appliqué, contrôle déclaratif (doctrine v1.10)</h2>
+      <p>Un contrôle est <strong>appliqué</strong> quand il s'exécute hors du modèle qu'il contraint : hook déterministe, intégration continue, politique de plateforme, droit d'accès. Il est <strong>déclaratif</strong> quand il repose sur une instruction donnée à ce même modèle. Les deux ont leur place ; ils n'ont pas la même valeur de preuve. La première étude de journaux d'un workflow SDD à portes sous Claude Code (neuf fonctionnalités dans sept projets, tous menés par les auteurs ; preprint de novembre 2026) situe le maillon faible dans l'orchestrateur, qui exécute et juge ses propres contrôles. C'est une étude de cas, pas une mesure générale ; elle suffit à poser trois règles.</p>
+      <ul>
+        <li><strong>Dire de quel type est chaque contrôle.</strong> La SPEC et la trace de l'Execution Gate indiquent, pour chaque contrôle dont dépend une exigence critique, s'il est appliqué ou déclaratif.</li>
+        <li><strong>Appliquer ce qui garde l'irréversible.</strong> Tout contrôle qui protège une action de classe irréversible est appliqué. Si le seul contrôle disponible est déclaratif, on y ajoute un humain qualifié ou on retire à l'agent le droit d'accès qui rend l'action possible.</li>
+        <li><strong>Ne pas compter un contrôle déclaratif comme preuve.</strong> Dans un dossier d'audit ou de conformité, seul un contrôle appliqué démontre que la règle tenait indépendamment du modèle.</li>
+      </ul>
+      <p>Le SDD Mode n'échappe pas à ce constat : une partie de ses contrôles est déclarative. Classement de départ, établi d'après le guide SDD Mode, l'inventaire complet, contrôle par contrôle, reste à faire dans le paquet :</p>
+      <table>
+        <caption>Contrôles du SDD Mode : appliqués ou déclaratifs (classement de départ)</caption>
+        <thead><tr><th scope="col">Contrôle</th><th scope="col">Mécanisme</th><th scope="col">Type</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Veto de gouvernance Tier 1 fail-closed</th><td>Hook</td><td>Appliqué</td></tr>
+          <tr><th scope="row">Pré-contrôle de la Gate, <code>gate-precheck</code></th><td>Commande déterministe, code de sortie</td><td>Appliqué s'il est lancé par un hook ou en CI ; sinon dépend de celui qui le lance</td></tr>
+          <tr><th scope="row">Traçabilité, <code>/sdd trace --fail-on-gap</code></th><td>CI</td><td>Appliqué</td></tr>
+          <tr><th scope="row">Divergence entre variantes, <code>emit-rules</code></th><td>CI</td><td>Appliqué</td></tr>
+          <tr><th scope="row">Divergence avec le paquet, <code>update --check</code></th><td>Commande déterministe, code de sortie</td><td>Appliqué en CI</td></tr>
+          <tr><th scope="row">Évaluation du SQS et Test de l'Étranger, <code>/sdd gate</code></th><td>Skill exécuté par l'agent</td><td>Déclaratif</td></tr>
+          <tr><th scope="row">Paternité humaine de l'Intent, <code>human-authorship-check</code></th><td>Skill exécuté par l'agent</td><td>Déclaratif</td></tr>
+          <tr><th scope="row">Détection de drift, <code>/sdd drift-check</code></th><td>Skill exécuté par l'agent</td><td>Déclaratif</td></tr>
+          <tr><th scope="row">Maintien dans le périmètre de la SPEC, <code>/sdd exec</code></th><td>Consigne à l'agent</td><td>Déclaratif</td></tr>
+          <tr><th scope="row">Validation fonctionnelle et gouvernance, <code>/sdd validate</code></th><td>Skills exécutés par l'agent (hors veto par hook)</td><td>Déclaratif</td></tr>
+        </tbody>
+      </table>
+      <p>Un SQS évalué par un agent reste une aide à la décision de la personne qui ouvre la Gate, c'est elle le contrôle. Cette distinction ne dit pas qu'un contrôle déclaratif est inutile : dans l'étude citée, l'exécuteur est resté dans ses fichiers déclarés, et le journal a rendu les écarts visibles. Ni qu'un contrôle appliqué suffit : il ne vérifie que ce qu'on a su écrire en règle.</p>
+
+      <h2 id="composition">Une composition de skills, sans duplication</h2>
+      <p><code>/sdd validate</code> est la commande la plus composite du cycle : elle n'implémente aucune logique propre mais <strong>compose trois skills</strong> réutilisables, <code>ears-validator</code> (couverture des critères testables de §3), <code>drift-detection</code> (écarts code ↔ SPEC sur le diff) et <code>regulatory-veto</code> (les 4 référentiels Tier 1). Chaque skill est aussi invoquée ailleurs dans le cycle (<code>/sdd gate</code>, <code>/sdd drift-check</code>, <code>/sdd security</code>…) : la logique vit en un seul endroit, les commandes l'orchestrent.</p>
+
+      <h2 id="verdict">Le verdict</h2>
+      <table>
+        <caption class="visually-hidden">Les quatre issues de la validation</caption>
+        <thead><tr><th scope="col">Verdict</th><th scope="col">Signification</th><th scope="col">Action</th></tr></thead>
+        <tbody>
+          <tr><td><strong>VALIDÉ</strong></td><td>Validation passée sur les quatre axes</td><td>Procéder au <a href="drift-lock.html">Drift Lock</a> (<code>/sdd drift-check</code>)</td></tr>
+          <tr><td><strong>CORRECTIONS</strong></td><td>Écarts mineurs et localisés</td><td>Lister, relancer l'agent sur les points précis</td></tr>
+          <tr><td><strong>REJET</strong></td><td>Échec structurel</td><td>SPEC imprécise → Human Learning · agent erroné malgré SPEC claire → Lesson Learned</td></tr>
+          <tr><td><strong>JNSP</strong></td><td>Validation indécidable</td><td>Question(s) à l'humain, ne pas dégrader en « corrections mineures » pour faire avancer le merge</td></tr>
+        </tbody>
+      </table>
+      <p>La distinction Human Learning / Lesson Learned est essentielle pour l'amélioration continue : la première documente un écart entre intention humaine et livraison (la SPEC était le problème), la seconde une erreur récurrente de l'agent (l'exécution était le problème). Les deux alimentent l'AGENT-GUIDE.</p>
+      <pre><code>Verdict : JNSP — validation impossible sans décision humaine
+Ce qui est validé : &lt;axes PASS&gt;
+Ce qui bloque : &lt;zones non décidables avec ref §&gt;
+Question(s) à l'humain : &lt;reformulation actionnable&gt;</code></pre>
+
+      <h2 id="audits">Les rôles complémentaires : <code>/sdd security</code> et <code>/sdd audit</code></h2>
+      <p>Deux commandes d'audit prolongent la validation pour les fonctionnalités à fort enjeu, avec persistance des rapports dans <code>.aiad/metrics/</code> :</p>
+      <table>
+        <caption class="visually-hidden">Commandes d'audit complémentaires</caption>
+        <thead><tr><th scope="col">Commande</th><th scope="col">Périmètre</th><th scope="col">Persistance</th></tr></thead>
+        <tbody>
+          <tr><td><code>/sdd security</code></td><td>OWASP Top 10, gestion des secrets, permissions des agents (minimal necessary permissions), exposition des données, conformité AI-ACT/RGPD</td><td><code>.aiad/metrics/security/YYYY-MM-DD-SPEC-NNN.md</code></td></tr>
+          <tr><td><code>/sdd audit</code></td><td>Conformité code ↔ SPEC, dette technique introduite (complexité, couplage, lisibilité), cohérence avec l'AGENT-GUIDE</td><td><code>.aiad/metrics/audit/YYYY-MM-DD-SPEC-NNN.md</code></td></tr>
+        </tbody>
+      </table>
+      <div class="callout info">
+        <span class="callout-title">Quand les lancer</span>
+        <p><code>/sdd security</code> : après toute fonctionnalité touchant des accès, des données utilisateur, des secrets ou un composant IA, recommandé avant toute PR critique, avec un modèle frontier. <code>/sdd audit</code> : pour les fonctionnalités à fort enjeu technique, ou après plusieurs itérations sur un même composant. Les rapports persistés alimentent les <a href="../metriques.html">métriques</a> et les rétrospectives.</p>
+      </div>
+
+      <nav class="doc-pagination" aria-label="Pages voisines">
+        <a class="prev" href="execution.html"><span class="dir">← Précédent</span>5. Exécution agent</a>
+        <a class="next" href="drift-lock.html"><span class="dir">Suivant →</span>7. Drift Lock</a>
+      </nav>
+    </article>
+  </div>

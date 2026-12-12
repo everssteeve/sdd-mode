@@ -3,136 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SPEC — the living specification | SDD Mode</title>
+<title>SPEC : the living specification | SDD Mode</title>
 <meta name="description" content="The SPEC bridges human intent and implementation by AI agents. Spec as Living Invariant, 12 standardized sections plus the &quot;Agent stop points&quot; and &quot;Agent execution scope&quot; sections, critical requirements with a failure clause and the qualified human (v1.10), 4 quality criteria, optional EARS variant (v1.11) and atomic splitting via /sdd split.">
-<link rel="stylesheet" href="../../assets/css/main.css">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="SPEC : the living specification | SDD Mode">
+<meta property="og:description" content="The SPEC bridges human intent and implementation by AI agents. Spec as Living Invariant, 12 standardized sections plus the &quot;Agent stop points&quot; and &quot;Agent execution scope&quot; sections, critical requirements with a failure clause and the qualified human (v1.10), 4 quality criteria, optional EARS variant (v1.11) and atomic splitting via /sdd split.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.aiad.ovh/en/concepts/spec.html">
+<link rel="canonical" href="https://www.aiad.ovh/en/concepts/spec.html">
 <link rel="alternate" hreflang="fr" href="../../fr/concepts/spec.html">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a1f3d'/%3E%3Ctext x='16' y='22' font-size='13' font-weight='bold' text-anchor='middle' fill='%23e8a020' font-family='sans-serif'%3ESDD%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1d24'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f6f3ec' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23d9482b'/%3E%3C/svg%3E">
 </head>
 <body>
-<a class="skip-link" href="#content">Skip to content</a>
+<a class="skip-link" href="#contenu">Skip to content</a>
 
 <header class="site-header">
   <div class="inner">
     <a class="brand" href="../index.html">
-      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" fill="#e8a020"/><path d="M16 6a10 10 0 1 0 10 10h-3a7 7 0 1 1-7-7V6z" fill="#0a1f3d"/><circle cx="26" cy="9" r="3" fill="#0a1f3d"/></svg>
-      <span>SDD Mode<span class="tag">AIAD Framework</span></span>
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/><path d="M16 2.5v8.3M16 21.2v8.3M2.5 16h8.3M21.2 16h8.3M6.5 6.5l5.8 5.8M19.7 19.7l5.8 5.8M25.5 6.5l-5.8 5.8M12.3 19.7l-5.8 5.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="brand-name">AIAD<span class="tag">Method · SDD Mode · Timonier</span></span>
     </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
-    <nav class="site-nav" id="main-nav" aria-label="Main navigation">
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-principal">Menu</button>
+    <nav class="site-nav" id="nav-principal" aria-label="Main navigation">
       <ul>
-        <li><a href="../big-picture.html">Big Picture</a></li>
-        <li><a href="../get-started.html">Get Started</a></li>
         <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">SDD Cycle</button>
+          <button class="menu-btn" aria-expanded="false">Method</button>
           <ul class="submenu">
-            <li><a href="intent-statement.html">1. Intent Statement</a></li>
-            <li><a href="research.html">2. Research Phase</a></li>
-            <li><a href="spec.html" aria-current="page">3. SPEC</a></li>
-            <li><a href="execution-gate.html">4. Execution Gate &amp; SQS</a></li>
-            <li><a href="execution.html">5. Agent Execution</a></li>
-            <li><a href="validation.html">6. Validation</a></li>
-            <li><a href="drift-lock.html">7. Drift Lock</a></li>
-          </ul>
-        </li>
-        <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">Concepts</button>
-          <ul class="submenu">
+            <li><a href="../method.html">The AIAD method</a></li>
+            <li><a href="../big-picture.html">Big Picture</a></li>
+            <li><a href="../values.html">Values and pillars</a></li>
+            <li><a href="../team/responsibilities.html">The 5 responsibilities</a></li>
+            <li><a href="../team/rituals.html">Loops and rituals</a></li>
             <li><a href="human-authorship.html">Human Authorship</a></li>
             <li><a href="agent-autonomy.html">Agent autonomy</a></li>
-            <li><a href="context-budget.html">Context Engineering Budget</a></li>
-            <li><a href="jnsp.html">JNSP — uncertainty policy</a></li>
-            <li><a href="traceability.html">Machine-verifiable traceability</a></li>
+            <li><a href="../metrics.html">Metrics</a></li>
+          </ul>
+        </li>
+        <li class="has-menu is-active">
+          <button class="menu-btn" aria-expanded="false">SDD Mode</button>
+          <ul class="submenu">
+            <li><a href="../sdd-mode.html">The framework in 2.0</a></li>
+            <li><a href="intent-statement.html">1. Intent Statement</a></li>
+            <li><a href="research.html">2. Research</a></li>
+            <li><a href="spec.html" aria-current="page">3. SPEC</a></li>
+            <li><a href="execution-gate.html">4. Execution Gate</a></li>
+            <li><a href="execution.html">5. Execution</a></li>
+            <li><a href="validation.html">6. Validation</a></li>
+            <li><a href="drift-lock.html">7. Drift Lock</a></li>
+            <li><a href="mission.html">Missions <span class="nav-new">new</span></a></li>
+            <li><a href="evidence.html">Evidence file <span class="nav-new">new</span></a></li>
+            <li><a href="traceability.html">Traceability</a></li>
+            <li><a href="jnsp.html">JNSP</a></li>
+            <li><a href="context-budget.html">Context budget</a></li>
             <li><a href="../artifacts.html">The artifacts</a></li>
-            <li><a href="../values.html">AIAD values &amp; pillars</a></li>
+          </ul>
+        </li>
+        <li><a href="../timonier.html">Timonier <span class="nav-new">new</span></a></li>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">Regulatory</button>
+          <ul class="submenu">
+            <li><a href="../regulatory/finance.html">Banking and finance <span class="nav-new">new</span></a></li>
+            <li><a href="../governance/index.html">Governance guides</a></li>
           </ul>
         </li>
         <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">Commands</button>
+          <button class="menu-btn" aria-expanded="false">Reference</button>
           <ul class="submenu">
-            <li><a href="../commands/sdd.html">/sdd — SDD cycle (17)</a></li>
-            <li><a href="../commands/aiad.html">/aiad — rituals &amp; metrics (16)</a></li>
+            <li><a href="../commands/sdd.html">/sdd commands</a></li>
+            <li><a href="../commands/aiad.html">/aiad commands</a></li>
             <li><a href="../commands/cli.html">npx aiad-sdd CLI</a></li>
-          </ul>
-        </li>
-        <li><a href="../governance/index.html">Governance</a></li>
-        <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">Team</button>
-          <ul class="submenu">
-            <li><a href="../team/responsibilities.html">The 5 responsibilities</a></li>
-            <li><a href="../team/rituals.html">Loops &amp; rituals</a></li>
-          </ul>
-        </li>
-        <li><a href="../metrics.html">Metrics</a></li>
-        <li><a href="../glossary.html">Glossary</a></li>
-        <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">Resources</button>
-          <ul class="submenu">
+            <li><a href="../glossary.html">Glossary</a></li>
+            <li><a href="../spec-library.html">SPEC library</a></li>
+            <li><a href="../whats-new.html">What's new</a></li>
             <li><a href="../search.html">Search</a></li>
-            <li><a href="../whats-new.html">What's New</a></li>
-            <li><a href="../spec-library.html">SPEC Library</a></li>
             <li><a href="../about.html">About</a></li>
-            <li><a href="../../assets/img/big-picture-en.svg" download="sdd-big-picture-en.svg">Big Picture poster (SVG)</a></li>
-        </ul>
+          </ul>
         </li>
+        <li class="nav-cta"><a class="btn btn-primary btn-small" href="../get-started.html">Get started</a></li>
         <li class="lang-switch" aria-label="Language selection">
           <a href="../../fr/concepts/spec.html" hreflang="fr" lang="fr">FR</a>
-          <a href="spec.html" hreflang="en" aria-current="true" lang="en">EN</a>
+          <a href="spec.html" hreflang="en" lang="en" aria-current="true">EN</a>
         </li>
       </ul>
     </nav>
   </div>
 </header>
 
-<main id="content">
-  <div class="page-grid">
+<main id="contenu">
 
-    <aside class="sidebar">
-      <nav aria-label="Documentation navigation">
-        <h2>SDD Cycle</h2>
-        <ul>
-          <li><a href="intent-statement.html">1. Intent Statement</a></li>
-          <li><a href="research.html">2. Research Phase</a></li>
-          <li><a href="spec.html" aria-current="page">3. SPEC</a></li>
-          <li><a href="execution-gate.html">4. Execution Gate &amp; SQS</a></li>
-          <li><a href="execution.html">5. Agent Execution</a></li>
-          <li><a href="validation.html">6. Validation</a></li>
-          <li><a href="drift-lock.html">7. Drift Lock</a></li>
-        </ul>
-        <h2>Concepts</h2>
-        <ul>
-          <li><a href="human-authorship.html">Human Authorship</a></li>
-          <li><a href="agent-autonomy.html">Agent autonomy</a></li>
-          <li><a href="context-budget.html">Context Engineering Budget</a></li>
-          <li><a href="jnsp.html">JNSP — uncertainty</a></li>
-          <li><a href="traceability.html">Traceability</a></li>
-          <li><a href="../artifacts.html">The artifacts</a></li>
-          <li><a href="../values.html">Values &amp; pillars</a></li>
-        </ul>
-        <h2>Commands</h2>
-        <ul>
-          <li><a href="../commands/sdd.html">/sdd (17)</a></li>
-          <li><a href="../commands/aiad.html">/aiad (16)</a></li>
-          <li><a href="../commands/cli.html">npx aiad-sdd CLI</a></li>
-        </ul>
-        <h2>Organisation</h2>
-        <ul>
-          <li><a href="../governance/index.html">Tier 1 governance</a></li>
-          <li><a href="../team/responsibilities.html">The 5 responsibilities</a></li>
-          <li><a href="../team/rituals.html">Loops &amp; rituals</a></li>
-        </ul>
-        <h2>Reference</h2>
-        <ul>
-          <li><a href="../get-started.html">Get Started</a></li>
-          <li><a href="../metrics.html">Metrics</a></li>
-          <li><a href="../glossary.html">Glossary</a></li>
-          <li><a href="../search.html">Search</a></li>
-          <li><a href="../whats-new.html">What's New</a></li>
-          <li><a href="../spec-library.html">SPEC Library</a></li>
-          <li><a href="../about.html">About</a></li>
-        </ul>
-      </nav>
-    </aside>
+<div class="page-grid">
+
+<aside class="sidebar">
+    <nav aria-label="Documentation navigation">
+      <h2>Method</h2>
+      <ul>
+        <li><a href="../method.html">The AIAD method</a></li>
+        <li><a href="../big-picture.html">Big Picture</a></li>
+        <li><a href="../values.html">Values and pillars</a></li>
+        <li><a href="../team/responsibilities.html">The 5 responsibilities</a></li>
+        <li><a href="../team/rituals.html">Loops and rituals</a></li>
+        <li><a href="human-authorship.html">Human Authorship</a></li>
+        <li><a href="agent-autonomy.html">Agent autonomy</a></li>
+        <li><a href="../metrics.html">Metrics</a></li>
+      </ul>
+      <h2>SDD Mode</h2>
+      <ul>
+        <li><a href="../sdd-mode.html">The framework in 2.0</a></li>
+        <li><a href="intent-statement.html">1. Intent Statement</a></li>
+        <li><a href="research.html">2. Research</a></li>
+        <li><a href="spec.html" aria-current="page">3. SPEC</a></li>
+        <li><a href="execution-gate.html">4. Execution Gate</a></li>
+        <li><a href="execution.html">5. Execution</a></li>
+        <li><a href="validation.html">6. Validation</a></li>
+        <li><a href="drift-lock.html">7. Drift Lock</a></li>
+        <li><a href="mission.html">Missions</a></li>
+        <li><a href="evidence.html">Evidence file</a></li>
+        <li><a href="traceability.html">Traceability</a></li>
+        <li><a href="jnsp.html">JNSP</a></li>
+        <li><a href="context-budget.html">Context budget</a></li>
+        <li><a href="../artifacts.html">The artifacts</a></li>
+      </ul>
+      <h2>Tool</h2>
+      <ul>
+        <li><a href="../timonier.html">Timonier</a></li>
+      </ul>
+      <h2>Regulatory</h2>
+      <ul>
+        <li><a href="../regulatory/finance.html">Banking and finance</a></li>
+        <li><a href="../governance/index.html">Governance guides</a></li>
+      </ul>
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="../commands/sdd.html">/sdd commands</a></li>
+        <li><a href="../commands/aiad.html">/aiad commands</a></li>
+        <li><a href="../commands/cli.html">npx aiad-sdd CLI</a></li>
+        <li><a href="../glossary.html">Glossary</a></li>
+        <li><a href="../spec-library.html">SPEC library</a></li>
+        <li><a href="../whats-new.html">What's new</a></li>
+        <li><a href="../search.html">Search</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+  </aside>
 
     <article class="doc">
       <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -144,11 +157,11 @@
       </nav>
 
       <p class="kicker">Cycle step 3 · <code>/sdd spec</code></p>
-      <h1>SPEC — the living specification</h1>
-      <p class="doc-lede">The SPEC bridges business intent and concrete implementation by AI agents. It is the agent's work instruction for a given feature — and <strong>the framework's best-ROI investment</strong>: a quality SPEC lets an agent generate more than 80% of the correct code on the first pass.</p>
+      <h1>SPEC : the living specification</h1>
+      <p class="doc-lede">The SPEC bridges business intent and concrete implementation by AI agents. It is the agent's work instruction for a given feature, and <strong>the framework's best-ROI investment</strong>: a quality SPEC lets an agent generate more than 80% of the correct code on the first pass.</p>
 
       <h2 id="invariant">Spec as Living Invariant</h2>
-      <p>SDD Mode's first founding principle positions the SPEC as a <strong>living invariant</strong>: it is not a transient document — it remains the source of truth between human intent and agent code, before, during and after implementation. Three stances exist in the spec-driven ecosystem:</p>
+      <p>SDD Mode's first founding principle positions the SPEC as a <strong>living invariant</strong>: it is not a transient document, it remains the source of truth between human intent and agent code, before, during and after implementation. Three stances exist in the spec-driven ecosystem:</p>
       <table>
         <caption class="visually-hidden">Comparison of the three spec-driven stances</caption>
         <thead><tr><th scope="col">Stance</th><th scope="col">Fate of the spec</th><th scope="col">Limitation</th></tr></thead>
@@ -158,7 +171,7 @@
           <tr><td><strong>Spec-anchored (AIAD)</strong></td><td>Kept once the task is complete, synchronized with the code at every PR</td><td>Requires <a href="drift-lock.html">Drift Lock</a> discipline</td></tr>
         </tbody>
       </table>
-      <p><strong>Vocabulary (doctrine v1.10).</strong> These three levels come from Birgitta Böckeler's article published on martinfowler.com on 15 October 2025. This is not a maturity scale: the article itself is reserved about the approach — long specifications that are more tedious to review than code, a sense of control that is partly illusory since agents do not always follow instructions — and spec-as-source is not an AIAD goal. "SDD" used on its own no longer says which level is meant: in an AIAD artifact, specify <strong>spec-anchored</strong>.</p>
+      <p><strong>Vocabulary (doctrine v1.10).</strong> These three levels come from Birgitta Böckeler's article published on martinfowler.com on 15 October 2025. This is not a maturity scale: the article itself is reserved about the approach, long specifications that are more tedious to review than code, a sense of control that is partly illusory since agents do not always follow instructions, and spec-as-source is not an AIAD goal. "SDD" used on its own no longer says which level is meant: in an AIAD artifact, specify <strong>spec-anchored</strong>.</p>
       <h3 id="retrait">Traced removal of a requirement (doctrine v1.10)</h3>
       <p>A requirement never disappears from a SPEC without having been declared removed, with its reason, in the PR that removes it. In SDD Mode, this removal is guarded today by the PR review, the Anti-Drift Check and <code>/sdd trace --fail-on-gap</code>, which fails on an unannotated traceability gap. <strong>Known limitation:</strong> the package does not yet compare the SPEC before and after a PR, requirement by requirement; an undeclared removal can therefore slip through if traceability stays consistent. OpenSpec, for its part, has made its validation fail in that case since version 1.16.1 (November 2026): it can provide this control under AIAD (see <a href="../about.html#openspec">AIAD and OpenSpec</a>).</p>
       <p>The argument is not merely documentary: a session anchored on a SPEC consumes on average <strong>41.7% fewer tokens</strong> than a session without a specification (R2Code, arXiv 2026). The SPEC is a stable anchor point against <em>context rot</em>.</p>
@@ -166,25 +179,25 @@
       <h2 id="sections">The sections of a SPEC</h2>
       <p>An AIAD SPEC is standardized. It contains twelve core sections:</p>
       <ol>
-        <li>the <strong>activation scope</strong> — injected alone (default) or combined with other SPECs (cross-cutting features);</li>
-        <li>the <strong>context</strong> — reference to the parent <a href="intent-statement.html">Intent Statement</a>, objective, expected outcome;</li>
-        <li>the <strong>scope</strong> — explicit in scope and out of scope;</li>
-        <li>the <strong>impacted files</strong> — to create or modify, exhaustive list;</li>
-        <li>the <strong>technical interface</strong> — endpoints, types, database schemas;</li>
-        <li>the <strong>detailed behaviour</strong> — nominal flow and edge cases (at least 3 explicit edge cases);</li>
-        <li>the <strong>validation rules</strong> — with schemas;</li>
+        <li>the <strong>activation scope</strong>, injected alone (default) or combined with other SPECs (cross-cutting features);</li>
+        <li>the <strong>context</strong>, reference to the parent <a href="intent-statement.html">Intent Statement</a>, objective, expected outcome;</li>
+        <li>the <strong>scope</strong>, explicit in scope and out of scope;</li>
+        <li>the <strong>impacted files</strong>, to create or modify, exhaustive list;</li>
+        <li>the <strong>technical interface</strong>, endpoints, types, database schemas;</li>
+        <li>the <strong>detailed behaviour</strong>, nominal flow and edge cases (at least 3 explicit edge cases);</li>
+        <li>the <strong>validation rules</strong>, with schemas;</li>
         <li>the <strong>business rules</strong> to apply;</li>
-        <li>the <strong>expected tests</strong> — scenarios to implement;</li>
-        <li>the <strong>usage examples</strong> — concrete, request/response;</li>
-        <li>the <strong>Definition of Done</strong> (DoOD) — the "Done" criteria;</li>
-        <li>the <strong>Drift Criterion</strong> — the concrete rule for detecting that the SPEC has become obsolete.</li>
+        <li>the <strong>expected tests</strong>, scenarios to implement;</li>
+        <li>the <strong>usage examples</strong>, concrete, request/response;</li>
+        <li>the <strong>Definition of Done</strong> (DoOD), the "Done" criteria;</li>
+        <li>the <strong>Drift Criterion</strong>, the concrete rule for detecting that the SPEC has become obsolete.</li>
       </ol>
       <pre><code>**Drift Criterion**: this SPEC is in drift if the file
 `auth/validator.ts` is modified without updating the
 Technical Interface section.</code></pre>
 
       <h3 id="sections-agent">Two sections to frame the agent (doctrine v1.9)</h3>
-      <p>Doctrine v1.9 adds two sections, referred to by their label. They translate into the SPEC what the human actually delegates to the agent — see <a href="agent-autonomy.html">Agent autonomy</a>.</p>
+      <p>Doctrine v1.9 adds two sections, referred to by their label. They translate into the SPEC what the human actually delegates to the agent, see <a href="agent-autonomy.html">Agent autonomy</a>.</p>
       <table>
         <caption>The two SPEC sections that frame the agent</caption>
         <thead><tr><th scope="col">Section</th><th scope="col">Status</th><th scope="col">Content</th></tr></thead>
@@ -193,26 +206,26 @@ Technical Interface section.</code></pre>
           <tr><th scope="row">"Agent execution scope"</th><td>Conditional</td><td>Required only if the agent holds credentials (cloud, API, SSH, database) <strong>or</strong> write access to a shared resource: isolation, allowed network egress, credentials present, shared resources with write access, intended coordination spaces, possible irreversible actions and their reversibility class. Otherwise: write "Not applicable" and fill in nothing.</td></tr>
         </tbody>
       </table>
-      <p>A SPEC must not grow heavier with a field filled in out of ritual: outside the intended cases, the "Agent execution scope" section fits in two words. The harness permission mode does not appear in it as a containment measure — <a href="agent-autonomy.html#permission">a permission mode is not a control</a>.</p>
+      <p>A SPEC must not grow heavier with a field filled in out of ritual: outside the intended cases, the "Agent execution scope" section fits in two words. The harness permission mode does not appear in it as a containment measure, <a href="agent-autonomy.html#permission">a permission mode is not a control</a>.</p>
       <div class="callout info">
-        <span class="callout-title">In the aiad-sdd package — upcoming release, not yet published</span>
-        <p>The SPEC templates delivered by <code>/sdd spec</code> (prose and EARS) include these two sections in the next release of the package, not yet published; in the French templates they are labelled <span lang="fr">« Points d'arrêt de l'agent »</span> and <span lang="fr">« Périmètre d'exécution de l'agent »</span>. Compared with the doctrine, the template's "Agent execution scope" table adds a "Stop threshold" row — read by the <a href="execution-gate.html#precheck">Execution Gate</a> pre-check — and has no separate "Intended coordination spaces" row.</p>
+        <span class="callout-title">In the aiad-sdd package : upcoming release, not yet published</span>
+        <p>The SPEC templates delivered by <code>/sdd spec</code> (prose and EARS) include these two sections in the next release of the package, not yet published; in the French templates they are labelled <span lang="fr">« Points d'arrêt de l'agent »</span> and <span lang="fr">« Périmètre d'exécution de l'agent »</span>. Compared with the doctrine, the template's "Agent execution scope" table adds a "Stop threshold" row, read by the <a href="execution-gate.html#precheck">Execution Gate</a> pre-check, and has no separate "Intended coordination spaces" row.</p>
       </div>
 
       <h3 id="exigences-critiques">Two more conditional sections (doctrine v1.10)</h3>
-      <p>A requirement written in a SPEC is traceable; that does not make it enforced. A 2026 experiment on fairness requirements carried by the specification (three coding agents, four datasets; preprint, not peer-reviewed) measures that 97.22% of requirements are carried into the spec and 82.41% into the code, without the resulting models being significantly fairer. Doctrine v1.10 therefore adds two sections, both conditional — "Not applicable" otherwise.</p>
+      <p>A requirement written in a SPEC is traceable; that does not make it enforced. A 2026 experiment on fairness requirements carried by the specification (three coding agents, four datasets; preprint, not peer-reviewed) measures that 97.22% of requirements are carried into the spec and 82.41% into the code, without the resulting models being significantly fairer. Since v1.10, the doctrine therefore adds two sections, both conditional, "Not applicable" otherwise.</p>
       <table>
         <caption>The two conditional sections added by doctrine v1.10</caption>
         <thead><tr><th scope="col">Section</th><th scope="col">Required only if</th><th scope="col">Content</th></tr></thead>
         <tbody>
-          <tr><th scope="row">"Critical requirements: control and failure clause"</th><td>The SPEC carries at least one critical requirement: security, compliance, an action of the irreversible class, or a commitment to a third party</td><td>For each critical requirement: the control that verifies it, its type — <a href="validation.html#controles">applied or declarative</a> — and the <strong>failure clause</strong>: <em>block</em> the delivery, <em>escalate</em> to a named person, or <em>accept through a traced waiver</em> (who, when, why, until when)</td></tr>
+          <tr><th scope="row">"Critical requirements: control and failure clause"</th><td>The SPEC carries at least one critical requirement: security, compliance, an action of the irreversible class, or a commitment to a third party</td><td>For each critical requirement: the control that verifies it, its type, <a href="validation.html#controles">applied or declarative</a>, and the <strong>failure clause</strong>: <em>block</em> the delivery, <em>escalate</em> to a named person, or <em>accept through a traced waiver</em> (who, when, why, until when)</td></tr>
           <tr><th scope="row">"Qualified human"</th><td>The SPEC touches a domain where an error directly affects a person: health, rights and legal status, finance and credit, employment, housing, education, essential services and benefits</td><td>The person who supervises, what qualifies them in this domain, their authority (stop, modify, refuse), what they see before deciding, the trace of their decision, and how the person concerned learns that AI was used</td></tr>
         </tbody>
       </table>
       <p>A critical requirement without a failure clause is a wish. Any control guarding an action of the irreversible class is applied; a declarative control is only enough for the reversible class. The <a href="agent-autonomy.html#humain-qualifie">qualified human</a> is not a certification: in a small team, it is the person who knows the domain and can say no. Both sections are in the doctrine's template (appendix A.4), where they are labelled <span lang="fr">« Exigences critiques : contrôle et clause d'échec »</span> and <span lang="fr">« Humain qualifié »</span>; they are not yet in the templates shipped by the aiad-sdd package.</p>
       <div class="callout warn">
         <span class="callout-title">Anti-pattern</span>
-        <p>The sprawling twenty-feature SPEC, or the vague "Improve performance" SPEC. Both are unusable — and cost hours of fixing the generated code, where fixing the SPEC would have taken ten minutes.</p>
+        <p>The sprawling twenty-feature SPEC, or the vague "Improve performance" SPEC. Both are unusable, and cost hours of fixing the generated code, where fixing the SPEC would have taken ten minutes.</p>
       </div>
 
       <h2 id="criteres">The four quality criteria</h2>
@@ -232,14 +245,14 @@ Technical Interface section.</code></pre>
         <p>In July 2026, Anthropic published an overhaul of its context-engineering doctrine for its Claude 5 models: removal of about 80% of Claude Code's system prompt with no measured loss according to the vendor, and a recommended shift from simple instructions towards <strong>rich, verifiable references</strong> (detailed test suites, existing code to port). This is external validation of the SQS thesis: a good SPEC is not a longer list of constraints, it is a rich and verifiable artifact. The 80% figure is the vendor's own measurement, <strong>unaudited</strong>.</p>
       </div>
 
-      <h2 id="ears">The EARS variant (v1.11) — the anti-ambiguity option</h2>
-      <p>Since v1.11, acceptance criteria can be written in the <strong>EARS</strong> format (Easy Approach to Requirements Syntax) via <code>/sdd spec --ears</code>. The SPEC is then based on the <code>.aiad/specs/spec-ears-template.md</code> template and declares <code>Format : EARS</code> in its header — that signal is what activates the strict <code>ears-validator</code> linter at the Gate. Each criterion follows one of five patterns:</p>
+      <h2 id="ears">The EARS variant (v1.11) : the anti-ambiguity option</h2>
+      <p>Since v1.11, acceptance criteria can be written in the <strong>EARS</strong> format (Easy Approach to Requirements Syntax) via <code>/sdd spec --ears</code>. The SPEC is then based on the <code>.aiad/specs/spec-ears-template.md</code> template and declares <code>Format : EARS</code> in its header, that signal is what activates the strict <code>ears-validator</code> linter at the Gate. Each criterion follows one of five patterns:</p>
       <pre><code>Ubiquitous          The &lt;system&gt; SHALL &lt;response&gt;.
 Event-driven        WHEN &lt;trigger&gt;, the &lt;system&gt; SHALL &lt;response&gt;.
 State-driven        WHILE &lt;state&gt;, the &lt;system&gt; SHALL &lt;response&gt;.
 Optional feature    WHERE &lt;feature&gt;, the &lt;system&gt; SHALL &lt;response&gt;.
 Unwanted behaviour  IF &lt;condition&gt;, THEN the &lt;system&gt; SHALL &lt;response&gt;.</code></pre>
-      <p>The linter applies rules <strong>R1–R7</strong>: forbidden words (<code>should</code>, <code>might</code>, <code>fast</code>, <code>user-friendly</code>, <code>intuitive</code>…), a single SHALL per criterion, an explicit trigger (WHEN/WHILE/IF/WHERE), an explicit subject, an observable verb (<code>return</code>, <code>log</code>, <code>reject</code> — never <code>understand</code>), numeric quantification ("within 200ms p95", not "quickly") and no compound conjunctions.</p>
+      <p>The linter applies rules <strong>R1–R7</strong>: forbidden words (<code>should</code>, <code>might</code>, <code>fast</code>, <code>user-friendly</code>, <code>intuitive</code>…), a single SHALL per criterion, an explicit trigger (WHEN/WHILE/IF/WHERE), an explicit subject, an observable verb (<code>return</code>, <code>log</code>, <code>reject</code>, never <code>understand</code>), numeric quantification ("within 200ms p95", not "quickly") and no compound conjunctions.</p>
       <div class="callout success">
         <span class="callout-title">Effect at the Gate</span>
         <p>0 EARS violations → guaranteed bonus of <strong>+1 on SQS criterion 2 (Testability)</strong>. A single violation → criterion 2 forced to 0 and the Gate closed, with a criterion-by-criterion R1–R7 remediation plan.</p>
@@ -247,7 +260,7 @@ Unwanted behaviour  IF &lt;condition&gt;, THEN the &lt;system&gt; SHALL &lt;resp
       <p>EARS remains <strong>optional</strong>: the prose and EARS formats coexist, and no migration is imposed. Reserve it for SPECs where ambiguity would be costly: <strong>security, payments, regulatory compliance, public API contracts</strong>. The trade-off: roughly +30% verbosity and a learning curve.</p>
 
       <h2 id="reasons">The REASONS Canvas option (SPDD)</h2>
-      <p>When the parent Intent is complex or ambiguous, <code>/sdd spec</code> offers the <strong>REASONS Canvas</strong> — Kevlin Henney's SPDD tool — as a framing step: it structures the <em>justification</em> of the intent before switching to the standard AIAD SPEC format. The two approaches are compatible: the Canvas enriches the WHY, it does not replace the SPEC format.</p>
+      <p>When the parent Intent is complex or ambiguous, <code>/sdd spec</code> offers the <strong>REASONS Canvas</strong>, Kevlin Henney's SPDD tool, as a framing step: it structures the <em>justification</em> of the intent before switching to the standard AIAD SPEC format. The two approaches are compatible: the Canvas enriches the WHY, it does not replace the SPEC format.</p>
 
       <h2 id="split">Splitting with <code>/sdd split</code></h2>
       <p>When the Gate fails on atomicity, when the SPEC exceeds 200 lines, when the agent needs more than two re-prompts or when the context budget explodes, you split. Three patterns guide the split:</p>
@@ -263,7 +276,7 @@ Unwanted behaviour  IF &lt;condition&gt;, THEN the &lt;system&gt; SHALL &lt;resp
       <p>Each sub-SPEC must be able to pass the Gate independently, and the sub-SPECs together must cover 100% of the parent. When the split yields several SPECs, <code>/sdd spec</code> produces a <strong>parallelism plan</strong> (waves and a dependency graph) validated by the PE before writing begins.</p>
       <div class="callout info">
         <span class="callout-title">Warning sign</span>
-        <p>More than 5 sub-SPECs after splitting? The Intent is too ambitious: go back to <code>/sdd intent</code> rather than specifying a monster. Splitting is not a failure — it is a sign of Product Engineer maturity.</p>
+        <p>More than 5 sub-SPECs after splitting? The Intent is too ambitious: go back to <code>/sdd intent</code> rather than specifying a monster. Splitting is not a failure, it is a sign of Product Engineer maturity.</p>
       </div>
 
       <nav class="doc-pagination" aria-label="Adjacent pages">
@@ -272,54 +285,50 @@ Unwanted behaviour  IF &lt;condition&gt;, THEN the &lt;system&gt; SHALL &lt;resp
       </nav>
     </article>
   </div>
+
 </main>
 
 <footer class="site-footer">
   <div class="inner">
     <div>
-      <h2>Framework</h2>
+      <h2>Method</h2>
       <ul>
-        <li><a href="../big-picture.html">Big Picture</a></li>
-        <li><a href="../get-started.html">Get Started</a></li>
-        <li><a href="../values.html">Values &amp; pillars</a></li>
-        <li><a href="../artifacts.html">The artifacts</a></li>
+        <li><a href="../method.html">The AIAD method</a></li>
+        <li><a href="../values.html">Values and pillars</a></li>
         <li><a href="../team/responsibilities.html">The 5 responsibilities</a></li>
+        <li><a href="../big-picture.html">Big Picture</a></li>
       </ul>
     </div>
     <div>
-      <h2>SDD Cycle</h2>
+      <h2>SDD Mode</h2>
       <ul>
-        <li><a href="intent-statement.html">Intent Statement</a></li>
-        <li><a href="spec.html">SPEC</a></li>
-        <li><a href="execution-gate.html">Execution Gate &amp; SQS</a></li>
-        <li><a href="drift-lock.html">Drift Lock</a></li>
-        <li><a href="jnsp.html">JNSP — uncertainty</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Reference</h2>
-      <ul>
-        <li><a href="../commands/sdd.html">/sdd commands</a></li>
-        <li><a href="../commands/aiad.html">/aiad commands</a></li>
+        <li><a href="../sdd-mode.html">The framework in 2.0</a></li>
+        <li><a href="mission.html">Missions</a></li>
+        <li><a href="evidence.html">Evidence file</a></li>
         <li><a href="../commands/cli.html">npx aiad-sdd CLI</a></li>
-        <li><a href="../metrics.html">Metrics</a></li>
-        <li><a href="../glossary.html">Glossary</a></li>
       </ul>
     </div>
     <div>
-      <h2>Governance</h2>
+      <h2>Tool and regulatory</h2>
       <ul>
-        <li><a href="../governance/index.html#ai-act">AIAD-AI-ACT</a></li>
-        <li><a href="../governance/index.html#rgpd">AIAD-RGPD</a></li>
-        <li><a href="../governance/index.html#rgaa">AIAD-RGAA</a></li>
-        <li><a href="../governance/index.html#rgesn">AIAD-RGESN</a></li>
-        <li><a href="https://aiad.ovh">aiad.ovh</a></li>
+        <li><a href="../timonier.html">Timonier</a></li>
+        <li><a href="../regulatory/finance.html">Banking and finance</a></li>
+        <li><a href="../governance/index.html">Governance guides</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Project</h2>
+      <ul>
+        <li><a href="../whats-new.html">What's new</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="https://github.com/everssteeve/sdd-mode">Source code</a></li>
+        <li><a href="https://www.npmjs.com/package/aiad-sdd">npm package</a></li>
       </ul>
     </div>
   </div>
-  <p class="legal">AIAD doctrine v1.10 · SDD Mode (aiad-sdd) v<!--VERSION:START-->2.0.0-rc.1<!--VERSION:END--> — <a href="https://aiad.ovh">aiad.ovh</a> — Open Source — Steeve Evers</p>
+  <p class="legal">AIAD method 2.0 · aiad-sdd v<!--VERSION:START-->2.0.0-rc.1<!--VERSION:END--> · Open source, MIT licence. Evidence support, not a compliance certificate.</p>
 </footer>
 
-<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/main.js" defer></script>
 </body>
 </html>

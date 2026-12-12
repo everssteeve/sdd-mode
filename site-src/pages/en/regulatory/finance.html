@@ -1,0 +1,103 @@
+<!--meta
+title: European banking and finance: requirements, practices and evidence | AIAD
+description: What DORA, its RTS 2024/1774, the AI Act and MiFID II ask of IT change management, and what the AIAD method and SDD Mode help to show. A requirement, practice, evidence table, with its limits. This is not legal advice.
+alt: fr/reglementaire/finance.html
+-->
+<header class="page-tete">
+  <p class="kicker">European regulation</p>
+  <h1>Banking and finance: what you will be able to show</h1>
+  <p class="lede">A financial institution that lets agents write code must answer the same question as before: who asked for this change, who approved it, how was it tested, and where is the trace. AIAD organises the work so that the answer already exists.</p>
+</header>
+
+<section class="section" aria-labelledby="f-avert">
+  <div class="split inverse">
+    <div class="prose">
+      <h2 id="f-avert">Read this first</h2>
+      <p>This page is not legal advice. It reports a reading of the texts made in December 2026, in their original, unconsolidated version. It has not yet been reviewed by a lawyer or a compliance officer: until that is done, treat it as a working basis.</p>
+      <p>AIAD makes no institution compliant with anything. Responsibility stays with the entity, including when it relies on a provider (DORA, Article 28). The method produces traces that can feed your controls.</p>
+    </div>
+    <aside class="note-marge">
+      <h3>The starting point</h3>
+      <p>No text we have read requires or forbids coding with agents. The requirements come from DORA and its delegated regulation, which are interested not in the tool but in the change.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section alt" aria-labelledby="f-table">
+  <div class="inner">
+    <p class="kicker">The table</p>
+    <h2 id="f-table">Requirement, practice, evidence</h2>
+    <p class="section-lede">Delegated Regulation (EU) 2024/1774 specifies DORA. Its Articles 16 and 17 are the closest to the development cycle.</p>
+
+    <div class="table-wrapper">
+      <table class="registre">
+        <caption>Change management and development, RTS (EU) 2024/1774</caption>
+        <thead>
+          <tr><th scope="col">Reference</th><th scope="col">What the text asks</th><th scope="col">What the method puts in place</th><th scope="col">Trace produced</th><th scope="col">Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="ref">art. 17(1)(b)</td><th scope="row">Independence between those who request, implement and approve</th><td>The author of the Intent, the agent that executes and the person who opens the Gate are distinct. In the <code>regule</code> profile, the author of a SPEC cannot open their own Gate.</td><td><code>.aiad/gates/</code>: name, date, SPEC fingerprint</td><td><span class="etat livre">2.0</span></td></tr>
+          <tr><td class="ref">art. 17(1)(d), (e)</td><th scope="row">Description of the change and fallback plan</th><td>The SPEC describes the change and its acceptance criteria. The fallback plan is not yet a section required by the template: it is up to you to require it.</td><td>Versioned SPEC file</td><td><span class="etat propose">partial</span></td></tr>
+          <tr><td class="ref">art. 17(1)(f), (g)</td><th scope="row">Emergency changes, reassessed afterwards</th><td>No emergency path is tooled at present. Regularisation after the fact is left to your own procedure.</td><td>None</td><td><span class="etat hors">not covered</span></td></tr>
+          <tr><td class="ref">art. 16(2)</td><th scope="row">Testing and approval before use</th><td>Checks are declared by the team then run by a command, without a model.</td><td><code>.aiad/evidence/</code>: outputs, exit codes, fingerprints</td><td><span class="etat livre">2.0</span></td></tr>
+          <tr><td class="ref">art. 16(3)</td><th scope="row">Static and dynamic code review</th><td>Review and analysis are checks like any other: you declare them, they are run and kept.</td><td>Pieces of the evidence file</td><td><span class="etat livre">2.0</span></td></tr>
+          <tr><td class="ref">art. 16(5), (6)</td><th scope="row">No production data outside production</th><td>The governance rule on data reminds the agent of the ban. It does not prevent it technically.</td><td>No automatic trace</td><td><span class="etat hors">out of scope</span></td></tr>
+          <tr><td class="ref">art. 16(7)</td><th scope="row">Source code integrity</th><td>The Gate carries the fingerprint of the approved SPEC. The Drift Lock compares code and SPEC.</td><td>Fingerprints, traceability report</td><td><span class="etat livre">2.0</span></td></tr>
+          <tr><td class="ref">art. 16(8)</td><th scope="row">Third-party and open source code analysed before production</th><td>This is the requirement closest to code written by an agent. The method treats that code as a contribution to be verified, never as given.</td><td>Execution evidence per change</td><td><span class="etat livre">2.0</span></td></tr>
+          <tr><td class="ref">art. 12</td><th scope="row">Logging protected against tampering</th><td>The audit log is chained: modifying a line breaks the chain. The evidence file can be signed.</td><td><code>.aiad/audit/</code>, HMAC signature</td><td><span class="etat livre">2.0</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn">
+      <span class="callout-title">Limits to know</span>
+      <p>The signature relies on a shared secret, not a public key: it proves that a file has not changed, not who produced it. The identity of the person who opens a Gate is the one they declare, cross-checked with git. An agent session is detected through its execution environment, which a determined actor can get around. For an enforceable check, replay these verifications in your continuous integration.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="f-autres">
+  <p class="kicker">The other texts</p>
+  <h2 id="f-autres">What applies around it</h2>
+  <div class="table-wrapper">
+    <table class="registre">
+      <caption>Other texts and their consequence for a team</caption>
+      <thead>
+        <tr><th scope="col">Text</th><th scope="col">What to retain</th><th scope="col">Consequence for a team</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">DORA, Art. 28(1)(a) and 28(3)</th><td>The entity remains fully responsible. It keeps a register of all its arrangements with IT providers.</td><td>A coding assistant is very probably a third-party IT service. This is a deduction: we found no authority decision on the point.</td></tr>
+        <tr><th scope="row">AI Act</th><td>Regulation (EU) 2026/1744 postpones the obligations for high-risk systems to 2 December 2027 (Annex III) and 2 August 2028 (Annex I).</td><td>A coding assistant is not listed in Annex III. The system it helps build may be, for example a creditworthiness assessment tool.</td></tr>
+        <tr><th scope="row">MiFID II, RTS 6</th><td>For algorithmic trading only: tests in a separate environment, review of any significant change by a designated person.</td><td>The named Gate and the execution evidence follow the same logic.</td></tr>
+        <tr><th scope="row">Cyber Resilience Act</th><td>Reporting from 11 September 2026, general application on 11 December 2027. It targets products placed on the market.</td><td>Worth a look if you distribute software, not for internal development.</td></tr>
+        <tr><th scope="row">Banking supervision</th><td>IT change management is among the themes examined in the ECB's 2026 to 2028 priorities.</td><td>Read in a summary, not in the original text.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section alt" aria-labelledby="f-profil">
+  <div class="inner">
+    <div class="split">
+      <div>
+        <p class="kicker">In practice</p>
+        <h2 id="f-profil">Two profiles, one framework</h2>
+        <p>The <code>noyau</code> profile suits a team that wants the discipline without the constraint: one person can write a SPEC and open its Gate.</p>
+        <p>The <code>regule</code> profile imposes separation. Whoever wrote does not approve, and the tool refuses it instead of reminding you.</p>
+<pre class="terminal" tabindex="0" aria-label="Enabling the regulated profile"><code><span class="dim"># .aiad/config.yml</span>
+profil: regule</code></pre>
+      </div>
+      <div>
+        <h3>What we have not verified</h3>
+        <ul>
+          <li>Articles 9 to 15 and 53 to 55 of the AI Act, read in full.</li>
+          <li>EBA guidelines and ECB guides.</li>
+          <li>BCBS 239, the GDPR and data transfers, MiCA.</li>
+          <li>The ISO standards often cited in this field.</li>
+        </ul>
+        <p>If one of these texts matters to you, do not infer anything from its absence in the table.</p>
+        <p><a href="../governance/index.html">See the governance guides</a></p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -37,6 +37,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test --test-reporter=spec test/*.test.js",
+    "site:build": "node scripts/build-site.js",
+    "site:check": "node scripts/build-site.js --check",
     "test:watch": "node --test --watch test/*.test.js",
     "test:coverage": "node --test --experimental-test-coverage --test-reporter=spec --test-coverage-include='lib/**/*.js' test/*.test.js",
     "test:coverage:threshold": "node scripts/coverage-threshold.js",

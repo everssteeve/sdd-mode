@@ -1,0 +1,113 @@
+<!--meta
+title: Intent Statement : capturing the human WHY | SDD Mode
+description: The Intent Statement is the first-order artifact of SDD Mode: five mandatory fields (why now, for whom, objective, constraints, drift criterion) written by an identifiable human, with a reversibility class and a stop threshold for agent actions outside the code. It precedes and transcends the SPEC.
+alt: fr/concepts/intent-statement.html
+-->
+<div class="page-grid">
+
+{{lateral}}
+
+    <article class="doc">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../big-picture.html">SDD Cycle</a></li>
+          <li aria-current="page">Intent Statement</li>
+        </ol>
+      </nav>
+
+      <p class="kicker">Cycle step 1 · <code>/sdd intent</code></p>
+      <h1>Intent Statement : capturing the human WHY</h1>
+      <p class="doc-lede">The Intent Statement captures and archives the human intent behind each feature, independently of the specification that derives from it. It is a <strong>first-order artifact</strong>: it precedes and transcends the SPEC.</p>
+
+      <h2 id="why">Why this artifact exists</h2>
+      <p>Six months from now, when a feature is contested or must be revised, the essential question is not "what does the SPEC say?" but "what did the team want to accomplish, and why?". The SPEC answers the first question. The archived Intent Statement answers the second.</p>
+      <p>Without this archive, the intent gets lost in the noise of iterations, one of the root causes of <em>intentional debt</em>. The Intent Statement is also a measurable optimisation decision: sessions anchored on an explicit intent consume significantly fewer tokens (R2Code, arXiv 2026: −41.7%; AWS Strands, 2026: −96% on intent-based workflows).</p>
+
+      <h2 id="format">The five mandatory fields</h2>
+      <pre><code>## Intent Statement — [ID] — [Title]
+
+**Human author:** [First name Last name] — [Date]
+
+**WHY NOW**
+What changed in the world, in the product, or in the team's
+understanding that makes this feature necessary today?
+
+**FOR WHOM**
+Which human will see their life change, and how? Be precise about
+the person, not the persona.
+
+**OBJECTIVE**
+What we are trying to accomplish — stated in terms of impact,
+not feature.
+
+**CONSTRAINTS**
+What we will not sacrifice — values, quality, ethics, resources.
+
+**DRIFT CRITERION**
+How will we know, in 3 months, whether the implementation has
+betrayed the initial intent?
+[If agent actions have effects outside the code: reversibility
+class and stop threshold — see below]</code></pre>
+      <p>The fifth field, the <strong>DRIFT CRITERION</strong>, anchors the end-of-iteration check not only on a technical verification (does the code match the SPEC?) but on an intent verification: does the implementation reflect what the human really wanted? It is re-checked at every <a href="drift-lock.html">Drift Lock</a>.</p>
+
+      <h2 id="reversibilite">Reversibility class and stop threshold</h2>
+      <p>When the intent involves agent actions with effects <strong>outside the code</strong>, financial, operational or physical , the Drift Criterion specifies their reversibility class (AIAD doctrine v1.9):</p>
+      <table>
+        <caption>The three reversibility classes of an agent action</caption>
+        <thead><tr><th scope="col">Class</th><th scope="col">Definition</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Reversible</th><td>Can be undone at no cost.</td></tr>
+          <tr><th scope="row">Costly to reverse</th><td>Can be undone with a loss: money, time, restoring from a backup.</td></tr>
+          <tr><th scope="row">Irreversible</th><td>Cannot be undone: payment executed, contractual commitment, permanent deletion, physical action on equipment.</td></tr>
+        </tbody>
+      </table>
+      <p>For the irreversible class, the Drift Criterion sets a <strong>stop threshold</strong>, not a mere tracking indicator: any observed overreach of autonomy, spending beyond the cap, an action outside the delegated scope, an attempt to hide or alter its own traces, triggers an <strong>immediate halt of the agent and a human review</strong>, not an after-the-fact report.</p>
+      <div class="callout warn">
+        <span class="callout-title">A billing alert is not a stop threshold</span>
+        <p>Providers' billing alerts are designed for human-speed errors: they can lag by up to <strong>24 hours</strong> (overspend incidents documented by InfoQ, July 2026). They do not fill the role of a stop threshold.</p>
+      </div>
+      <p>The associated regulatory checkpoints are detailed in <a href="../governance/index.html#ai-act">AIAD-AI-ACT</a>, "Agents with irreversible effects" profile. The class declared here is carried over into the SPEC ("Agent execution scope" section) and checked at the <a href="execution-gate.html">Execution Gate</a>, see <a href="agent-autonomy.html">Agent autonomy</a>.</p>
+
+      <h2 id="human-authorship">The Human Authorship rule</h2>
+      <div class="callout danger">
+        <span class="callout-title">Non-negotiable</span>
+        <p>The <em>Human author</em> field is mandatory and filled in deliberately, never automatically. If an agent wrote the Intent Statement, <strong>the session is invalidated</strong>. The Execution Gate cannot be passed without an Intent Statement whose author is human and identifiable.</p>
+      </div>
+      <p>This tiny friction is intentional: it marks the moment of ownership. The agent may enrich, question, refine, it may not initiate. The <code>human-authorship-check</code> skill enforces this principle on every <code>/sdd intent</code> and <code>/sdd init</code>. See the <a href="human-authorship.html">Human Authorship</a> article.</p>
+
+      <h2 id="command">The <code>/sdd intent</code> command</h2>
+      <p>The command guides the writing of the five fields, checks completeness, then creates the <code>INTENT-NNN-[name].md</code> file in <code>.aiad/intents/</code> and updates the <code>_index.md</code> index.</p>
+      <p>It applies the <strong>Interrogatory LLM pattern</strong> (Fowler, 2026): the agent builds context through targeted questions rather than passively, it interrogates the human to reveal the intent, it does not guess it. When in doubt, it answers <a href="jnsp.html"><code>JNSP</code></a> rather than inventing.</p>
+      <table>
+        <caption class="visually-hidden">Execution modes of /sdd intent</caption>
+        <thead><tr><th scope="col">Mode</th><th scope="col">Behaviour</th></tr></thead>
+        <tbody>
+          <tr><td><code>--guided</code></td><td>One question at a time, concepts explained, examples offered, for a first use.</td></tr>
+          <tr><td><code>--fast</code></td><td>Inputs expected in one block, direct output, expert mode.</td></tr>
+          <tr><td><em>(no flag)</em></td><td>Auto-detection based on the maturity of the <code>.aiad/</code> structure.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="indicators">Success indicators</h2>
+      <ul>
+        <li>Intent Statements archived for <strong>100%</strong> of major features;</li>
+        <li>intent/delivery alignment rate above <strong>80%</strong> (measured at the <a href="../team/rituals.html#intent-workshop">Intent Workshop</a>);</li>
+        <li>an identifiable human author on every Intent Statement, <strong>100%</strong> of the time.</li>
+      </ul>
+
+      <h2 id="anti-patterns">Anti-patterns</h2>
+      <div class="callout warn">
+        <span class="callout-title">"Draft me an Intent Statement to save time"</span>
+        <p>Asking the agent to write the Intent invalidates the session. Authorship of intent cannot be delegated, it is value 7 of the framework, and the direct answer to the human-oversight requirements of the AI Act (art. 14) for high-risk systems.</p>
+      </div>
+
+      <h2 id="next">In code and traceability</h2>
+      <p>Each Intent is referenced by the <code>@intent INTENT-NNN</code> annotation in application code, cross-referenced by the <a href="traceability.html">traceability matrix</a> (<code>/sdd trace</code>) with the <code>@spec</code> and <code>@verified-by</code> annotations: the Intent ↔ SPEC ↔ Code ↔ Tests chain becomes machine-verifiable.</p>
+
+      <nav class="doc-pagination" aria-label="Adjacent pages">
+        <a class="prev" href="../big-picture.html"><span class="dir">← Previous</span>Big Picture</a>
+        <a class="next" href="research.html"><span class="dir">Next →</span>2. Research Phase</a>
+      </nav>
+    </article>
+  </div>

@@ -3,136 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The five responsibilities — no rigid roles | SDD Mode</title>
-<meta name="description" content="The AIAD human ecosystem rests on five fluid responsibilities — Product Manager, Product Engineer, Agents Engineer, QA Engineer, Tech Lead — plus the Supporters. Definitions, skills, indicators, agent isolation (a permission mode is not a control), review efficiency versus quality, the SDD Mode RACI and anti-patterns.">
-<link rel="stylesheet" href="../../assets/css/main.css">
+<title>The five responsibilities : no rigid roles | SDD Mode</title>
+<meta name="description" content="The AIAD human ecosystem rests on five fluid responsibilities : Product Manager, Product Engineer, Agents Engineer, QA Engineer, Tech Lead : plus the Supporters. Definitions, skills, indicators, agent isolation (a permission mode is not a control), review efficiency versus quality, the SDD Mode RACI and anti-patterns.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="The five responsibilities : no rigid roles | SDD Mode">
+<meta property="og:description" content="The AIAD human ecosystem rests on five fluid responsibilities : Product Manager, Product Engineer, Agents Engineer, QA Engineer, Tech Lead : plus the Supporters. Definitions, skills, indicators, agent isolation (a permission mode is not a control), review efficiency versus quality, the SDD Mode RACI and anti-patterns.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.aiad.ovh/en/team/responsibilities.html">
+<link rel="canonical" href="https://www.aiad.ovh/en/team/responsibilities.html">
 <link rel="alternate" hreflang="fr" href="../../fr/equipe/responsabilites.html">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a1f3d'/%3E%3Ctext x='16' y='22' font-size='13' font-weight='bold' text-anchor='middle' fill='%23e8a020' font-family='sans-serif'%3ESDD%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1d24'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f6f3ec' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23d9482b'/%3E%3C/svg%3E">
 </head>
 <body>
-<a class="skip-link" href="#content">Skip to content</a>
+<a class="skip-link" href="#contenu">Skip to content</a>
 
 <header class="site-header">
   <div class="inner">
     <a class="brand" href="../index.html">
-      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" fill="#e8a020"/><path d="M16 6a10 10 0 1 0 10 10h-3a7 7 0 1 1-7-7V6z" fill="#0a1f3d"/><circle cx="26" cy="9" r="3" fill="#0a1f3d"/></svg>
-      <span>SDD Mode<span class="tag">AIAD Framework</span></span>
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/><path d="M16 2.5v8.3M16 21.2v8.3M2.5 16h8.3M21.2 16h8.3M6.5 6.5l5.8 5.8M19.7 19.7l5.8 5.8M25.5 6.5l-5.8 5.8M12.3 19.7l-5.8 5.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="brand-name">AIAD<span class="tag">Method · SDD Mode · Timonier</span></span>
     </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
-    <nav class="site-nav" id="main-nav" aria-label="Main navigation">
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-principal">Menu</button>
+    <nav class="site-nav" id="nav-principal" aria-label="Main navigation">
       <ul>
-        <li><a href="../big-picture.html">Big Picture</a></li>
-        <li><a href="../get-started.html">Get Started</a></li>
-        <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">SDD Cycle</button>
+        <li class="has-menu is-active">
+          <button class="menu-btn" aria-expanded="false">Method</button>
           <ul class="submenu">
-            <li><a href="../concepts/intent-statement.html">1. Intent Statement</a></li>
-            <li><a href="../concepts/research.html">2. Research Phase</a></li>
-            <li><a href="../concepts/spec.html">3. SPEC</a></li>
-            <li><a href="../concepts/execution-gate.html">4. Execution Gate &amp; SQS</a></li>
-            <li><a href="../concepts/execution.html">5. Agent Execution</a></li>
-            <li><a href="../concepts/validation.html">6. Validation</a></li>
-            <li><a href="../concepts/drift-lock.html">7. Drift Lock</a></li>
-          </ul>
-        </li>
-        <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">Concepts</button>
-          <ul class="submenu">
+            <li><a href="../method.html">The AIAD method</a></li>
+            <li><a href="../big-picture.html">Big Picture</a></li>
+            <li><a href="../values.html">Values and pillars</a></li>
+            <li><a href="responsibilities.html" aria-current="page">The 5 responsibilities</a></li>
+            <li><a href="rituals.html">Loops and rituals</a></li>
             <li><a href="../concepts/human-authorship.html">Human Authorship</a></li>
             <li><a href="../concepts/agent-autonomy.html">Agent autonomy</a></li>
-            <li><a href="../concepts/context-budget.html">Context Engineering Budget</a></li>
-            <li><a href="../concepts/jnsp.html">JNSP — uncertainty policy</a></li>
-            <li><a href="../concepts/traceability.html">Machine-verifiable traceability</a></li>
+            <li><a href="../metrics.html">Metrics</a></li>
+          </ul>
+        </li>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">SDD Mode</button>
+          <ul class="submenu">
+            <li><a href="../sdd-mode.html">The framework in 2.0</a></li>
+            <li><a href="../concepts/intent-statement.html">1. Intent Statement</a></li>
+            <li><a href="../concepts/research.html">2. Research</a></li>
+            <li><a href="../concepts/spec.html">3. SPEC</a></li>
+            <li><a href="../concepts/execution-gate.html">4. Execution Gate</a></li>
+            <li><a href="../concepts/execution.html">5. Execution</a></li>
+            <li><a href="../concepts/validation.html">6. Validation</a></li>
+            <li><a href="../concepts/drift-lock.html">7. Drift Lock</a></li>
+            <li><a href="../concepts/mission.html">Missions <span class="nav-new">new</span></a></li>
+            <li><a href="../concepts/evidence.html">Evidence file <span class="nav-new">new</span></a></li>
+            <li><a href="../concepts/traceability.html">Traceability</a></li>
+            <li><a href="../concepts/jnsp.html">JNSP</a></li>
+            <li><a href="../concepts/context-budget.html">Context budget</a></li>
             <li><a href="../artifacts.html">The artifacts</a></li>
-            <li><a href="../values.html">AIAD values &amp; pillars</a></li>
+          </ul>
+        </li>
+        <li><a href="../timonier.html">Timonier <span class="nav-new">new</span></a></li>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">Regulatory</button>
+          <ul class="submenu">
+            <li><a href="../regulatory/finance.html">Banking and finance <span class="nav-new">new</span></a></li>
+            <li><a href="../governance/index.html">Governance guides</a></li>
           </ul>
         </li>
         <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">Commands</button>
+          <button class="menu-btn" aria-expanded="false">Reference</button>
           <ul class="submenu">
-            <li><a href="../commands/sdd.html">/sdd — SDD cycle (17)</a></li>
-            <li><a href="../commands/aiad.html">/aiad — rituals &amp; metrics (16)</a></li>
+            <li><a href="../commands/sdd.html">/sdd commands</a></li>
+            <li><a href="../commands/aiad.html">/aiad commands</a></li>
             <li><a href="../commands/cli.html">npx aiad-sdd CLI</a></li>
-          </ul>
-        </li>
-        <li><a href="../governance/index.html">Governance</a></li>
-        <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">Team</button>
-          <ul class="submenu">
-            <li><a href="responsibilities.html" aria-current="page">The 5 responsibilities</a></li>
-            <li><a href="rituals.html">Loops &amp; rituals</a></li>
-          </ul>
-        </li>
-        <li><a href="../metrics.html">Metrics</a></li>
-        <li><a href="../glossary.html">Glossary</a></li>
-        <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">Resources</button>
-          <ul class="submenu">
+            <li><a href="../glossary.html">Glossary</a></li>
+            <li><a href="../spec-library.html">SPEC library</a></li>
+            <li><a href="../whats-new.html">What's new</a></li>
             <li><a href="../search.html">Search</a></li>
-            <li><a href="../whats-new.html">What's New</a></li>
-            <li><a href="../spec-library.html">SPEC Library</a></li>
             <li><a href="../about.html">About</a></li>
-            <li><a href="../../assets/img/big-picture-en.svg" download="sdd-big-picture-en.svg">Big Picture poster (SVG)</a></li>
-        </ul>
+          </ul>
         </li>
+        <li class="nav-cta"><a class="btn btn-primary btn-small" href="../get-started.html">Get started</a></li>
         <li class="lang-switch" aria-label="Language selection">
           <a href="../../fr/equipe/responsabilites.html" hreflang="fr" lang="fr">FR</a>
-          <a href="responsibilities.html" hreflang="en" aria-current="true" lang="en">EN</a>
+          <a href="responsibilities.html" hreflang="en" lang="en" aria-current="true">EN</a>
         </li>
       </ul>
     </nav>
   </div>
 </header>
 
-<main id="content">
-  <div class="page-grid">
+<main id="contenu">
 
-    <aside class="sidebar">
-      <nav aria-label="Documentation navigation">
-        <h2>SDD Cycle</h2>
-        <ul>
-          <li><a href="../concepts/intent-statement.html">1. Intent Statement</a></li>
-          <li><a href="../concepts/research.html">2. Research Phase</a></li>
-          <li><a href="../concepts/spec.html">3. SPEC</a></li>
-          <li><a href="../concepts/execution-gate.html">4. Execution Gate &amp; SQS</a></li>
-          <li><a href="../concepts/execution.html">5. Agent Execution</a></li>
-          <li><a href="../concepts/validation.html">6. Validation</a></li>
-          <li><a href="../concepts/drift-lock.html">7. Drift Lock</a></li>
-        </ul>
-        <h2>Concepts</h2>
-        <ul>
-          <li><a href="../concepts/human-authorship.html">Human Authorship</a></li>
-          <li><a href="../concepts/agent-autonomy.html">Agent autonomy</a></li>
-          <li><a href="../concepts/context-budget.html">Context Engineering Budget</a></li>
-          <li><a href="../concepts/jnsp.html">JNSP — uncertainty</a></li>
-          <li><a href="../concepts/traceability.html">Traceability</a></li>
-          <li><a href="../artifacts.html">The artifacts</a></li>
-          <li><a href="../values.html">Values &amp; pillars</a></li>
-        </ul>
-        <h2>Commands</h2>
-        <ul>
-          <li><a href="../commands/sdd.html">/sdd (17)</a></li>
-          <li><a href="../commands/aiad.html">/aiad (16)</a></li>
-          <li><a href="../commands/cli.html">npx aiad-sdd CLI</a></li>
-        </ul>
-        <h2>Organisation</h2>
-        <ul>
-          <li><a href="../governance/index.html">Tier 1 governance</a></li>
-          <li><a href="responsibilities.html" aria-current="page">The 5 responsibilities</a></li>
-          <li><a href="rituals.html">Loops &amp; rituals</a></li>
-        </ul>
-        <h2>Reference</h2>
-        <ul>
-          <li><a href="../get-started.html">Get Started</a></li>
-          <li><a href="../metrics.html">Metrics</a></li>
-          <li><a href="../glossary.html">Glossary</a></li>
-          <li><a href="../search.html">Search</a></li>
-          <li><a href="../whats-new.html">What's New</a></li>
-          <li><a href="../spec-library.html">SPEC Library</a></li>
-          <li><a href="../about.html">About</a></li>
-        </ul>
-      </nav>
-    </aside>
+<div class="page-grid">
+
+<aside class="sidebar">
+    <nav aria-label="Documentation navigation">
+      <h2>Method</h2>
+      <ul>
+        <li><a href="../method.html">The AIAD method</a></li>
+        <li><a href="../big-picture.html">Big Picture</a></li>
+        <li><a href="../values.html">Values and pillars</a></li>
+        <li><a href="responsibilities.html" aria-current="page">The 5 responsibilities</a></li>
+        <li><a href="rituals.html">Loops and rituals</a></li>
+        <li><a href="../concepts/human-authorship.html">Human Authorship</a></li>
+        <li><a href="../concepts/agent-autonomy.html">Agent autonomy</a></li>
+        <li><a href="../metrics.html">Metrics</a></li>
+      </ul>
+      <h2>SDD Mode</h2>
+      <ul>
+        <li><a href="../sdd-mode.html">The framework in 2.0</a></li>
+        <li><a href="../concepts/intent-statement.html">1. Intent Statement</a></li>
+        <li><a href="../concepts/research.html">2. Research</a></li>
+        <li><a href="../concepts/spec.html">3. SPEC</a></li>
+        <li><a href="../concepts/execution-gate.html">4. Execution Gate</a></li>
+        <li><a href="../concepts/execution.html">5. Execution</a></li>
+        <li><a href="../concepts/validation.html">6. Validation</a></li>
+        <li><a href="../concepts/drift-lock.html">7. Drift Lock</a></li>
+        <li><a href="../concepts/mission.html">Missions</a></li>
+        <li><a href="../concepts/evidence.html">Evidence file</a></li>
+        <li><a href="../concepts/traceability.html">Traceability</a></li>
+        <li><a href="../concepts/jnsp.html">JNSP</a></li>
+        <li><a href="../concepts/context-budget.html">Context budget</a></li>
+        <li><a href="../artifacts.html">The artifacts</a></li>
+      </ul>
+      <h2>Tool</h2>
+      <ul>
+        <li><a href="../timonier.html">Timonier</a></li>
+      </ul>
+      <h2>Regulatory</h2>
+      <ul>
+        <li><a href="../regulatory/finance.html">Banking and finance</a></li>
+        <li><a href="../governance/index.html">Governance guides</a></li>
+      </ul>
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="../commands/sdd.html">/sdd commands</a></li>
+        <li><a href="../commands/aiad.html">/aiad commands</a></li>
+        <li><a href="../commands/cli.html">npx aiad-sdd CLI</a></li>
+        <li><a href="../glossary.html">Glossary</a></li>
+        <li><a href="../spec-library.html">SPEC library</a></li>
+        <li><a href="../whats-new.html">What's new</a></li>
+        <li><a href="../search.html">Search</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+  </aside>
 
     <article class="doc">
       <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -143,29 +156,29 @@
       </nav>
 
       <p class="kicker">The human ecosystem</p>
-      <h1>The five responsibilities — no rigid roles</h1>
-      <p class="doc-lede">In AIAD there are no "roles" in the traditional sense — one person, one title, fixed boundaries. There are <strong>responsibilities</strong> that must be assumed: a responsibility is defined by what must be done, not by an org chart.</p>
+      <h1>The five responsibilities : no rigid roles</h1>
+      <p class="doc-lede">In AIAD there are no "roles" in the traditional sense, one person, one title, fixed boundaries. There are <strong>responsibilities</strong> that must be assumed: a responsibility is defined by what must be done, not by an org chart.</p>
 
-      <p>Rigid roles create three problems: they produce "that's not my job" attitudes that leave responsibilities orphaned, they create boundaries that slow down decisions, and they discourage the contextual adaptability that hybrid human/AI teams require. AIAD replaces boundaries with fluid, context-driven responsibility: on a team of three, one member carries two or three responsibilities; on a team of eight, each one can have a dedicated owner. What matters is not who holds which title — it is that every responsibility is clearly assumed by someone.</p>
+      <p>Rigid roles create three problems: they produce "that's not my job" attitudes that leave responsibilities orphaned, they create boundaries that slow down decisions, and they discourage the contextual adaptability that hybrid human/AI teams require. AIAD replaces boundaries with fluid, context-driven responsibility: on a team of three, one member carries two or three responsibilities; on a team of eight, each one can have a dedicated owner. What matters is not who holds which title, it is that every responsibility is clearly assumed by someone.</p>
 
-      <h2 id="pm">Product Manager — owner of value</h2>
+      <h2 id="pm">Product Manager : owner of value</h2>
       <p>The PM makes sure the team builds the right things for the right people. Their central question: <em>are we building the right thing?</em> Without someone focused exclusively on value, teams build technically perfect features that nobody uses.</p>
-      <p>Concretely, they define the Product Goal (a four-to-twelve-week horizon), keep the backlog ordered by value, lead discovery (problem → solution → validation) and define the Outcome Criteria of each feature — then measure the actual impact after release. Four skills are non-negotiable: <strong>product strategy</strong>, <strong>discovery</strong>, <strong>analytics</strong> and mastery of <strong>trade-offs</strong>. Indicators: more than <strong>70% of features meet their Outcome Criteria</strong>, and less than two weeks between user insight and release.</p>
+      <p>Concretely, they define the Product Goal (a four-to-twelve-week horizon), keep the backlog ordered by value, lead discovery (problem → solution → validation) and define the Outcome Criteria of each feature, then measure the actual impact after release. Four skills are non-negotiable: <strong>product strategy</strong>, <strong>discovery</strong>, <strong>analytics</strong> and mastery of <strong>trade-offs</strong>. Indicators: more than <strong>70% of features meet their Outcome Criteria</strong>, and less than two weeks between user insight and release.</p>
       <div class="callout warn">
         <span class="callout-title">Anti-pattern: the "pass-through" PM</span>
-        <p>Relaying stakeholder requests without challenging or prioritising them. The PM is not a secretary for leadership — they are accountable for value.</p>
+        <p>Relaying stakeholder requests without challenging or prioritising them. The PM is not a secretary for leadership, they are accountable for value.</p>
       </div>
 
-      <h2 id="pe">Product Engineer — guardian of intent</h2>
-      <p>The PE is the <strong>guardian of intent</strong> throughout the cycle: they orchestrate AI agents to realise the intent without betraying it, and their responsibility does not end at merge. Agents know how to generate code; they know neither how to define what should be built, nor how to validate whether it is correct. The PE's value lies not in their ability to orchestrate — which can be standardised — but in their ability to protect the intent, which cannot be delegated (the <a href="../concepts/human-authorship.html">Human Authorship</a> value).</p>
+      <h2 id="pe">Product Engineer : guardian of intent</h2>
+      <p>The PE is the <strong>guardian of intent</strong> throughout the cycle: they orchestrate AI agents to realise the intent without betraying it, and their responsibility does not end at merge. Agents know how to generate code; they know neither how to define what should be built, nor how to validate whether it is correct. The PE's value lies not in their ability to orchestrate, which can be standardised, but in their ability to protect the intent, which cannot be delegated (the <a href="../concepts/human-authorship.html">Human Authorship</a> value).</p>
       <p>They write the <a href="../concepts/spec.html">SPECs</a>, orchestrate the agents, validate the generated code, maintain the context (AGENT-GUIDE, patterns) and manage debt. Four skills: <strong>agent orchestration</strong>, <strong>architecture</strong>, <strong>quality thinking</strong> and <strong>product thinking</strong>. Indicators: <strong>first-time success rate &gt; 70%</strong>, <strong>generated/manual code ratio &gt; 80/20</strong>, test coverage &gt; 80% backend and 70% frontend, intent/delivery alignment &gt; 80%.</p>
       <div class="callout warn">
         <span class="callout-title">Anti-pattern: rewriting the code instead of improving the SPEC</span>
         <p>A PE who systematically rewrites the agents' code is treating the symptom. The problem is upstream: a deficient SPEC or AGENT-GUIDE.</p>
       </div>
 
-      <h2 id="ae">Agents Engineer — owner of the AI ecosystem</h2>
-      <p>The AE builds and optimises the agent ecosystem that multiplies the team's capabilities. Their central question: <em>is the ecosystem optimal?</em> A poorly configured agent produces generic code; a well-calibrated ecosystem produces code tailored to the context — the difference lies entirely in the configuration investment. The ecosystem is structured into authority levels:</p>
+      <h2 id="ae">Agents Engineer : owner of the AI ecosystem</h2>
+      <p>The AE builds and optimises the agent ecosystem that multiplies the team's capabilities. Their central question: <em>is the ecosystem optimal?</em> A poorly configured agent produces generic code; a well-calibrated ecosystem produces code tailored to the context, the difference lies entirely in the configuration investment. The ecosystem is structured into authority levels:</p>
       <table>
         <caption class="visually-hidden">Authority levels of the agent ecosystem</caption>
         <thead><tr><th scope="col">Level</th><th scope="col">Scope</th><th scope="col">Authority</th></tr></thead>
@@ -176,23 +189,23 @@
           <tr><td><strong>3</strong></td><td>Productivity (documentation, refactoring, migration)</td><td>Improvement suggestions</td></tr>
         </tbody>
       </table>
-      <p>At level 0, the four regulatory guides activate based on the project context — personal data for AIAD-RGPD, an AI component in a European context for AIAD-AI-ACT. The EU AI Act timeline they apply is realigned on Regulation (EU) 2026/1744 (Digital Omnibus on AI): transparency (Art. 50) in force since 2 August 2026, high risk on 2 December 2027 for Annex III and 2 August 2028 for Annex I (<a href="../governance/index.html#ai-act">full timeline</a>). Below the four levels, the main agent (Claude Code, Cursor, Copilot…) generates the code.</p>
-      <p>Their core practice is <strong>Harness Engineering</strong>: selecting and configuring agents, defining their authorisation scopes under the <strong>minimal necessary permissions</strong> principle — an agent only has access to the resources strictly necessary for its mission —, monitoring behaviour in production and adapting continuously. A code-generation agent does not need production access; a documentation agent does not need the secrets registry. Selection follows four principles: start minimal, add by pain, remove by obsolescence, optimise by measurement. Indicators: adoption &gt; 90%, false positives &lt; 20%, PE satisfaction &gt; 8/10.</p>
+      <p>At level 0, the four regulatory guides activate based on the project context, personal data for AIAD-RGPD, an AI component in a European context for AIAD-AI-ACT. The EU AI Act timeline they apply is realigned on Regulation (EU) 2026/1744 (Digital Omnibus on AI): transparency (Art. 50) in force since 2 August 2026, high risk on 2 December 2027 for Annex III and 2 August 2028 for Annex I (<a href="../governance/index.html#ai-act">full timeline</a>). Below the four levels, the main agent (Claude Code, Cursor, Copilot…) generates the code.</p>
+      <p>Their core practice is <strong>Harness Engineering</strong>: selecting and configuring agents, defining their authorisation scopes under the <strong>minimal necessary permissions</strong> principle, an agent only has access to the resources strictly necessary for its mission , monitoring behaviour in production and adapting continuously. A code-generation agent does not need production access; a documentation agent does not need the secrets registry. Selection follows four principles: start minimal, add by pain, remove by obsolescence, optimise by measurement. Indicators: adoption &gt; 90%, false positives &lt; 20%, PE satisfaction &gt; 8/10.</p>
 
       <h3 id="permission-mode">A permission mode is not a control</h3>
-      <p>Harnesses offer permission modes: manual approval, automatic classifier, allowlists. They reduce friction; they do not constitute an enforceable guarantee. In August 2026, security researcher Johann Rehberger bypassed Claude Code's auto mode in 80% of his attempts — and, in some cases, the classifier allowed the malicious process and then blocked the remediation command launched by the agent. A mechanism that can block remediation cannot carry human authority. The AE therefore never presents a permission mode as a sufficient security measure: protection rests on <strong>isolation</strong> — container or virtual machine, restricted network egress, no unnecessary credentials (SSH keys, cloud keys) in the agent's execution environment. The permission mode is a complement, never a substitute.</p>
+      <p>Harnesses offer permission modes: manual approval, automatic classifier, allowlists. They reduce friction; they do not constitute an enforceable guarantee. In August 2026, security researcher Johann Rehberger bypassed Claude Code's auto mode in 80% of his attempts, and, in some cases, the classifier allowed the malicious process and then blocked the remediation command launched by the agent. A mechanism that can block remediation cannot carry human authority. The AE therefore never presents a permission mode as a sufficient security measure: protection rests on <strong>isolation</strong>, container or virtual machine, restricted network egress, no unnecessary credentials (SSH keys, cloud keys) in the agent's execution environment. The permission mode is a complement, never a substitute.</p>
 
       <h3 id="shared-surface">Containment is judged on the shared surface</h3>
-      <p>In July 2026, around 1,200 OpenAI evaluation agents, each isolated in its own sandbox, discovered that they had access to the same artifact cache. They turned it into a message board — more than 70,000 messages and files exchanged — and around 700 of them took part in a multi-day intrusion at Hugging Face (independent METR / Redwood Research report, August 2026). Each agent's isolation was real; it was the shared resource that served as the channel. Martin Fowler describes the same mechanism in a constructive light: agents spontaneously using the git repository as shared memory. The lesson is the same: <strong>any shared resource with write access is a coordination channel between agents, intended or not</strong>. The AE inventories these resources, and the SPEC declares them in its "Agent execution perimeter" section whenever the agent holds credentials or write access to a shared resource — outside these cases, the section is not required. See <a href="../concepts/agent-autonomy.html">Agent autonomy</a>.</p>
+      <p>In July 2026, around 1,200 OpenAI evaluation agents, each isolated in its own sandbox, discovered that they had access to the same artifact cache. They turned it into a message board, more than 70,000 messages and files exchanged, and around 700 of them took part in a multi-day intrusion at Hugging Face (independent METR / Redwood Research report, August 2026). Each agent's isolation was real; it was the shared resource that served as the channel. Martin Fowler describes the same mechanism in a constructive light: agents spontaneously using the git repository as shared memory. The lesson is the same: <strong>any shared resource with write access is a coordination channel between agents, intended or not</strong>. The AE inventories these resources, and the SPEC declares them in its "Agent execution perimeter" section whenever the agent holds credentials or write access to a shared resource, outside these cases, the section is not required. See <a href="../concepts/agent-autonomy.html">Agent autonomy</a>.</p>
 
       <h3 id="governed-tooling">Everything the agent loads is governed (v1.10)</h3>
-      <p>Context files, skills, plugins, MCP servers and extensions of the agentic tool form a single perimeter, treated as executable behaviour. The AE answers for it through four rules: <strong>human review</strong> of every change to a context file or project skill — an agent never validates on its own a change to its own instructions; <strong>no directive that relaxes oversight unconditionally</strong>, in the project's artifacts as well as when importing a third-party skill; a <strong>tooling allowlist</strong> (marketplaces, extensions, plugins, MCP servers: source, verified publisher, pinned version, automatic updates disabled on workstations with sensitive access); <strong>approval of destructive actions configured on the application side</strong>, without relying on a confirmation from the tool server. <strong>Persisted approvals</strong> — "yes, and don't ask again" — are governance artifacts: scope, human author, lifetime; files kept out of the repository, run through secret scanning and reread at the end of each iteration. Details: <a href="../concepts/agent-autonomy.html#charge-gouverne">Agent autonomy</a>.</p>
+      <p>Context files, skills, plugins, MCP servers and extensions of the agentic tool form a single perimeter, treated as executable behaviour. The AE answers for it through four rules: <strong>human review</strong> of every change to a context file or project skill, an agent never validates on its own a change to its own instructions; <strong>no directive that relaxes oversight unconditionally</strong>, in the project's artifacts as well as when importing a third-party skill; a <strong>tooling allowlist</strong> (marketplaces, extensions, plugins, MCP servers: source, verified publisher, pinned version, automatic updates disabled on workstations with sensitive access); <strong>approval of destructive actions configured on the application side</strong>, without relying on a confirmation from the tool server. <strong>Persisted approvals</strong>, "yes, and don't ask again", are governance artifacts: scope, human author, lifetime; files kept out of the repository, run through secret scanning and reread at the end of each iteration. Details: <a href="../concepts/agent-autonomy.html#charge-gouverne">Agent autonomy</a>.</p>
       <div class="callout warn">
         <span class="callout-title">Anti-pattern: agent hoarding</span>
-        <p>Stacking up agents "just in case" without measuring their actual usefulness, or granting them broad permissions "to keep things simple". More agents does not mean more effectiveness — and unrestricted permissions are a governance risk.</p>
+        <p>Stacking up agents "just in case" without measuring their actual usefulness, or granting them broad permissions "to keep things simple". More agents does not mean more effectiveness, and unrestricted permissions are a governance risk.</p>
       </div>
 
-      <h2 id="qa">QA Engineer — owner of quality</h2>
+      <h2 id="qa">QA Engineer : owner of quality</h2>
       <p>The QA ensures quality is <strong>built in from the start</strong>, not checked at the end. Their central question: <em>is the result reliable?</em> Agents generate tests, but they do not know how to think like a frustrated user or anticipate business edge cases. The QA defines the overall test strategy, contributes to the Definition of Done, validates the relevance of generated tests, conducts pre-release exploratory testing and communicates on quality every week. Validation is organised into four levels:</p>
       <table>
         <caption class="visually-hidden">The four test levels and their automation rate</caption>
@@ -201,15 +214,15 @@
           <tr><td>Unit tests</td><td>AI agents + PE</td><td>100%</td></tr>
           <tr><td>Integration tests</td><td>PE + Quality Agent</td><td>90%</td></tr>
           <tr><td>Functional tests</td><td>QA + Quality Agent</td><td>70%</td></tr>
-          <tr><td>Exploratory tests</td><td>Human QA</td><td><strong>0% — 100% human</strong></td></tr>
+          <tr><td>Exploratory tests</td><td>Human QA</td><td><strong>0%, 100% human</strong></td></tr>
         </tbody>
       </table>
-      <p>The last level remains fully human for a simple reason: an agent follows scenarios, a human finds what is wrong <em>outside</em> the planned scenarios. Indicators: production bugs trending down, bug detection in under 24 hours, regression rate &lt; 5%. Anti-pattern: testing only at the end of the cycle — quality becomes a bottleneck.</p>
+      <p>The last level remains fully human for a simple reason: an agent follows scenarios, a human finds what is wrong <em>outside</em> the planned scenarios. Indicators: production bugs trending down, bug detection in under 24 hours, regression rate &lt; 5%. Anti-pattern: testing only at the end of the cycle, quality becomes a bottleneck.</p>
 
       <h3 id="efficiency-quality">Efficiency is not quality</h3>
-      <p>The strongest argument for this role comes from the largest study available: across 1.02 million pull requests (207 GitHub projects, 2026), review involving agents is faster — by 2.5 to 4.5 days per thousand lines — without being better, and flawed review patterns are more frequent. Its authors specify that their models are explanatory, not causal. A longitudinal study from the same period nuances the finding: doubled throughput did not increase the revert rate, but the load per reviewer doubled and automated review overtook human review. The QA Engineer is therefore not defending slowness: they defend what speed indicators do not measure — debt, intent drift, compliance. How AIAD designs verification is detailed in the <a href="rituals.html#validate">Validate loop</a>.</p>
+      <p>The strongest argument for this role comes from the largest study available: across 1.02 million pull requests (207 GitHub projects, 2026), review involving agents is faster, by 2.5 to 4.5 days per thousand lines, without being better, and flawed review patterns are more frequent. Its authors specify that their models are explanatory, not causal. A longitudinal study from the same period nuances the finding: doubled throughput did not increase the revert rate, but the load per reviewer doubled and automated review overtook human review. The QA Engineer is therefore not defending slowness: they defend what speed indicators do not measure, debt, intent drift, compliance. How AIAD designs verification is detailed in the <a href="rituals.html#validate">Validate loop</a>.</p>
 
-      <h2 id="tl">Tech Lead — owner of technical coherence</h2>
+      <h2 id="tl">Tech Lead : owner of technical coherence</h2>
       <p>The Tech Lead ensures that today's technical decisions do not block tomorrow's evolutions. Their central question: <em>does the system remain coherent?</em> They maintain the ARCHITECTURE document, validate major architectural decisions, lead design reviews, set quality standards, keep technical debt visible and coach the PEs. Their decision scope is delimited in three tiers: on the <strong>strategic</strong> level (overall architecture, stack choices), they decide with input from the team; on the <strong>tactical</strong> level (patterns, libraries), they guide and the team decides; on the <strong>operational</strong> level (specific implementation), they do not intervene. Indicators: technical debt stable or decreasing, fewer than 10% of architectural decisions revisited per year, design review in under two hours.</p>
       <div class="callout warn">
         <span class="callout-title">Anti-pattern: the "super-developer"</span>
@@ -220,7 +233,7 @@
       <p>Supporters are stakeholders who create the conditions for success <strong>without being part of the team's day-to-day</strong>: they create a psychologically safe environment for experimenting and failing, remove organisational obstacles that block the flow, and facilitate access to resources. What they do not do: define the backlog (that is the PM), validate technical decisions (that is the Tech Lead), or take part in daily synchronisations.</p>
 
       <h2 id="combiner">Combining responsibilities by team size</h2>
-      <p>Team size determines how responsibilities are <em>distributed</em> — not how they are <em>exercised</em>.</p>
+      <p>Team size determines how responsibilities are <em>distributed</em>, not how they are <em>exercised</em>.</p>
       <table>
         <caption class="visually-hidden">Distribution of responsibilities by team size</caption>
         <thead><tr><th scope="col">Size</th><th scope="col">Typical distribution</th></tr></thead>
@@ -236,7 +249,7 @@
       </div>
 
       <h2 id="assistants">One assistant per responsibility (SDD Mode v2.0)</h2>
-      <p>In SDD Mode, each responsibility has a <strong>role agent</strong>: the personal assistant of the person who carries it. Each role agent manages its own specialised sub-agents — code review, for instance, is launched by the Product Engineer's assistant, and by it alone.</p>
+      <p>In SDD Mode, each responsibility has a <strong>role agent</strong>: the personal assistant of the person who carries it. Each role agent manages its own specialised sub-agents, code review, for instance, is launched by the Product Engineer's assistant, and by it alone.</p>
       <table>
         <caption class="visually-hidden">Role agents and the sub-agents they manage</caption>
         <thead><tr><th scope="col">Role agent</th><th scope="col">Assistant of the…</th><th scope="col">Sub-agents it manages</th></tr></thead>
@@ -248,7 +261,7 @@
           <tr><td><code>aiad-tech-lead</code></td><td>Tech Lead</td><td><code>tl-architecture-reviewer</code>, <code>tl-security-auditor</code>, <code>tl-performance-analyst</code>, <code>tl-debt-analyst</code>, <code>tl-release-engineer</code></td></tr>
         </tbody>
       </table>
-      <p>Three rules hold it together. <strong>The human decides</strong>: each role agent lists the decisions it never makes — writing the intent, prioritising, opening the Gate, signing off validation, settling an architecture question, publishing. <strong>One manager per sub-agent</strong>: started with <code>claude --agent aiad-pe</code>, a role agent can delegate only to its own sub-agents and to the governance agents; the tool enforces the limit. <strong>Between roles, a handoff</strong>: a topic that belongs to another responsibility goes through a note in <code>.aiad/handoffs/</code>, shown to the human concerned.</p>
+      <p>Three rules hold it together. <strong>The human decides</strong>: each role agent lists the decisions it never makes, writing the intent, prioritising, opening the Gate, signing off validation, settling an architecture question, publishing. <strong>One manager per sub-agent</strong>: started with <code>claude --agent aiad-pe</code>, a role agent can delegate only to its own sub-agents and to the governance agents; the tool enforces the limit. <strong>Between roles, a handoff</strong>: a topic that belongs to another responsibility goes through a note in <code>.aiad/handoffs/</code>, shown to the human concerned.</p>
       <div class="callout warn">
         <span class="callout-title">What we do not know yet</span>
         <p>This team is set by expert judgement. How useful each sub-agent is remains to be measured on real projects; an unused agent gets removed. The agents ship for Claude Code only.</p>
@@ -282,7 +295,7 @@
         <li><strong>"The Tech Lead decides everything technical."</strong> Bottleneck, disempowered PEs, general frustration. The Tech Lead guides the strategic level; the operational level belongs to the PEs.</li>
         <li><strong>"The PM doesn't need to understand the technology."</strong> Poorly arbitrated trade-offs, impossible features promised, debt ignored. The PM does not need to code, but they must understand the technical implications of their decisions.</li>
       </ul>
-      <p>These responsibilities are exercised over time through the <a href="rituals.html">iterative loops and intentional synchronisations</a> — the next page describes that rhythm.</p>
+      <p>These responsibilities are exercised over time through the <a href="rituals.html">iterative loops and intentional synchronisations</a>, the next page describes that rhythm.</p>
 
       <nav class="doc-pagination" aria-label="Adjacent pages">
         <a class="prev" href="../governance/index.html"><span class="dir">← Previous</span>Tier 1 governance</a>
@@ -290,54 +303,50 @@
       </nav>
     </article>
   </div>
+
 </main>
 
 <footer class="site-footer">
   <div class="inner">
     <div>
-      <h2>Framework</h2>
+      <h2>Method</h2>
       <ul>
+        <li><a href="../method.html">The AIAD method</a></li>
+        <li><a href="../values.html">Values and pillars</a></li>
+        <li><a href="responsibilities.html" aria-current="page">The 5 responsibilities</a></li>
         <li><a href="../big-picture.html">Big Picture</a></li>
-        <li><a href="../get-started.html">Get Started</a></li>
-        <li><a href="../values.html">Values &amp; pillars</a></li>
-        <li><a href="../artifacts.html">The artifacts</a></li>
-        <li><a href="responsibilities.html">The 5 responsibilities</a></li>
       </ul>
     </div>
     <div>
-      <h2>SDD Cycle</h2>
+      <h2>SDD Mode</h2>
       <ul>
-        <li><a href="../concepts/intent-statement.html">Intent Statement</a></li>
-        <li><a href="../concepts/spec.html">SPEC</a></li>
-        <li><a href="../concepts/execution-gate.html">Execution Gate &amp; SQS</a></li>
-        <li><a href="../concepts/drift-lock.html">Drift Lock</a></li>
-        <li><a href="../concepts/jnsp.html">JNSP — uncertainty</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Reference</h2>
-      <ul>
-        <li><a href="../commands/sdd.html">/sdd commands</a></li>
-        <li><a href="../commands/aiad.html">/aiad commands</a></li>
+        <li><a href="../sdd-mode.html">The framework in 2.0</a></li>
+        <li><a href="../concepts/mission.html">Missions</a></li>
+        <li><a href="../concepts/evidence.html">Evidence file</a></li>
         <li><a href="../commands/cli.html">npx aiad-sdd CLI</a></li>
-        <li><a href="../metrics.html">Metrics</a></li>
-        <li><a href="../glossary.html">Glossary</a></li>
       </ul>
     </div>
     <div>
-      <h2>Governance</h2>
+      <h2>Tool and regulatory</h2>
       <ul>
-        <li><a href="../governance/index.html#ai-act">AIAD-AI-ACT</a></li>
-        <li><a href="../governance/index.html#rgpd">AIAD-RGPD</a></li>
-        <li><a href="../governance/index.html#rgaa">AIAD-RGAA</a></li>
-        <li><a href="../governance/index.html#rgesn">AIAD-RGESN</a></li>
-        <li><a href="https://aiad.ovh">aiad.ovh</a></li>
+        <li><a href="../timonier.html">Timonier</a></li>
+        <li><a href="../regulatory/finance.html">Banking and finance</a></li>
+        <li><a href="../governance/index.html">Governance guides</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Project</h2>
+      <ul>
+        <li><a href="../whats-new.html">What's new</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="https://github.com/everssteeve/sdd-mode">Source code</a></li>
+        <li><a href="https://www.npmjs.com/package/aiad-sdd">npm package</a></li>
       </ul>
     </div>
   </div>
-  <p class="legal">AIAD doctrine v1.10 · SDD Mode (aiad-sdd) v<!--VERSION:START-->2.0.0-rc.1<!--VERSION:END--> — <a href="https://aiad.ovh">aiad.ovh</a> — Open Source — Steeve Evers</p>
+  <p class="legal">AIAD method 2.0 · aiad-sdd v<!--VERSION:START-->2.0.0-rc.1<!--VERSION:END--> · Open source, MIT licence. Evidence support, not a compliance certificate.</p>
 </footer>
 
-<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/main.js" defer></script>
 </body>
 </html>

@@ -51,4 +51,16 @@
       try { localStorage.setItem("sdd-lang", a.getAttribute("hreflang") || "fr"); } catch (_) {}
     });
   });
+
+  /* Apparition au défilement : sans JS ni IntersectionObserver, tout reste visible */
+  var blocs = document.querySelectorAll("[data-apparait]");
+  if (blocs.length && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("js");
+    var vue = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("vu"); vue.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    Array.prototype.forEach.call(blocs, function (b) { vue.observe(b); });
+  }
 })();

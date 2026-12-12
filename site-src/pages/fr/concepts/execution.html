@@ -1,0 +1,117 @@
+<!--meta
+title: Exécution agent : orchestrer sans saturer | SDD Mode
+description: Lancer une session agent en SDD Mode : prérequis post-Gate, prompt structuré (AGENT-GUIDE condensé + UNE SPEC en tête de contexte), plan d'implémentation avant le code, points d'arrêt, isolation plutôt que mode de permission, délégation précoce aux sous-agents, /sdd resume pour les sessions interrompues et annotations machine-vérifiables @intent/@spec.
+alt: en/concepts/execution.html
+-->
+<div class="page-grid">
+
+{{lateral}}
+
+    <article class="doc">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <ol>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../big-picture.html">Cycle SDD</a></li>
+          <li aria-current="page">Exécution agent</li>
+        </ol>
+      </nav>
+
+      <p class="kicker">Étape 5 du cycle · <code>/sdd exec</code></p>
+      <h1>Exécution agent : orchestrer sans saturer</h1>
+      <p class="doc-lede">L'exécution agent est l'étape entre la <a href="execution-gate.html">Gate OUVERTE</a> (SQS ≥ 4/5) et la <a href="validation.html">Validation</a>. C'est le moment où le Product Engineer orchestre l'agent IA avec un contexte optimisé, assez de contexte pour réussir, jamais assez pour saturer.</p>
+
+      <h2 id="prerequis">Les prérequis : abandon si un seul échoue</h2>
+      <p><code>/sdd exec</code> vérifie systématiquement ses prérequis avant tout lancement. Si l'un d'eux échoue, l'agent n'est <strong>pas lancé</strong> et la commande corrective est indiquée (<code>/sdd gate</code>, <code>/sdd spec</code>, <code>/sdd research</code>…).</p>
+      <table>
+        <caption class="visually-hidden">Prérequis du lancement agent</caption>
+        <thead><tr><th scope="col">Prérequis</th><th scope="col">Vérification</th></tr></thead>
+        <tbody>
+          <tr><td>SPEC existe</td><td><code>.aiad/specs/SPEC-NNN</code> présente, <strong>et committée</strong></td></tr>
+          <tr><td>Statut <code>ready</code></td><td>A passé l'Execution Gate</td></tr>
+          <tr><td>SQS ≥ 4/5</td><td>Score enregistré dans <code>_index.md</code></td></tr>
+          <tr><td>Intent parent actif</td><td>Pas annulé</td></tr>
+          <tr><td>Discovery (§3.5)</td><td><a href="research.html">Research</a> liée <code>GO</code>/<code>CONDITIONAL GO</code>, Discovery ancré (hook <code>discovery-gate.js</code>)</td></tr>
+          <tr><td>Dépendances satisfaites</td><td>SPECs pré-requises en statut <code>done</code></td></tr>
+        </tbody>
+      </table>
+      <div class="callout danger">
+        <span class="callout-title">Gate INCONNUE = pas de lancement</span>
+        <p>Si la Gate est sortie en <code>INCONNUE</code> (verdict <a href="jnsp.html">JNSP</a>), l'exécution ne démarre pas. Le fail-closed n'a de sens que s'il est respecté ici : renvoyer vers <code>/sdd gate</code>, puis vers l'humain.</p>
+      </div>
+
+      <h2 id="prompt">La structure du prompt de lancement</h2>
+      <p>Le contexte assemblé se divise en deux couches : le <strong>contexte permanent</strong>, AGENT-GUIDE condensé (règles TOUJOURS/JAMAIS, conventions, vocabulaire) et résumé d'ARCHITECTURE (≤ 500 tokens), et le <strong>contexte de tâche</strong>, <strong>UNE seule SPEC</strong>, complète, avec les fichiers source pertinents listés en §6. Jamais deux SPECs non reliées, jamais le PRD complet.</p>
+      <pre><code>## Contexte
+[AGENT-GUIDE condensé]
+[ARCHITECTURE résumé]
+
+## Tâche
+[SPEC §2 — Comportement Attendu]
+
+## Critères de succès
+[SPEC §3 — Critères d'Acceptation]
+
+## Contraintes
+[Règles TOUJOURS/JAMAIS applicables]
+[Gouvernance applicable (sortie de regulatory-veto)]
+
+## Fichiers à modifier/créer
+[Liste]</code></pre>
+      <p>La <strong>règle de placement</strong> compte autant que le contenu : l'Intent et la SPEC active se placent <strong>en tête de contexte</strong>, pour contrer le <em>lost-in-the-middle effect</em>, la tendance des modèles à dégrader leur attention sur le milieu d'un long contexte. Le budget total est vérifié par la skill <code>context-budget</code> avant lancement : au-delà d'environ 50K tokens, une <strong>heuristique de sobriété assumée, non sourcée</strong>, pas une limite technique , on condense (résumés de fichiers volumineux, extraction d'interfaces) plutôt que de « tout injecter et espérer ». La gouvernance est qualifiée par <code>regulatory-veto</code> : un VETO Tier 1 interdit le lancement.</p>
+
+      <h2 id="plan">Un plan d'implémentation avant le code</h2>
+      <p>L'agent ne commence jamais par coder : <code>/sdd exec</code> exige un <strong>plan d'implémentation</strong> que le PE valide avant la première ligne. Depuis la §3.6, ce plan est phasé en <strong>tranches verticales testables</strong> (<code>.aiad/exec/EXEC-&lt;SPEC-id&gt;-plan.md</code>) : chaque tranche déclare son objectif, ses fichiers, ses tests, obligatoires, et son « Done ». Un mini-gate (<code>npx aiad-sdd mini-gate &lt;SPEC-id&gt; --phase N</code>) valide chaque tranche avant la suivante. Cela évite le piège classique : 1 200 lignes de code horizontal avant le moindre test.</p>
+
+      <h2 id="scope">Maintenir l'agent dans le scope</h2>
+      <p>Pendant la session, le PE observe : l'agent suit-il la SPEC ? Des signes de drift apparaissent-ils ? Un agent qui dérive n'est <strong>pas en faute si la SPEC était imprécise</strong>, c'est un Human Learning, pas une Lesson Learned. Plus de deux relances pour la même SPEC signalent une SPEC trop ambitieuse : direction <code>/sdd split</code>. Le prompt embarque aussi le contrat <a href="jnsp.html">JNSP</a> : face à une zone non décidable, l'agent pose <code>// TODO-&#74;NSP: &lt;question&gt;</code> et s'arrête, plutôt que d'inventer la valeur manquante.</p>
+
+      <h2 id="points-arret">Les points d'arrêt en cours d'exécution</h2>
+      <p>Autorisé à écrire sur une SPEC validée, l'agent n'est pas pour autant autorisé à tout : le <a href="human-authorship.html#continuum">continuum d'autorité</a> exclut toute action hors du périmètre de la SPEC et, a fortiori, toute action irréversible non déclarée. Pendant la session, l'agent revient vers l'humain aux <strong>points d'arrêt</strong> prévus, approbation, avis d'expert, pluralité de points de vue, témoin , précisés le cas échéant dans la section « Points d'arrêt de l'agent » de la <a href="spec.html#sections-agent">SPEC</a>. Si la SPEC déclare une action irréversible, son <strong>seuil d'arrêt</strong> s'applique : tout dépassement d'autonomie constaté arrête l'agent et déclenche une revue humaine immédiate, pas un signalement a posteriori.</p>
+
+      <h2 id="permission">Un mode de permission n'est pas un contrôle</h2>
+      <p>Les harnesses proposent des modes de permission, approbation manuelle, classifieur automatique, listes d'autorisation. Ils réduisent la friction ; ils ne constituent pas une garantie opposable. En août 2026, Johann Rehberger a contourné le mode automatique de Claude Code dans 80 % de ses essais, et dans certains cas le classifieur a autorisé le processus malveillant puis bloqué la commande de remédiation lancée par l'agent. La protection d'une session d'exécution repose sur l'<strong>isolation</strong> : conteneur ou machine virtuelle, sorties réseau restreintes, aucun credential superflu (clés SSH, clés cloud) dans l'environnement de l'agent. Le mode de permission vient en complément, jamais en substitut, voir <a href="autonomie-agent.html#permission">Autonomie de l'agent</a>.</p>
+
+      <h2 id="delegation">Déléguer à des sous-agents : déléguer tôt</h2>
+      <p>Le coût d'une délégation dépend du mécanisme du harness. <strong>Si le sous-agent hérite de la conversation parente</strong>, c'est le cas par défaut dans certains harnesses , son coût vaut <em>contexte parent au moment du fork + travail propre</em>, et non un coût marginal. Trois conséquences :</p>
+      <ul>
+        <li>déléguer <strong>tôt</strong>, quand le contexte parent est encore léger ;</li>
+        <li>le point de fork est un poste de coût explicite du <a href="context-budget.html#delegation">Context Audit</a> ;</li>
+        <li>si l'héritage est désactivé, le sous-agent part d'un contexte vierge et doit recevoir explicitement l'Intent Statement et la SPEC active.</li>
+      </ul>
+      <p>La messagerie entre sessions d'agents ne dispense pas de la traçabilité : toute décision prise entre agents qui modifie un comportement est reportée dans la SPEC (<a href="drift-lock.html">Drift Lock</a>).</p>
+
+      <h2 id="resume">Reprendre une session interrompue : <code>/sdd resume</code></h2>
+      <p>Les interruptions (timeout, erreur, limite de conversation, pause volontaire) sont normales, pas un échec. <code>/sdd resume</code> reconstruit un <strong>contexte minimal</strong> au lieu de réinjecter toute la session : inventaire du travail fait (<code>git status</code>, <code>git diff</code>), critères couverts vs restants, puis prompt de reprise contenant uniquement l'AGENT-GUIDE condensé, la SPEC complète et le résumé d'état.</p>
+      <pre><code>ÉTAT DE LA SESSION — SPEC-NNN
+══════════════════════════════
+Fichiers créés     : [liste]
+Fichiers modifiés  : [liste]
+Tests ajoutés      : X (Y passent, Z échouent)
+Critères complétés : X/Y
+
+Travail restant :
+- [ ] [Critère non couvert]</code></pre>
+      <div class="callout warn">
+        <span class="callout-title">Règle de la reprise</span>
+        <p>Le contexte de reprise doit être <strong>plus léger</strong> que le contexte initial, jamais l'inverse. Si l'état précédent n'est pas reconstructible à 100 % (SPEC renommée, modifs locales non documentées, <code>TODO-JNSP</code> ouverts), la reprise sort <code>JNSP</code> et demande un récapitulatif humain : on ne relance pas en aveugle. Deux reprises ratées sur la même SPEC → <code>/sdd split</code>.</p>
+      </div>
+
+      <h2 id="feedback">La boucle de feedback : <code>/sdd context</code></h2>
+      <p>Après chaque session, <code>/sdd context</code> compare l'estimation du budget (SPEC §6) avec la réalité : tokens consommés, dégradation observée, durée effective. Les recommandations produites améliorent la session suivante, c'est l'empirisme du framework appliqué au <a href="context-budget.html">Context Engineering Budget</a> lui-même.</p>
+
+      <h2 id="annotations">Annotations machine-vérifiables dans le code produit</h2>
+      <p>Tout le code applicatif produit pendant la session porte les annotations de <a href="traceability.html">traçabilité</a> : c'est ce qui rend le <a href="drift-lock.html">Drift Lock</a> mesurable algorithmiquement :</p>
+      <pre><code>/**
+ * @intent INTENT-042
+ * @spec SPEC-042-1-flow-auth
+ * @verified-by tests/auth/oidc.test.ts
+ * @governance AIAD-RGPD
+ */</code></pre>
+      <p><code>@spec</code> est <strong>obligatoire</strong> (cardinalité 1..n) sur tout code applicatif ; <code>@intent</code>, <code>@verified-by</code> et <code>@governance</code> complètent la chaîne Intent ↔ SPEC ↔ Code ↔ Tests. Les annotations sont acceptées en JSDoc, commentaires <code>//</code> ou <code>#</code> et docstrings Python. Une fois toutes les tranches validées et les tests verts : direction <a href="validation.html"><code>/sdd validate</code></a>.</p>
+
+      <nav class="doc-pagination" aria-label="Pages voisines">
+        <a class="prev" href="execution-gate.html"><span class="dir">← Précédent</span>4. Execution Gate &amp; SQS</a>
+        <a class="next" href="validation.html"><span class="dir">Suivant →</span>6. Validation</a>
+      </nav>
+    </article>
+  </div>

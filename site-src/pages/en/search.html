@@ -1,0 +1,66 @@
+<!--meta
+title: Search : explore the whole documentation | SDD Mode
+description: Instant search over the entire SDD Mode documentation: concepts, commands, governance, metrics and glossary. Static local index : no data leaves your browser.
+alt: fr/recherche.html
+js: search
+-->
+<div class="page-grid">
+
+{{lateral}}
+
+    <article class="doc">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li aria-current="page">Search</li>
+        </ol>
+      </nav>
+
+      <p class="kicker">Resources</p>
+      <h1>Search : explore the whole documentation</h1>
+      <p class="doc-lede">Instant search over the 29 pages of the SDD Mode documentation: type a term, SQS, drift, governance, EARS, JNSP, and jump straight to the right concept, command or glossary entry.</p>
+
+      <p>The search runs entirely in your browser against a <strong>static local index</strong> shipped with the site. No request leaves your machine, no query is logged, no third-party service is involved, the same privacy-by-design and digital-sobriety principles the framework enforces through its <a href="governance/index.html#rgpd">AIAD-RGPD</a> and <a href="governance/index.html#rgesn">AIAD-RGESN</a> governance agents. GDPR &amp; RGESN friendly by construction.</p>
+
+      <div class="search-box"><label class="visually-hidden" for="search-input">Search the documentation</label><input type="search" id="search-input" placeholder="SQS, drift, governance, EARS…" autocomplete="off"></div>
+      <p id="search-status" role="status" aria-live="polite"></p>
+      <ul id="search-results"></ul>
+
+      <h2 id="paths">Suggested reading paths</h2>
+      <p>Not sure where to start? Three curated paths cover the most common entry points into the framework.</p>
+
+      <h3>Beginner : understand the cycle</h3>
+      <ul>
+        <li><a href="get-started.html">Get Started</a>, install SDD Mode and run your first cycle</li>
+        <li><a href="concepts/intent-statement.html">Intent Statement</a>, capture the human WHY before anything else</li>
+        <li><a href="concepts/spec.html">SPEC</a>, turn the intent into an executable specification</li>
+        <li><a href="concepts/execution-gate.html">Execution Gate &amp; SQS</a>, no code before the Gate opens (SQS ≥ 4/5)</li>
+      </ul>
+
+      <h3>Practitioner : master the toolchain</h3>
+      <ul>
+        <li><a href="commands/sdd.html">/sdd commands</a>, the sub-commands of the SDD cycle router</li>
+        <li><a href="concepts/agent-autonomy.html">Agent autonomy</a>, dose autonomy: authority continuum, stop points, execution perimeter and stop threshold</li>
+        <li><a href="concepts/drift-lock.html">Drift Lock</a>, keep code and SPEC synchronised in every PR, the last link of the chain of evidence</li>
+        <li><a href="concepts/traceability.html">Traceability</a>, the machine-verifiable Intent ↔ SPEC ↔ Code ↔ Tests matrix</li>
+      </ul>
+
+      <h3>Compliance : govern with confidence</h3>
+      <ul>
+        <li><a href="governance/index.html">Tier 1 governance</a>, the 4 Tier 1 agents AI-ACT, RGPD, RGAA and RGESN with veto power, plus the CRA agent shipped as a complement</li>
+        <li><a href="concepts/agent-autonomy.html">Agent autonomy</a>, irreversible actions, credentials and delegation trace: what the Gate checks and what the trace proves</li>
+        <li><a href="concepts/jnsp.html">JNSP, uncertainty policy</a>, "I don't know" as a valid, fail-closed signal</li>
+        <li><a href="concepts/validation.html">Validation</a>, four axes and designed verification: check the delivered code against SPEC, intent and governance</li>
+      </ul>
+
+      <div class="callout info">
+        <span class="callout-title">Prefer asking your agent?</span>
+        <p><code>/aiad-help &lt;keyword&gt;</code> performs the same lookup directly inside Claude Code and routes you to the matching command or concept.</p>
+      </div>
+
+      <nav class="doc-pagination" aria-label="Adjacent pages">
+        <a class="prev" href="glossary.html"><span class="dir">← Previous</span>Glossary</a>
+        <a class="next" href="whats-new.html"><span class="dir">Next →</span>What's New</a>
+      </nav>
+    </article>
+  </div>

@@ -1,0 +1,94 @@
+<!--meta
+title: Drift Lock : code and SPEC in the same PR | SDD Mode
+description: Drift Lock treats spec drift as a process failure: code and SPEC synchronized in the same PR, a 3-question Anti-Drift Check, algorithmic measurement via /sdd trace and the sdd-trace.yml GitHub Action (--fail-on-gap), an UNKNOWN verdict when @spec annotations are missing, and the last link in the chain of evidence for automated deployment.
+alt: fr/concepts/drift-lock.html
+-->
+<div class="page-grid">
+
+{{lateral}}
+
+    <article class="doc">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../big-picture.html">SDD Cycle</a></li>
+          <li aria-current="page">Drift Lock</li>
+        </ol>
+      </nav>
+
+      <p class="kicker">Cycle step 7 · <code>/sdd drift-check</code></p>
+      <h1>Drift Lock : code and SPEC in the same PR</h1>
+      <p class="doc-lede"><strong>Spec drift</strong>, code evolving without the artifacts following, is the number-one risk of developing with AI agents. The Drift Lock neutralizes it with a simple, non-negotiable policy: <strong>code and SPEC synchronized in the same PR</strong>, verified by the human and measured by the machine.</p>
+
+      <h2 id="processus">A process failure, not an agent error</h2>
+      <p>This is SDD Mode's second founding principle: <em>Drift = Process Failure</em>. When a SPEC falls out of sync with the code, the culprit is not the agent that generated the code, it is the process that allowed merging without synchronizing. Updating the artifacts is part of the Definition of Done: a task whose code is merged but whose SPEC is out of sync <strong>is not finished</strong>.</p>
+      <p>This framing changes everything in practice: a detected drift is a <strong>process success</strong>, not a shame to hide. The most dangerous drift is the one you never check for.</p>
+
+      <h2 id="degradation">Silent degradation : 1, 5, 20 iterations</h2>
+      <p>Spec drift makes no noise; it accumulates. After <strong>one</strong> unsynchronized iteration, the SPEC is slightly misaligned, a renamed field, an edge case added to the code only. After <strong>five iterations</strong>, it is obsolete: the agent that receives it works from a wrong baseline and confidently generates incorrect code. After <strong>twenty iterations</strong>, it is unusable, and the team is back to developing without a specification, having paid the cost of writing one without keeping the benefit.</p>
+      <div class="callout warn">
+        <span class="callout-title">Anti-pattern: "the SPEC is validated, we don't touch it anymore"</span>
+        <p>Any change to a feature's behaviour requires an immediate SPEC update, in the same session. No exceptions. That is what separates the <a href="spec.html#invariant">spec-anchored</a> stance from disposable spec-first.</p>
+      </div>
+
+      <h2 id="anti-drift-check">The Anti-Drift Check : three questions at the end of the iteration</h2>
+      <p>Before closing a ticket, the Product Engineer answers three questions for each SPEC used in the session, ten minutes, under their responsibility:</p>
+      <ol>
+        <li>Does the delivered behaviour match <strong>exactly</strong> what the SPEC describes?</li>
+        <li>Is the list of impacted files in the SPEC still <strong>exhaustive</strong>?</li>
+        <li>Does the <strong>DRIFT CRITERION</strong> of the parent <a href="intent-statement.html">Intent Statement</a> signal a gap between the initial intent and what was delivered?</li>
+      </ol>
+      <p>If the answer to any of the three is no, the SPEC, and possibly the Intent Statement, is updated before closing. The third question is the deepest: it checks not that the code matches the SPEC, but that the delivery honours <strong>the original human intent</strong>.</p>
+
+      <h2 id="pr">The PR policy</h2>
+      <p>The lock is mechanical: <strong>the updated SPEC is committed in the same PR as the code</strong>. Not in a follow-up PR "we'll get to later", not in a documentation ticket: the same one. A PR that modifies application code without touching the corresponding SPEC triggers the DRIFT verdict, and does not merge. <code>/sdd drift-check</code> runs this control before every PR: if everything is synchronized, the SPEC moves to <code>done</code> status, the indexes are updated, and an entry is added to <code>CHANGELOG-ARTEFACTS.md</code>.</p>
+
+      <h2 id="mesure">Algorithmic measurement (v1.10) : <code>/sdd trace</code> and the CI</h2>
+      <p>Since v1.10, the Drift Lock no longer rests on human discipline alone: it is <strong>measured algorithmically</strong>. Two controls combine: the git heuristic (<code>drift-detection</code> skill, code modified without a SPEC update in the same PR) and the <a href="traceability.html">traceability matrix</a> (<code>traceability</code> skill, <code>@intent</code> / <code>@spec</code> / <code>@verified-by</code> / <code>@governance</code> annotations cross-referenced with <code>.aiad/intents/</code> and <code>.aiad/specs/</code>).</p>
+      <pre><code>npx aiad-sdd trace --fail-on-gap   # a blocking gap fails the pipeline
+
+# Blocking gaps detected by the matrix:
+#  - Orphan SPEC      : referenced by the code, missing from the artifacts
+#  - Orphan Intent    : no code references it
+#  - Validated, unimplemented SPEC : no @spec annotation cites it</code></pre>
+      <p>In CI, the <code>.github/workflows/sdd-trace.yml</code> GitHub Action invokes this command on every PR: <strong>a blocking gap fails the pipeline</strong>. The matrix is the final arbiter, a traceability gap counts as DRIFT even when the git heuristic says OK. On every successful run, the <code>.aiad/metrics/traceability/trace.{md,json}</code> snapshot is regenerated.</p>
+
+      <h2 id="inconnu">UNKNOWN verdict : absence of evidence is not evidence</h2>
+      <p>When the <code>@spec</code> annotations are missing from the modified application code, detection <strong>cannot conclude</strong> "no drift". The mandatory verdict is <strong>UNKNOWN</strong>, never OK by default. This is the direct application of the <a href="jnsp.html">JNSP</a> policy (Je Ne Sais Pas, "I don't know"): absence of evidence of drift ≠ evidence of absence of drift.</p>
+      <pre><code>Verdict: UNKNOWN (JNSP)
+What is measured: &lt;files checked and their annotations&gt;
+What is missing: &lt;file(s) without @spec or orphan annotation&gt;
+Human action: add the annotation, create the missing SPEC,
+              or whitelist explicitly in .aiad/hook-bypass.yml</code></pre>
+      <div class="callout danger">
+        <span class="callout-title">Fail-closed</span>
+        <p>The <code>UNKNOWN</code> verdict is treated as a <code>DRIFT</code> by the pre-commit hook and by the CI. It never degrades into a silent OK, that very silence is what would turn a blind spot into intentional debt.</p>
+      </div>
+
+      <h2 id="chaine-preuve">The last link in the chain of evidence</h2>
+      <p>The Drift Lock does not only keep the documentation accurate. In doctrine v1.9, it is the last link in the <strong>chain of evidence</strong> that conditions automated deployment: a deployment without human intervention is only admissible if the code is <em>trusted</em> in the sense of a verifiable chain, Intent Statement, SPEC validated at the Gate, traced checks, Drift Lock, and not through declarative trust in the tool or the model. This is the criterion Roblox set for accepting agentic code in production (QCon AI, 2026); AIAD makes it the entry criterion for Continuous Deployment of agent-produced code. The practical consequence for an organisation with more modest means: reserve automated deployment for features whose chain of evidence is complete.</p>
+      <p>The same chain makes the organisation's accountability <strong>demonstrable</strong>: the Intent Statement documents the intent and its author, the SPEC the delegated scope, the Gate trace the human validation, the Drift Lock the synchronisation between what was intended and what was delivered. It documents diligence, and, where applicable, fault: a trace that could only exonerate would not be evidence. See <a href="human-authorship.html#trace">Human Authorship</a> and <a href="agent-autonomy.html#preuve">Agent autonomy</a>.</p>
+
+      <h2 id="sync">The artifact Sync micro-phase : 15 minutes, 4 questions</h2>
+      <p>In addition to the end-of-iteration Anti-Drift Check, every implementation loop closes with the <strong>artifact Sync micro-phase</strong>: fifteen minutes, under the PE's responsibility, non-negotiable. Four questions:</p>
+      <table>
+        <caption class="visually-hidden">The 4 questions of the Sync micro-phase</caption>
+        <thead><tr><th scope="col">Question</th><th scope="col">If the answer requires it</th></tr></thead>
+        <tbody>
+          <tr><td>Does the SPEC reflect the implemented behaviour?</td><td>Update the SPEC</td></tr>
+          <tr><td>Is the SPEC's Drift Criterion still valid?</td><td>Revise it if the impacted files have changed</td></tr>
+          <tr><td>Was a notable agent error fixed manually?</td><td>Document it in the Lessons Learned</td></tr>
+          <tr><td>Has a new convention emerged?</td><td>Add it to the AGENT-GUIDE patterns</td></tr>
+        </tbody>
+      </table>
+      <div class="callout success">
+        <span class="callout-title">The cycle closes</span>
+        <p>Drift Lock passed, PR merged: the SPEC is <code>done</code>, the Intent archived, the context cleaned up. Consolidation continues in the rituals, <code>/aiad retro</code>, <code>/aiad intention</code>, and a new iteration can start from a fresh <a href="intent-statement.html">Intent Statement</a>.</p>
+      </div>
+
+      <nav class="doc-pagination" aria-label="Adjacent pages">
+        <a class="prev" href="validation.html"><span class="dir">← Previous</span>6. Validation</a>
+        <a class="next" href="human-authorship.html"><span class="dir">Next →</span>Human Authorship</a>
+      </nav>
+    </article>
+  </div>

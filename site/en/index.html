@@ -3,283 +3,374 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SDD Mode — Spec Driven Development for the AI-agent era | AIAD Framework</title>
-<meta name="description" content="SDD Mode is the Spec Driven Development operating mode of the AIAD framework: Intent Statements, living SPECs, Execution Gate, Drift Lock and regulatory governance to orchestrate AI agents without betraying human intent.">
-<link rel="stylesheet" href="../assets/css/main.css">
-<link rel="stylesheet" href="../assets/css/explainer.css">
+<title>AIAD 2.0: the method, SDD Mode and Timonier for building software with AI agents</title>
+<meta name="description" content="AIAD is an open source method for building software with AI agents when you have to answer for the result. An intent written by its author, an authorisation given by a named person, executed evidence. Designed for European banking and finance.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="AIAD 2.0: the method, SDD Mode and Timonier for building software with AI agents">
+<meta property="og:description" content="AIAD is an open source method for building software with AI agents when you have to answer for the result. An intent written by its author, an authorisation given by a named person, executed evidence. Designed for European banking and finance.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.aiad.ovh/en/index.html">
+<link rel="canonical" href="https://www.aiad.ovh/en/index.html">
 <link rel="alternate" hreflang="fr" href="../fr/index.html">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a1f3d'/%3E%3Ctext x='16' y='22' font-size='13' font-weight='bold' text-anchor='middle' fill='%23e8a020' font-family='sans-serif'%3ESDD%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1d24'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f6f3ec' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23d9482b'/%3E%3C/svg%3E">
 </head>
 <body>
-<a class="skip-link" href="#content">Skip to content</a>
+<a class="skip-link" href="#contenu">Skip to content</a>
 
 <header class="site-header">
   <div class="inner">
     <a class="brand" href="index.html">
-      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" fill="#e8a020"/><path d="M16 6a10 10 0 1 0 10 10h-3a7 7 0 1 1-7-7V6z" fill="#0a1f3d"/><circle cx="26" cy="9" r="3" fill="#0a1f3d"/></svg>
-      <span>SDD Mode<span class="tag">AIAD Framework</span></span>
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/><path d="M16 2.5v8.3M16 21.2v8.3M2.5 16h8.3M21.2 16h8.3M6.5 6.5l5.8 5.8M19.7 19.7l5.8 5.8M25.5 6.5l-5.8 5.8M12.3 19.7l-5.8 5.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="brand-name">AIAD<span class="tag">Method · SDD Mode · Timonier</span></span>
     </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
-    <nav class="site-nav" id="main-nav" aria-label="Main navigation">
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-principal">Menu</button>
+    <nav class="site-nav" id="nav-principal" aria-label="Main navigation">
       <ul>
-        <li><a href="big-picture.html">Big Picture</a></li>
-        <li><a href="get-started.html">Get Started</a></li>
         <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">SDD Cycle</button>
+          <button class="menu-btn" aria-expanded="false">Method</button>
           <ul class="submenu">
-            <li><a href="concepts/intent-statement.html">1. Intent Statement</a></li>
-            <li><a href="concepts/research.html">2. Research Phase</a></li>
-            <li><a href="concepts/spec.html">3. SPEC</a></li>
-            <li><a href="concepts/execution-gate.html">4. Execution Gate &amp; SQS</a></li>
-            <li><a href="concepts/execution.html">5. Agent Execution</a></li>
-            <li><a href="concepts/validation.html">6. Validation</a></li>
-            <li><a href="concepts/drift-lock.html">7. Drift Lock</a></li>
-          </ul>
-        </li>
-        <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">Concepts</button>
-          <ul class="submenu">
+            <li><a href="method.html">The AIAD method</a></li>
+            <li><a href="big-picture.html">Big Picture</a></li>
+            <li><a href="values.html">Values and pillars</a></li>
+            <li><a href="team/responsibilities.html">The 5 responsibilities</a></li>
+            <li><a href="team/rituals.html">Loops and rituals</a></li>
             <li><a href="concepts/human-authorship.html">Human Authorship</a></li>
             <li><a href="concepts/agent-autonomy.html">Agent autonomy</a></li>
-            <li><a href="concepts/context-budget.html">Context Engineering Budget</a></li>
-            <li><a href="concepts/jnsp.html">JNSP — uncertainty policy</a></li>
-            <li><a href="concepts/traceability.html">Machine-verifiable traceability</a></li>
+            <li><a href="metrics.html">Metrics</a></li>
+          </ul>
+        </li>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">SDD Mode</button>
+          <ul class="submenu">
+            <li><a href="sdd-mode.html">The framework in 2.0</a></li>
+            <li><a href="concepts/intent-statement.html">1. Intent Statement</a></li>
+            <li><a href="concepts/research.html">2. Research</a></li>
+            <li><a href="concepts/spec.html">3. SPEC</a></li>
+            <li><a href="concepts/execution-gate.html">4. Execution Gate</a></li>
+            <li><a href="concepts/execution.html">5. Execution</a></li>
+            <li><a href="concepts/validation.html">6. Validation</a></li>
+            <li><a href="concepts/drift-lock.html">7. Drift Lock</a></li>
+            <li><a href="concepts/mission.html">Missions <span class="nav-new">new</span></a></li>
+            <li><a href="concepts/evidence.html">Evidence file <span class="nav-new">new</span></a></li>
+            <li><a href="concepts/traceability.html">Traceability</a></li>
+            <li><a href="concepts/jnsp.html">JNSP</a></li>
+            <li><a href="concepts/context-budget.html">Context budget</a></li>
             <li><a href="artifacts.html">The artifacts</a></li>
-            <li><a href="values.html">AIAD values &amp; pillars</a></li>
+          </ul>
+        </li>
+        <li><a href="timonier.html">Timonier <span class="nav-new">new</span></a></li>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">Regulatory</button>
+          <ul class="submenu">
+            <li><a href="regulatory/finance.html">Banking and finance <span class="nav-new">new</span></a></li>
+            <li><a href="governance/index.html">Governance guides</a></li>
           </ul>
         </li>
         <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">Commands</button>
+          <button class="menu-btn" aria-expanded="false">Reference</button>
           <ul class="submenu">
-            <li><a href="commands/sdd.html">/sdd — SDD cycle (17)</a></li>
-            <li><a href="commands/aiad.html">/aiad — rituals &amp; metrics (16)</a></li>
+            <li><a href="commands/sdd.html">/sdd commands</a></li>
+            <li><a href="commands/aiad.html">/aiad commands</a></li>
             <li><a href="commands/cli.html">npx aiad-sdd CLI</a></li>
-          </ul>
-        </li>
-        <li><a href="governance/index.html">Governance</a></li>
-        <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">Team</button>
-          <ul class="submenu">
-            <li><a href="team/responsibilities.html">The 5 responsibilities</a></li>
-            <li><a href="team/rituals.html">Loops &amp; rituals</a></li>
-          </ul>
-        </li>
-        <li><a href="metrics.html">Metrics</a></li>
-        <li><a href="glossary.html">Glossary</a></li>
-        <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">Resources</button>
-          <ul class="submenu">
+            <li><a href="glossary.html">Glossary</a></li>
+            <li><a href="spec-library.html">SPEC library</a></li>
+            <li><a href="whats-new.html">What's new</a></li>
             <li><a href="search.html">Search</a></li>
-            <li><a href="whats-new.html">What's New</a></li>
-            <li><a href="spec-library.html">SPEC Library</a></li>
             <li><a href="about.html">About</a></li>
-            <li><a href="../assets/img/big-picture-en.svg" download="sdd-big-picture-en.svg">Big Picture poster (SVG)</a></li>
-        </ul>
+          </ul>
         </li>
+        <li class="nav-cta"><a class="btn btn-primary btn-small" href="get-started.html">Get started</a></li>
         <li class="lang-switch" aria-label="Language selection">
           <a href="../fr/index.html" hreflang="fr" lang="fr">FR</a>
-          <a href="index.html" hreflang="en" aria-current="true" lang="en">EN</a>
+          <a href="index.html" hreflang="en" lang="en" aria-current="true">EN</a>
         </li>
       </ul>
     </nav>
   </div>
 </header>
 
-<main id="content">
+<main id="contenu">
 
-  <div class="hero">
-    <p class="version-pill">AIAD doctrine v1.10 · aiad-sdd v<!--VERSION:START-->2.0.0-rc.1<!--VERSION:END--> — Open Source</p>
-    <h1>Spec-driven development,<br>built for the era of <span class="accent">AI agents</span></h1>
-    <p class="lede">SDD Mode turns a human intent into verified code: Intent Statements, living SPECs, an Execution Gate, the Drift Lock and regulatory governance — without ever delegating authorship of the intent.</p>
+<section class="masthead" aria-labelledby="titre-une">
+  <ul class="folio">
+    <li>AIAD register</li>
+    <li>AIAD method 2.0</li>
+    <li>aiad-sdd v<!--VERSION:START-->2.0.0-rc.1<!--VERSION:END-->, MIT licence</li>
+  </ul>
+
+  <div>
+    <h1 id="titre-une">The agent executes. <em>A human decides.</em> The evidence stays.</h1>
+    <p class="lede">AIAD is a method for building software with AI agents when you must be able to account for it. An intent written by its author, an authorisation given by a named person, executed evidence that is kept. It is designed for European banking and finance.</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="big-picture.html">Explore the Big Picture</a>
-      <a class="btn btn-ghost" href="get-started.html">Get started in 1 minute</a>
+      <a class="btn btn-primary" href="get-started.html">Get started in ten minutes</a>
+      <a class="btn btn-ghost" href="#mission">Watch a mission unfold</a>
     </div>
-    <p><code class="install">npx aiad-sdd init</code></p>
   </div>
 
-  <section class="section explainer" aria-labelledby="h-explainer" data-explainer data-label-play="Play" data-label-pause="Pause" data-label-replay="Replay" data-label-status="Scene {n} of {t}">
-    <h2 id="h-explainer">Understand AIAD and SDD Mode in 90 seconds</h2>
-    <p>Silent animation in six scenes. Start it whenever you like; every scene stays readable without animation.</p>
-    <div class="explainer-stage">
-      <ol class="explainer-scenes">
-        <li class="scene" data-duration="12" data-title="The observation">
-          <div class="scene-visual" aria-hidden="true"><svg viewBox="0 0 320 180" width="320" height="180" focusable="false"><rect class="xp-bg" x="1" y="1" width="318" height="178" rx="8"/><g class="xp-anim xp-stream"><rect class="xp-code-soft" x="20" y="18" width="120" height="6" rx="3"/><rect class="xp-code" x="30" y="30" width="97" height="6" rx="3"/><rect class="xp-code" x="40" y="42" width="74" height="6" rx="3"/><rect class="xp-code-soft" x="20" y="54" width="51" height="6" rx="3"/><rect class="xp-code" x="30" y="66" width="98" height="6" rx="3"/><rect class="xp-code" x="40" y="78" width="75" height="6" rx="3"/><rect class="xp-code-soft" x="20" y="90" width="52" height="6" rx="3"/><rect class="xp-code" x="30" y="102" width="99" height="6" rx="3"/><rect class="xp-code" x="40" y="114" width="76" height="6" rx="3"/><rect class="xp-code-soft" x="20" y="126" width="53" height="6" rx="3"/><rect class="xp-code" x="30" y="138" width="100" height="6" rx="3"/><rect class="xp-code" x="40" y="150" width="77" height="6" rx="3"/><rect class="xp-code-soft" x="20" y="162" width="54" height="6" rx="3"/><rect class="xp-code" x="30" y="174" width="101" height="6" rx="3"/></g><circle class="xp-target" cx="250" cy="90" r="22"/><circle class="xp-target" cx="250" cy="90" r="12"/><circle class="xp-target-core" cx="250" cy="90" r="5"/><text class="xp-label" x="250" y="135" text-anchor="middle">Intent</text></svg></div>
-          <div class="scene-text"><p class="scene-kicker">1 / 6 — The observation</p><p class="scene-line">An AI agent writes a week's worth of code in minutes.</p><p class="scene-line scene-strong">But who keeps hold of the intent?</p></div>
-        </li>
-        <li class="scene" data-duration="14" data-title="The risk">
-          <div class="scene-visual" aria-hidden="true"><svg viewBox="0 0 320 180" width="320" height="180" focusable="false"><rect class="xp-bg" x="1" y="1" width="318" height="178" rx="8"/><circle class="xp-target" cx="70" cy="90" r="22"/><circle class="xp-target" cx="70" cy="90" r="12"/><circle class="xp-target-core" cx="70" cy="90" r="5"/><path class="xp-arrow xp-anim xp-drift" d="M92 90 L230 90 M218 80 L230 90 L218 100"/><g class="xp-anim xp-apart-l"><rect class="xp-pill-spec" x="150" y="130" width="54" height="24" rx="12"/><text class="xp-label-light" x="177" y="146" text-anchor="middle">SPEC</text></g><g class="xp-anim xp-apart-r"><rect class="xp-pill-code" x="206" y="130" width="54" height="24" rx="12"/><text class="xp-label-light" x="233" y="146" text-anchor="middle">Code</text></g></svg></div>
-          <div class="scene-text"><p class="scene-kicker">2 / 6 — The risk</p><p class="scene-line">Without a frame, code drifts away from what was wanted.</p><p class="scene-line">The spec goes stale, debt piles up, and nobody can say why anymore.</p></div>
-        </li>
-        <li class="scene" data-duration="18" data-title="AIAD: who does what">
-          <div class="scene-visual" aria-hidden="true"><svg viewBox="0 0 320 180" width="320" height="180" focusable="false"><rect class="xp-bg" x="1" y="1" width="318" height="178" rx="8"/><circle class="xp-target" cx="160" cy="95" r="22"/><circle class="xp-target" cx="160" cy="95" r="12"/><circle class="xp-target-core" cx="160" cy="95" r="5"/><g class="xp-anim xp-appear xp-d1"><rect class="xp-card" x="136" y="17" width="48" height="26" rx="6"/><text class="xp-label" x="160" y="34" text-anchor="middle">PM</text></g><g class="xp-anim xp-appear xp-d2"><rect class="xp-card-key" x="231" y="57" width="48" height="26" rx="6"/><text class="xp-label-light" x="255" y="74" text-anchor="middle">PE</text></g><g class="xp-anim xp-appear xp-d3"><rect class="xp-card" x="201" y="137" width="48" height="26" rx="6"/><text class="xp-label" x="225" y="154" text-anchor="middle">AE</text></g><g class="xp-anim xp-appear xp-d4"><rect class="xp-card" x="71" y="137" width="48" height="26" rx="6"/><text class="xp-label" x="95" y="154" text-anchor="middle">QA</text></g><g class="xp-anim xp-appear xp-d5"><rect class="xp-card" x="41" y="57" width="48" height="26" rx="6"/><text class="xp-label" x="65" y="74" text-anchor="middle">TL</text></g></svg></div>
-          <div class="scene-text"><p class="scene-kicker">3 / 6 — AIAD: who does what</p><p class="scene-line">AIAD organises responsibilities around the intent:</p><ul class="scene-steps"><li>Product Manager — are we building the right thing?</li><li>Product Engineer — guardian of the intent</li><li>Agents Engineer — the agent ecosystem</li><li>QA Engineer — quality from the start</li><li>Tech Lead — technical coherence</li></ul><p class="scene-line scene-strong">Authorship of intent cannot be delegated.</p></div>
-        </li>
-        <li class="scene" data-duration="24" data-title="SDD Mode: how we build">
-          <div class="scene-visual" aria-hidden="true"><svg viewBox="0 0 320 180" width="320" height="180" focusable="false"><rect class="xp-bg" x="1" y="1" width="318" height="178" rx="8"/><line class="xp-link" x1="36" y1="80" x2="284" y2="80"/><circle class="xp-step xp-anim xp-light xp-d1" cx="36.0" cy="80" r="11"/><text class="xp-label" x="36.0" y="110" text-anchor="middle">Intent</text><circle class="xp-step xp-anim xp-light xp-d2" cx="77.3" cy="80" r="11"/><text class="xp-label" x="77.3" y="60" text-anchor="middle">Research</text><circle class="xp-step xp-anim xp-light xp-d3" cx="118.6" cy="80" r="11"/><text class="xp-label" x="118.6" y="110" text-anchor="middle">SPEC</text><circle class="xp-step xp-anim xp-light xp-d4" cx="159.9" cy="80" r="11"/><text class="xp-label" x="159.9" y="60" text-anchor="middle">Gate</text><circle class="xp-step xp-anim xp-light xp-d5" cx="201.2" cy="80" r="11"/><text class="xp-label" x="201.2" y="110" text-anchor="middle">Exec.</text><circle class="xp-step xp-anim xp-light xp-d6" cx="242.5" cy="80" r="11"/><text class="xp-label" x="242.5" y="60" text-anchor="middle">Valid.</text><circle class="xp-step xp-anim xp-light xp-d7" cx="283.8" cy="80" r="11"/><text class="xp-label" x="283.8" y="110" text-anchor="middle">Drift Lock</text></svg></div>
-          <div class="scene-text"><p class="scene-kicker">4 / 6 — SDD Mode: how we build</p><p class="scene-line">SDD Mode organises the development cycle:</p><ul class="scene-steps"><li>Intent Statement — the why, written by a human</li><li>Research — go or no-go</li><li>SPEC — a living specification</li><li>Execution Gate — SQS ≥ 4/5 before launching the agent</li><li>Execution — the agent delivers</li><li>Validation — technical, functional, business, governance</li><li>Drift Lock — code and SPEC in the same PR</li></ul></div>
-        </li>
-        <li class="scene" data-duration="12" data-title="Built-in governance">
-          <div class="scene-visual" aria-hidden="true"><svg viewBox="0 0 320 180" width="320" height="180" focusable="false"><rect class="xp-bg" x="1" y="1" width="318" height="178" rx="8"/><rect class="xp-gate" x="116" y="24" width="88" height="80" rx="8"/><g class="xp-anim xp-appear xp-d1"><rect class="xp-shield" x="128" y="34" width="28" height="28" rx="6"/></g><g class="xp-anim xp-appear xp-d2"><rect class="xp-shield" x="162" y="34" width="28" height="28" rx="6"/></g><g class="xp-anim xp-appear xp-d3"><rect class="xp-shield" x="128" y="68" width="28" height="28" rx="6"/></g><g class="xp-anim xp-appear xp-d4"><rect class="xp-shield" x="162" y="68" width="28" height="28" rx="6"/></g><text class="xp-label" x="160" y="120" text-anchor="middle">Gate</text><rect class="xp-gauge" x="110" y="140" width="160" height="12" rx="6"/><rect class="xp-gauge-mark xp-anim xp-slide" x="114" y="136" width="20" height="20" rx="4"/><text class="xp-label" x="100" y="150" text-anchor="end">Autonomy</text></svg></div>
-          <div class="scene-text"><p class="scene-kicker">5 / 6 — Built-in governance</p><p class="scene-line">Governance sits inside the cycle, not beside it: AI Act, GDPR, accessibility (RGAA) and eco-design (RGESN) hold a veto.</p><p class="scene-line scene-strong">Agent autonomy is a dial: stop points, stop threshold.</p></div>
-        </li>
-        <li class="scene" data-duration="10" data-title="The essentials">
-          <div class="scene-visual" aria-hidden="true"><svg viewBox="0 0 320 180" width="320" height="180" focusable="false"><rect class="xp-bg" x="1" y="1" width="318" height="178" rx="8"/><circle class="xp-step xp-anim xp-light xp-d1" cx="160.0" cy="30.0" r="8"/><circle class="xp-step xp-anim xp-light xp-d2" cx="206.9" cy="52.6" r="8"/><circle class="xp-step xp-anim xp-light xp-d3" cx="218.5" cy="103.4" r="8"/><circle class="xp-step xp-anim xp-light xp-d4" cx="186.0" cy="144.1" r="8"/><circle class="xp-step xp-anim xp-light xp-d5" cx="134.0" cy="144.1" r="8"/><circle class="xp-step xp-anim xp-light xp-d6" cx="101.5" cy="103.4" r="8"/><circle class="xp-step xp-anim xp-light xp-d7" cx="113.1" cy="52.6" r="8"/><circle class="xp-target" cx="160" cy="90" r="22"/><circle class="xp-target" cx="160" cy="90" r="12"/><circle class="xp-target-core" cx="160" cy="90" r="5"/></svg></div>
-          <div class="scene-text"><p class="scene-kicker">6 / 6 — The essentials</p><p class="scene-line scene-strong">The human decides the why. The agent executes the how.</p><p class="scene-line"><code>npx aiad-sdd init</code></p><p class="scene-line"><a href="big-picture.html">Explore the Big Picture</a> · <a href="get-started.html">Get started</a></p></div>
-        </li>
-      </ol>
-    </div>
-    <div class="explainer-controls" hidden>
-      <button type="button" class="btn btn-primary explainer-play" aria-pressed="false">Play</button>
-      <button type="button" class="btn btn-secondary explainer-prev">Previous scene</button>
-      <button type="button" class="btn btn-secondary explainer-next">Next scene</button>
-      <p class="explainer-status" aria-live="polite"></p>
-      <div class="explainer-progress" aria-hidden="true"><span></span></div>
-    </div>
-  </section>
+  <div class="masthead-aside">
+    <svg class="seal" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+      <defs><path id="cercle-sceau" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0"/></defs>
+      <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="60" cy="60" r="33" fill="none" stroke="currentColor" stroke-width="1"/>
+      <text><textPath href="#cercle-sceau">GATE OPEN · OPENED BY A NAMED PERSON · </textPath></text>
+      <text class="seal-mot" x="60" y="65" text-anchor="middle">decided</text>
+    </svg>
+    <p>One command installs the framework in your repository. No dependency, no remote service.</p>
+    <p class="install-line"><code>npx aiad-sdd init</code></p>
+  </div>
+</section>
 
-  <section class="section" aria-labelledby="h-stats">
-    <h2 id="h-stats" class="visually-hidden">SDD Mode in numbers</h2>
-    <div class="stats">
-      <div class="stat"><span class="num">−41.7%</span><span class="label">tokens consumed in spec-anchored sessions (R2Code, 2026)</span></div>
-      <div class="stat"><span class="num">33</span><span class="label">slash commands: 17 /sdd + 16 /aiad</span></div>
-      <div class="stat"><span class="num">4</span><span class="label">Tier 1 governance agents with veto power</span></div>
-      <div class="stat"><span class="num">SQS ≥ 4/5</span><span class="label">required at the Execution Gate before any line of code</span></div>
-    </div>
-  </section>
+<section class="section alt" aria-labelledby="titre-etages">
+  <div class="inner">
+    <p class="kicker">What changes in 2.0</p>
+    <h2 id="titre-etages">Three tiers, each in its place</h2>
+    <p class="section-lede">Until now, AIAD and SDD Mode were used as one name. Version 2.0 separates them and adds the tool the Product Engineer was missing.</p>
 
-  <section class="section alt" aria-labelledby="h-cycle">
-    <div class="inner">
-      <p class="kicker">The heart of the framework</p>
-      <h2 id="h-cycle">One cycle, seven steps, zero code without a validated spec</h2>
-      <p class="section-lede">Development follows a strict cycle — no step is ever skipped. Each step produces a traceable artifact, from the human WHY down to the anti-drift lock on the PR.</p>
-      <ol class="cards">
-        <li class="card accent-top"><h3>1. Intent Statement</h3><p>The human intent in 5 fields: why now, for whom, objective, constraints, drift criterion. A human author is mandatory.</p><a class="card-link" href="concepts/intent-statement.html">Read the article →</a></li>
-        <li class="card accent-top"><h3>2. Research</h3><p>Code-grounded discovery, graduated verdict GO / CONDITIONAL GO / DEFER / NO-GO — decided by the human.</p><a class="card-link" href="concepts/research.html">Read the article →</a></li>
-        <li class="card accent-top"><h3>3. SPEC</h3><p>The living specification: scope, interface, behaviour, edge cases, tests. Prose format or strict EARS.</p><a class="card-link" href="concepts/spec.html">Read the article →</a></li>
-        <li class="card accent-top"><h3>4. Execution Gate</h3><p>The SQS scores the SPEC on 5 criteria plus the Stranger Test. Gate closed below 4/5 — no agent starts. Opening it is a distinct human act of the <a href="concepts/agent-autonomy.html">authority continuum</a>; ceilings, stop threshold and perimeter are checked there as soon as an action is irreversible. Deterministic pre-check before the SQS: upcoming.</p><a class="card-link" href="concepts/execution-gate.html">Read the article →</a></li>
-        <li class="card accent-top"><h3>5. Agent Execution</h3><p>Optimised context (AGENT-GUIDE + condensed ARCHITECTURE + a single SPEC), implementation plan before code.</p><a class="card-link" href="concepts/execution.html">Read the article →</a></li>
-        <li class="card accent-top"><h3>6. Validation</h3><p>Technical, functional and governance with <code>/sdd validate</code>, then business validation: is the intent respected? The 4 Tier 1 agents hold a fail-closed veto.</p><a class="card-link" href="concepts/validation.html">Read the article →</a></li>
-        <li class="card accent-top"><h3>7. Drift Lock</h3><p>Code and SPEC synchronised in the same PR. Drift is a process failure, not an agent error.</p><a class="card-link" href="concepts/drift-lock.html">Read the article →</a></li>
-      </ol>
-      <p class="center" style="margin-top:2rem"><a class="btn btn-primary" href="big-picture.html">See the full cycle in the Big Picture</a></p>
-    </div>
-  </section>
+    <ol class="tiers">
+      <li data-apparait>
+        <span class="rang" aria-hidden="true">i.</span>
+        <div>
+          <h3>AIAD</h3>
+          <p class="role">The method</p>
+        </div>
+        <div>
+          <p>Who decides what, at which moment, and what you must be able to show afterwards. Seven values, five responsibilities, one cycle. Version 2.0 orients it towards the European requirements on IT change management, without claiming to replace them.</p>
+          <p class="suite"><a href="method.html">Read the method</a></p>
+        </div>
+      </li>
+      <li data-apparait>
+        <span class="rang" aria-hidden="true">ii.</span>
+        <div>
+          <h3>SDD Mode</h3>
+          <p class="role">The development framework</p>
+        </div>
+        <div>
+          <p>Files in your repository and a command line, <code>aiad-sdd</code>. It traces the intent down to the code, records the Gate, runs the evidence and assembles the file. It works with the agent you already use.</p>
+          <p class="suite"><a href="sdd-mode.html">Discover the framework</a></p>
+        </div>
+      </li>
+      <li data-apparait>
+        <span class="rang" aria-hidden="true">iii.</span>
+        <div>
+          <h3>Timonier</h3>
+          <p class="role">The Product Engineer's tool</p>
+        </div>
+        <div>
+          <p>A control station for steering agents over several days. Its first step arrives with 2.0: it equips Kilo Code, OpenCode and Claude Code without modifying them. The next ones are proposals, presented as such.</p>
+          <p class="suite"><a href="timonier.html">See where Timonier stands</a></p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
 
-  <section class="section" aria-labelledby="h-principles">
-    <p class="kicker">Foundations</p>
-    <h2 id="h-principles">Three founding principles</h2>
-    <ul class="cards">
-      <li class="card"><h3>Spec as Living Invariant</h3><p>The SPEC is not a transit document: it remains the source of truth between human intent and agent code — before, during and after implementation. AIAD is <strong>spec-anchored</strong>: neither throwaway spec-first nor spec-as-source.</p><a class="card-link" href="concepts/spec.html">The living SPEC →</a></li>
-      <li class="card"><h3>Drift = process failure</h3><p>Code that evolves without its artifacts is not done. Updating the SPEC is part of the Definition of Done — verified algorithmically by the traceability matrix.</p><a class="card-link" href="concepts/drift-lock.html">The Drift Lock →</a></li>
-      <li class="card"><h3>Context Engineering Budget</h3><p>The Product Engineer owns the context budget of every session: at most 60-70% of the window, a single SPEC at a time, the Intent at the top of the context.</p><a class="card-link" href="concepts/context-budget.html">The Context Budget →</a></li>
+<section class="band band-night" id="mission" aria-labelledby="titre-mission">
+  <div class="inner">
+    <div class="split">
+      <div>
+        <p class="kicker">New: the mission</p>
+        <h2 id="titre-mission">A more ambitious intent, without letting go of the helm</h2>
+        <p>Agents can now carry tasks lasting several dozen hours. What is missing is no longer power: it is a contract. A mission breaks an Intent into lots, orders them in waves, sets a budget and stop criteria, and names the moments where a human must decide.</p>
+        <p>Its state is not declared. It is derived from the open Gates and the executed evidence. A lot without evidence is not done.</p>
+        <p><a href="concepts/mission.html">Understand missions</a></p>
+      </div>
+
+      <div class="mission" data-mission>
+        <p class="mission-tete"><strong>MISSION-001</strong> <span>Instant transfer, full journey</span> <span>INTENT-012</span></p>
+        <ol class="vagues">
+          <li class="vague">
+            <span class="vague-nom">Wave 1</span>
+            <ul class="lots">
+              <li class="lot" data-vague="1" data-etat="attente"><b>SPEC-012-1</b>API contract<i>Gate closed</i></li>
+              <li class="lot" data-vague="1" data-etat="attente"><b>SPEC-012-2</b>Limits and checks<i>Gate closed</i></li>
+              <li class="lot" data-vague="1" data-etat="attente"><b>SPEC-012-3</b>Audit log<i>Gate closed</i></li>
+            </ul>
+          </li>
+          <li class="point-humain" data-point data-etat="futur">Human checkpoint</li>
+          <li class="vague">
+            <span class="vague-nom">Wave 2</span>
+            <ul class="lots">
+              <li class="lot" data-vague="2" data-etat="attente"><b>SPEC-012-4</b>Confirmation screen<i>Gate closed</i></li>
+              <li class="lot" data-vague="2" data-etat="attente"><b>SPEC-012-5</b>Recovery after failure<i>Gate closed</i></li>
+            </ul>
+          </li>
+        </ol>
+        <div class="mission-pied">
+          <div>
+            <p class="jauge-label"><span>Budget used</span><span data-budget>0 of 40 h</span></p>
+            <div class="jauge" aria-hidden="true"><span data-jauge></span></div>
+            <p class="mission-journal" data-journal aria-live="polite">A draft mission. Nothing starts until a person has approved it.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="button" data-action hidden>Approve the mission</button>
+            <button class="btn btn-ghost" type="button" data-reset hidden>Start over</button>
+          </div>
+        </div>
+        <noscript><p class="mission-journal">This demonstration needs JavaScript. The sequence is described step by step on the Missions page.</p></noscript>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titre-cycle">
+  <p class="kicker">The cycle</p>
+  <h2 id="titre-cycle">Seven steps, two colours</h2>
+  <p class="section-lede">The cycle does not change. Version 2.0 makes two things verifiable that used to rest on someone's word: who authorised, and what was proved.</p>
+
+  <ol class="fil">
+    <li class="humain"><strong>Intent</strong><span>The why, in its author's words.</span></li>
+    <li><strong>Research</strong><span>The facts, sourced, before committing.</span></li>
+    <li><strong>SPEC</strong><span>One change, testable criteria.</span></li>
+    <li class="humain"><strong>Gate</strong><span>A named person opens it, or refuses.</span></li>
+    <li><strong>Execution</strong><span>The agent writes, within its scope.</span></li>
+    <li class="preuve"><strong>Validation</strong><span>Checks are executed, not narrated.</span></li>
+    <li class="preuve"><strong>Drift Lock</strong><span>The code no longer drifts from the SPEC.</span></li>
+  </ol>
+  <ul class="legende">
+    <li class="humain">Human decision, recorded</li>
+    <li class="preuve">Executed evidence, kept</li>
+    <li>Work prepared with the agent</li>
+  </ul>
+</section>
+
+<section class="section alt" aria-labelledby="titre-reg">
+  <div class="inner">
+    <div class="split inverse">
+      <div>
+        <p class="kicker">European banking and finance</p>
+        <h2 id="titre-reg">What oversight asks for, and what you will be able to show</h2>
+        <p class="section-lede">No text we have read requires or forbids coding with agents. The requirements concern change management, whatever the tool. The method takes them one by one.</p>
+        <div class="table-wrapper">
+          <table class="registre">
+            <caption>Extract from the requirement, practice, evidence table</caption>
+            <thead>
+              <tr><th scope="col">Requirement</th><th scope="col">What SDD Mode produces</th><th scope="col">Reference</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">The person who approves is not the person who implements</th><td>Gate opened by a named person, refused to an agent session, separation enforced in the <code>regule</code> profile</td><td class="ref">RTS 2024/1774, 17(1)(b)</td></tr>
+              <tr><th scope="row">Testing and approval before use</th><td>Checks declared then run by <code>aiad-sdd verify</code>, outputs kept</td><td class="ref">RTS 2024/1774, 16(2)</td></tr>
+              <tr><th scope="row">Source code integrity</th><td>SPEC fingerprint tied to the Gate, Drift Lock between SPEC and code</td><td class="ref">RTS 2024/1774, 16(7)</td></tr>
+              <tr><th scope="row">Log protected against tampering</th><td>Chained audit log, signature of the evidence file</td><td class="ref">RTS 2024/1774, art. 12</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><a href="regulatory/finance.html">Read the full table and its limits</a></p>
+      </div>
+      <aside class="note-marge">
+        <h3>Read this before going further</h3>
+        <p>AIAD helps produce evidence. It certifies nothing, replaces neither your control framework nor your lawyer, and no authority has validated it.</p>
+        <p>The texts were read in their original version. A legal professional has yet to review this table: we say so here rather than in a footnote.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titre-cli">
+  <div class="split">
+    <div>
+      <p class="kicker">In the terminal</p>
+      <h2 id="titre-cli">A Gate that an agent cannot open</h2>
+      <p>The record carries the person's name, the date, the SPEC quality score and the fingerprint of the approved text. If the SPEC changes afterwards, the Gate falls.</p>
+      <p>Run from an agent session, the command is refused. That detection relies on the execution environment: it is a safeguard, not an impassable barrier, and the documentation says so.</p>
+      <p><a href="commands/cli.html">All the commands</a></p>
+    </div>
+    <div>
+<pre class="terminal" tabindex="0" aria-label="Example terminal session"><code><span class="inv">$</span> aiad-sdd gate open SPEC-012-1 --by "c.martin" --sqs 4
+<span class="ok">PASS</span>  Gate ouverte par c.martin
+      empreinte sha256:9f2c…e41a
+
+<span class="inv">$</span> aiad-sdd verify SPEC-012-1
+<span class="ok">PASS</span>  lint        3,1 s
+<span class="ok">PASS</span>  tests      41,7 s
+      preuve écrite dans .aiad/evidence/SPEC-012-1/
+
+<span class="inv">$</span> aiad-sdd evidence pack SPEC-012-1
+<span class="ok">PASS</span>  dossier complet : spec, gate, preuve, journal
+
+<span class="dim"># the same command, run by an agent</span>
+<span class="inv">$</span> aiad-sdd gate open SPEC-012-2 --by "agent" --sqs 5
+<span class="ko">FAIL</span>  une Gate est une décision humaine</code></pre>
+      <p class="note-marge">Shortened output, for readability. The tool prints its messages in French; the exact format is in the command reference.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" aria-labelledby="titre-dire">
+  <div class="inner">
+    <p class="kicker">What we say</p>
+    <h2 id="titre-dire">The sentences you will not read here</h2>
+    <ul class="dire">
+      <li><del><span class="sr-only">We do not write: </span>DORA compliant, AI Act certified</del> <ins><span class="sr-only">We write: </span>Produces traces that can feed your institution's controls.</ins></li>
+      <li><del><span class="sr-only">We do not write: </span>Guarantees the quality of generated code</del> <ins><span class="sr-only">We write: </span>Runs your checks and keeps their outputs.</ins></li>
+      <li><del><span class="sr-only">We do not write: </span>Replaces human review</del> <ins><span class="sr-only">We write: </span>Makes the human decision visible, dated and attributed.</ins></li>
+      <li><del><span class="sr-only">We do not write: </span>Ten times faster</del> <ins><span class="sr-only">We write: </span>We have no independent measurement to give you.</ins></li>
     </ul>
-  </section>
+  </div>
+</section>
 
-  <section class="section alt" aria-labelledby="h-governance">
-    <div class="inner">
-      <p class="kicker">Tier 1 — veto power</p>
-      <h2 id="h-governance">Regulatory governance built into the cycle</h2>
-      <p class="section-lede">Four Tier 1 governance agents are injected into every session that touches their scope; the package also ships a CRA agent as a complement for software products. Verdict <code>UNKNOWN</code> = VETO: the policy is fail-closed — never silent self-clearance.</p>
-      <ul class="cards">
-        <li class="card"><h3>AIAD-AI-ACT</h3><p>Regulation (EU) 2024/1689, timeline realigned on the 2026/1744 Omnibus: transparency in force since 2 August 2026, high-risk on 2 December 2027 (Annex III) and 2 August 2028 (Annex I). "Agents with irreversible effects" profile.</p><a class="card-link" href="governance/index.html#ai-act">Learn more →</a></li>
-        <li class="card"><h3>AIAD-RGPD</h3><p>Privacy by Design: minimisation, legal bases, data-subject rights — and, for agents that decide alone, Art. 22: human intervention that is real, not nominal.</p><a class="card-link" href="governance/index.html#rgpd">Learn more →</a></li>
-        <li class="card"><h3>AIAD-RGAA</h3><p>Digital accessibility RGAA 4.1 / WCAG 2.1 — whenever the code produces a user interface.</p><a class="card-link" href="governance/index.html#rgaa">Learn more →</a></li>
-        <li class="card"><h3>AIAD-RGESN</h3><p>RGESN v2 eco-design: computational sobriety on every technical decision — performance, resources, dependencies.</p><a class="card-link" href="governance/index.html#rgesn">Learn more →</a></li>
-      </ul>
+<section class="section" aria-labelledby="titre-suite">
+  <div class="split">
+    <blockquote class="parole">
+      <p>Using a very capable harness should now make it possible to produce intents of greater ambition.</p>
+      <footer>The author's intent, INTENT-040 (translated from the French)</footer>
+    </blockquote>
+    <div>
+      <h2 id="titre-suite">Where to start</h2>
+      <p>If you are discovering it: install the framework in a trial repository and take a first Intent through to its evidence.</p>
+      <p>If you are coming from 1.x: 2.0 removes nothing from your projects. The new features are switched on one at a time.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="get-started.html">Get started</a>
+        <a class="btn btn-ghost" href="whats-new.html">What changes since 1.x</a>
+      </div>
     </div>
-  </section>
-
-  <section class="section" aria-labelledby="h-team">
-    <p class="kicker">The human ecosystem</p>
-    <h2 id="h-team">Five responsibilities, no rigid roles</h2>
-    <p class="section-lede">AIAD does not define job titles but responsibilities to be assumed — one person may carry several. The golden rule: every responsibility has a clearly identified owner.</p>
-    <ul class="cards">
-      <li class="card"><h3>Product Manager</h3><p>Owner of value. Are we building the right thing?</p><a class="card-link" href="team/responsibilities.html#pm">Details →</a></li>
-      <li class="card"><h3>Product Engineer</h3><p>Guardian of intent. Orchestrates AI agents without betraying the WHY.</p><a class="card-link" href="team/responsibilities.html#pe">Details →</a></li>
-      <li class="card"><h3>Agents Engineer</h3><p>Owner of the AI ecosystem and Harness Engineering. A permission mode is not a control: protection rests on isolation.</p><a class="card-link" href="team/responsibilities.html#ae">Details →</a></li>
-      <li class="card"><h3>QA Engineer</h3><p>Quality built in from the start — efficiency is not quality, and exploratory testing stays 100% human.</p><a class="card-link" href="team/responsibilities.html#qa">Details →</a></li>
-      <li class="card"><h3>Tech Lead</h3><p>Long-term technical coherence. Guides strategic decisions, delegates the operational.</p><a class="card-link" href="team/responsibilities.html#tl">Details →</a></li>
-    </ul>
-  </section>
-
-  <section class="section alt" aria-labelledby="h-values">
-    <div class="inner">
-      <p class="kicker">AIAD Constitution</p>
-      <h2 id="h-values">Seven immutable values</h2>
-      <p class="section-lede">They are not aspirations — they are constitutive of the framework. Remove one and the whole collapses.</p>
-      <ol class="cards">
-        <li class="card"><h3>1. Primacy of Human Intent</h3><p>The agent executes. It does not decide what deserves to be built.</p></li>
-        <li class="card"><h3>2. Honesty about Contradictions</h3><p>Tell the truth about trade-offs rather than promise the impossible.</p></li>
-        <li class="card"><h3>3. Intentional Sobriety</h3><p>Build what is necessary, not what is impressive.</p></li>
-        <li class="card"><h3>4. Radical Openness</h3><p>Open source: methodological knowledge is shared, never locked away.</p></li>
-        <li class="card"><h3>5. Uncompromising Empiricism</h3><p>Validate through observation, not consensus.</p></li>
-        <li class="card"><h3>6. Shared Responsibility</h3><p>Success and failure belong to the team — never to blame.</p></li>
-        <li class="card"><h3>7. Human Authorship</h3><p>Authorship of intent cannot be delegated. If the agent wrote the Intent, the session is invalidated.</p></li>
-      </ol>
-      <p class="center" style="margin-top:2rem"><a class="btn btn-ghost" style="border-color:var(--navy-600);color:var(--navy-800)" href="values.html">Read the values and the four pillars</a></p>
-    </div>
-  </section>
-
-  <section class="section center" aria-labelledby="h-cta">
-    <h2 id="h-cta">Ready to switch to SDD Mode?</h2>
-    <p class="section-lede" style="margin-left:auto;margin-right:auto">One command installs the <code>.aiad/</code> structure, the 4 Tier 1 governance agents (plus the CRA agent as a complement), the 33 slash commands and a configured <code>CLAUDE.md</code>.</p>
-    <p><code class="install" style="background:var(--navy-900);border:none;color:#fff">npx aiad-sdd init</code></p>
-    <div class="btn-row" style="margin-top:1.5rem">
-      <a class="btn btn-primary" href="get-started.html">Getting-started guide</a>
-      <a class="btn btn-ghost" style="border-color:var(--navy-600);color:var(--navy-800)" href="commands/cli.html">CLI reference</a>
-    </div>
-  </section>
+  </div>
+</section>
 
 </main>
 
 <footer class="site-footer">
   <div class="inner">
     <div>
-      <h2>Framework</h2>
+      <h2>Method</h2>
       <ul>
-        <li><a href="big-picture.html">Big Picture</a></li>
-        <li><a href="get-started.html">Get Started</a></li>
-        <li><a href="values.html">Values &amp; pillars</a></li>
-        <li><a href="artifacts.html">The artifacts</a></li>
+        <li><a href="method.html">The AIAD method</a></li>
+        <li><a href="values.html">Values and pillars</a></li>
         <li><a href="team/responsibilities.html">The 5 responsibilities</a></li>
+        <li><a href="big-picture.html">Big Picture</a></li>
       </ul>
     </div>
     <div>
-      <h2>SDD Cycle</h2>
+      <h2>SDD Mode</h2>
       <ul>
-        <li><a href="concepts/intent-statement.html">Intent Statement</a></li>
-        <li><a href="concepts/spec.html">SPEC</a></li>
-        <li><a href="concepts/execution-gate.html">Execution Gate &amp; SQS</a></li>
-        <li><a href="concepts/drift-lock.html">Drift Lock</a></li>
-        <li><a href="concepts/jnsp.html">JNSP — uncertainty</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Reference</h2>
-      <ul>
-        <li><a href="commands/sdd.html">/sdd commands</a></li>
-        <li><a href="commands/aiad.html">/aiad commands</a></li>
+        <li><a href="sdd-mode.html">The framework in 2.0</a></li>
+        <li><a href="concepts/mission.html">Missions</a></li>
+        <li><a href="concepts/evidence.html">Evidence file</a></li>
         <li><a href="commands/cli.html">npx aiad-sdd CLI</a></li>
-        <li><a href="metrics.html">Metrics</a></li>
-        <li><a href="glossary.html">Glossary</a></li>
       </ul>
     </div>
     <div>
-      <h2>Governance</h2>
+      <h2>Tool and regulatory</h2>
       <ul>
-        <li><a href="governance/index.html#ai-act">AIAD-AI-ACT</a></li>
-        <li><a href="governance/index.html#rgpd">AIAD-RGPD</a></li>
-        <li><a href="governance/index.html#rgaa">AIAD-RGAA</a></li>
-        <li><a href="governance/index.html#rgesn">AIAD-RGESN</a></li>
-        <li><a href="https://aiad.ovh">aiad.ovh</a></li>
+        <li><a href="timonier.html">Timonier</a></li>
+        <li><a href="regulatory/finance.html">Banking and finance</a></li>
+        <li><a href="governance/index.html">Governance guides</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Project</h2>
+      <ul>
+        <li><a href="whats-new.html">What's new</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="https://github.com/everssteeve/sdd-mode">Source code</a></li>
+        <li><a href="https://www.npmjs.com/package/aiad-sdd">npm package</a></li>
       </ul>
     </div>
   </div>
-  <p class="legal">AIAD doctrine v1.10 · SDD Mode (aiad-sdd) v<!--VERSION:START-->2.0.0-rc.1<!--VERSION:END--> — <a href="https://aiad.ovh">aiad.ovh</a> — Open Source — Steeve Evers</p>
+  <p class="legal">AIAD method 2.0 · aiad-sdd v<!--VERSION:START-->2.0.0-rc.1<!--VERSION:END--> · Open source, MIT licence. Evidence support, not a compliance certificate.</p>
 </footer>
 
-<script src="../assets/js/main.js"></script>
-<script src="../assets/js/explainer.js"></script>
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/mission.js" defer></script>
 </body>
 </html>

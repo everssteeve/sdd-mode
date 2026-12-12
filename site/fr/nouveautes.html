@@ -3,11 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nouveautés — doctrine AIAD et logiciel aiad-sdd | SDD Mode</title>
-<meta name="description" content="Les deux fils d'évolution d'AIAD : la doctrine (v1.5 à v1.10 — supervision graduée, contrôles appliqués, autonomie de l'agent, vérification) et le logiciel aiad-sdd (CHANGELOG officiel : 1.19.0, 1.18 « advisory → enforced », traçabilité, EARS, multi-runtime) et la prochaine version à paraître.">
-<link rel="stylesheet" href="../assets/css/main.css">
+<title>Nouveautés : doctrine AIAD et logiciel aiad-sdd | SDD Mode</title>
+<meta name="description" content="Les deux fils d'évolution d'AIAD : la doctrine (de la v1.5 à la 2.0 : supervision graduée, contrôles appliqués, autonomie de l'agent, vérification) et le logiciel aiad-sdd (CHANGELOG officiel : 1.19.0, 1.18 « advisory → enforced », traçabilité, EARS, multi-runtime) et la prochaine version à paraître.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Nouveautés : doctrine AIAD et logiciel aiad-sdd | SDD Mode">
+<meta property="og:description" content="Les deux fils d'évolution d'AIAD : la doctrine (de la v1.5 à la 2.0 : supervision graduée, contrôles appliqués, autonomie de l'agent, vérification) et le logiciel aiad-sdd (CHANGELOG officiel : 1.19.0, 1.18 « advisory → enforced », traçabilité, EARS, multi-runtime) et la prochaine version à paraître.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.aiad.ovh/fr/nouveautes.html">
+<link rel="canonical" href="https://www.aiad.ovh/fr/nouveautes.html">
 <link rel="alternate" hreflang="en" href="../en/whats-new.html">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a1f3d'/%3E%3Ctext x='16' y='22' font-size='13' font-weight='bold' text-anchor='middle' fill='%23e8a020' font-family='sans-serif'%3ESDD%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1d24'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f6f3ec' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23d9482b'/%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -15,69 +21,69 @@
 <header class="site-header">
   <div class="inner">
     <a class="brand" href="index.html">
-      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" fill="#e8a020"/><path d="M16 6a10 10 0 1 0 10 10h-3a7 7 0 1 1-7-7V6z" fill="#0a1f3d"/><circle cx="26" cy="9" r="3" fill="#0a1f3d"/></svg>
-      <span>SDD Mode<span class="tag">Framework AIAD</span></span>
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/><path d="M16 2.5v8.3M16 21.2v8.3M2.5 16h8.3M21.2 16h8.3M6.5 6.5l5.8 5.8M19.7 19.7l5.8 5.8M25.5 6.5l-5.8 5.8M12.3 19.7l-5.8 5.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="brand-name">AIAD<span class="tag">Méthode · SDD Mode · Timonier</span></span>
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav-principal">Menu</button>
     <nav class="site-nav" id="nav-principal" aria-label="Navigation principale">
       <ul>
-        <li><a href="big-picture.html">Big Picture</a></li>
-        <li><a href="demarrer.html">Démarrer</a></li>
         <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">Cycle SDD</button>
+          <button class="menu-btn" aria-expanded="false">Méthode</button>
           <ul class="submenu">
-            <li><a href="concepts/intent-statement.html">1. Intent Statement</a></li>
-            <li><a href="concepts/research.html">2. Phase Research</a></li>
-            <li><a href="concepts/spec.html">3. SPEC</a></li>
-            <li><a href="concepts/execution-gate.html">4. Execution Gate &amp; SQS</a></li>
-            <li><a href="concepts/execution.html">5. Exécution agent</a></li>
-            <li><a href="concepts/validation.html">6. Validation</a></li>
-            <li><a href="concepts/drift-lock.html">7. Drift Lock</a></li>
-          </ul>
-        </li>
-        <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">Concepts</button>
-          <ul class="submenu">
+            <li><a href="methode.html">La méthode AIAD</a></li>
+            <li><a href="big-picture.html">Big Picture</a></li>
+            <li><a href="valeurs.html">Valeurs et piliers</a></li>
+            <li><a href="equipe/responsabilites.html">Les 5 responsabilités</a></li>
+            <li><a href="equipe/rituels.html">Boucles et rituels</a></li>
             <li><a href="concepts/human-authorship.html">Human Authorship</a></li>
             <li><a href="concepts/autonomie-agent.html">Autonomie de l'agent</a></li>
-            <li><a href="concepts/context-budget.html">Context Engineering Budget</a></li>
-            <li><a href="concepts/jnsp.html">JNSP — politique d'incertitude</a></li>
-            <li><a href="concepts/traceability.html">Traçabilité machine-vérifiable</a></li>
+            <li><a href="metriques.html">Métriques</a></li>
+          </ul>
+        </li>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">SDD Mode</button>
+          <ul class="submenu">
+            <li><a href="sdd-mode.html">Le framework en 2.0</a></li>
+            <li><a href="concepts/intent-statement.html">1. Intent Statement</a></li>
+            <li><a href="concepts/research.html">2. Research</a></li>
+            <li><a href="concepts/spec.html">3. SPEC</a></li>
+            <li><a href="concepts/execution-gate.html">4. Execution Gate</a></li>
+            <li><a href="concepts/execution.html">5. Exécution</a></li>
+            <li><a href="concepts/validation.html">6. Validation</a></li>
+            <li><a href="concepts/drift-lock.html">7. Drift Lock</a></li>
+            <li><a href="concepts/mission.html">Missions <span class="nav-new">nouveau</span></a></li>
+            <li><a href="concepts/preuves.html">Dossier de preuves <span class="nav-new">nouveau</span></a></li>
+            <li><a href="concepts/traceability.html">Traçabilité</a></li>
+            <li><a href="concepts/jnsp.html">JNSP</a></li>
+            <li><a href="concepts/context-budget.html">Budget de contexte</a></li>
             <li><a href="artefacts.html">Les artefacts</a></li>
-            <li><a href="valeurs.html">Valeurs &amp; piliers AIAD</a></li>
           </ul>
         </li>
+        <li><a href="timonier.html">Timonier <span class="nav-new">nouveau</span></a></li>
         <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">Commandes</button>
+          <button class="menu-btn" aria-expanded="false">Réglementaire</button>
           <ul class="submenu">
-            <li><a href="commandes/sdd.html">/sdd — cycle SDD (17)</a></li>
-            <li><a href="commandes/aiad.html">/aiad — rituels &amp; métriques (16)</a></li>
+            <li><a href="reglementaire/finance.html">Banque et finance <span class="nav-new">nouveau</span></a></li>
+            <li><a href="gouvernance/index.html">Guides de gouvernance</a></li>
+          </ul>
+        </li>
+        <li class="has-menu is-active">
+          <button class="menu-btn" aria-expanded="false">Référence</button>
+          <ul class="submenu">
+            <li><a href="commandes/sdd.html">Commandes /sdd</a></li>
+            <li><a href="commandes/aiad.html">Commandes /aiad</a></li>
             <li><a href="commandes/cli.html">CLI npx aiad-sdd</a></li>
-          </ul>
-        </li>
-        <li><a href="gouvernance/index.html">Gouvernance</a></li>
-        <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">Équipe</button>
-          <ul class="submenu">
-            <li><a href="equipe/responsabilites.html">Les 5 responsabilités</a></li>
-            <li><a href="equipe/rituels.html">Boucles &amp; rituels</a></li>
-          </ul>
-        </li>
-        <li><a href="metriques.html">Métriques</a></li>
-        <li><a href="glossaire.html">Glossaire</a></li>
-        <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">Ressources</button>
-          <ul class="submenu">
-            <li><a href="recherche.html">Recherche</a></li>
-            <li><a href="nouveautes.html" aria-current="page">Nouveautés</a></li>
+            <li><a href="glossaire.html">Glossaire</a></li>
             <li><a href="bibliotheque-specs.html">Bibliothèque de SPECs</a></li>
             <li><a href="comparaison.html">Comparatif</a></li>
+            <li><a href="nouveautes.html" aria-current="page">Nouveautés</a></li>
+            <li><a href="recherche.html">Recherche</a></li>
             <li><a href="a-propos.html">À propos</a></li>
-            <li><a href="../assets/img/big-picture-fr.svg" download="sdd-big-picture-fr.svg">Poster Big Picture (SVG)</a></li>
-        </ul>
+          </ul>
         </li>
+        <li class="nav-cta"><a class="btn btn-primary btn-small" href="demarrer.html">Démarrer</a></li>
         <li class="lang-switch" aria-label="Choix de la langue">
-          <a href="nouveautes.html" hreflang="fr" aria-current="true" lang="fr">FR</a>
+          <a href="nouveautes.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
           <a href="../en/whats-new.html" hreflang="en" lang="en">EN</a>
         </li>
       </ul>
@@ -86,55 +92,62 @@
 </header>
 
 <main id="contenu">
-  <div class="page-grid">
 
-    <aside class="sidebar">
-      <nav aria-label="Navigation de la documentation">
-        <h2>Cycle SDD</h2>
-        <ul>
-          <li><a href="concepts/intent-statement.html">1. Intent Statement</a></li>
-          <li><a href="concepts/research.html">2. Phase Research</a></li>
-          <li><a href="concepts/spec.html">3. SPEC</a></li>
-          <li><a href="concepts/execution-gate.html">4. Execution Gate &amp; SQS</a></li>
-          <li><a href="concepts/execution.html">5. Exécution agent</a></li>
-          <li><a href="concepts/validation.html">6. Validation</a></li>
-          <li><a href="concepts/drift-lock.html">7. Drift Lock</a></li>
-        </ul>
-        <h2>Concepts</h2>
-        <ul>
-          <li><a href="concepts/human-authorship.html">Human Authorship</a></li>
-          <li><a href="concepts/autonomie-agent.html">Autonomie de l'agent</a></li>
-          <li><a href="concepts/context-budget.html">Context Engineering Budget</a></li>
-          <li><a href="concepts/jnsp.html">JNSP — incertitude</a></li>
-          <li><a href="concepts/traceability.html">Traçabilité</a></li>
-          <li><a href="artefacts.html">Les artefacts</a></li>
-          <li><a href="valeurs.html">Valeurs &amp; piliers</a></li>
-        </ul>
-        <h2>Commandes</h2>
-        <ul>
-          <li><a href="commandes/sdd.html">/sdd (17)</a></li>
-          <li><a href="commandes/aiad.html">/aiad (16)</a></li>
-          <li><a href="commandes/cli.html">CLI npx aiad-sdd</a></li>
-        </ul>
-        <h2>Organisation</h2>
-        <ul>
-          <li><a href="gouvernance/index.html">Gouvernance Tier 1</a></li>
-          <li><a href="equipe/responsabilites.html">Les 5 responsabilités</a></li>
-          <li><a href="equipe/rituels.html">Boucles &amp; rituels</a></li>
-        </ul>
-        <h2>Référence</h2>
-        <ul>
-          <li><a href="demarrer.html">Démarrer</a></li>
-          <li><a href="metriques.html">Métriques</a></li>
-          <li><a href="glossaire.html">Glossaire</a></li>
-          <li><a href="recherche.html">Recherche</a></li>
-          <li><a href="nouveautes.html" aria-current="page">Nouveautés</a></li>
-          <li><a href="bibliotheque-specs.html">Bibliothèque de SPECs</a></li>
-          <li><a href="comparaison.html">Comparatif</a></li>
-            <li><a href="a-propos.html">À propos</a></li>
-        </ul>
-      </nav>
-    </aside>
+<div class="page-grid">
+
+<aside class="sidebar">
+    <nav aria-label="Navigation de la documentation">
+      <h2>Méthode</h2>
+      <ul>
+        <li><a href="methode.html">La méthode AIAD</a></li>
+        <li><a href="big-picture.html">Big Picture</a></li>
+        <li><a href="valeurs.html">Valeurs et piliers</a></li>
+        <li><a href="equipe/responsabilites.html">Les 5 responsabilités</a></li>
+        <li><a href="equipe/rituels.html">Boucles et rituels</a></li>
+        <li><a href="concepts/human-authorship.html">Human Authorship</a></li>
+        <li><a href="concepts/autonomie-agent.html">Autonomie de l'agent</a></li>
+        <li><a href="metriques.html">Métriques</a></li>
+      </ul>
+      <h2>SDD Mode</h2>
+      <ul>
+        <li><a href="sdd-mode.html">Le framework en 2.0</a></li>
+        <li><a href="concepts/intent-statement.html">1. Intent Statement</a></li>
+        <li><a href="concepts/research.html">2. Research</a></li>
+        <li><a href="concepts/spec.html">3. SPEC</a></li>
+        <li><a href="concepts/execution-gate.html">4. Execution Gate</a></li>
+        <li><a href="concepts/execution.html">5. Exécution</a></li>
+        <li><a href="concepts/validation.html">6. Validation</a></li>
+        <li><a href="concepts/drift-lock.html">7. Drift Lock</a></li>
+        <li><a href="concepts/mission.html">Missions</a></li>
+        <li><a href="concepts/preuves.html">Dossier de preuves</a></li>
+        <li><a href="concepts/traceability.html">Traçabilité</a></li>
+        <li><a href="concepts/jnsp.html">JNSP</a></li>
+        <li><a href="concepts/context-budget.html">Budget de contexte</a></li>
+        <li><a href="artefacts.html">Les artefacts</a></li>
+      </ul>
+      <h2>Outil</h2>
+      <ul>
+        <li><a href="timonier.html">Timonier</a></li>
+      </ul>
+      <h2>Réglementaire</h2>
+      <ul>
+        <li><a href="reglementaire/finance.html">Banque et finance</a></li>
+        <li><a href="gouvernance/index.html">Guides de gouvernance</a></li>
+      </ul>
+      <h2>Référence</h2>
+      <ul>
+        <li><a href="commandes/sdd.html">Commandes /sdd</a></li>
+        <li><a href="commandes/aiad.html">Commandes /aiad</a></li>
+        <li><a href="commandes/cli.html">CLI npx aiad-sdd</a></li>
+        <li><a href="glossaire.html">Glossaire</a></li>
+        <li><a href="bibliotheque-specs.html">Bibliothèque de SPECs</a></li>
+        <li><a href="comparaison.html">Comparatif</a></li>
+        <li><a href="nouveautes.html" aria-current="page">Nouveautés</a></li>
+        <li><a href="recherche.html">Recherche</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+      </ul>
+    </nav>
+  </aside>
 
     <article class="doc">
       <nav class="breadcrumb" aria-label="Fil d'Ariane">
@@ -145,58 +158,100 @@
       </nav>
 
       <p class="kicker">Ressources · versions</p>
-      <h1>Nouveautés — la doctrine AIAD et le logiciel aiad-sdd</h1>
-      <p class="doc-lede">AIAD évolue selon <strong>deux cycles de versionnage</strong> distincts : la <strong>doctrine</strong> du framework (valeurs, responsabilités, artefacts, rituels, gouvernance — aujourd'hui v1.10) et le <strong>logiciel</strong> <code>aiad-sdd</code> (CLI, commandes slash, skills, hooks, dashboards), qui suit le versionnage SemVer de son CHANGELOG. Les deux n'avancent pas au même tempo : « v1.9 » de la doctrine et « aiad-sdd 1.9 » ne désignent pas la même chose. Cette page présente les deux fils, du plus récent au plus ancien.</p>
+      <h1>Nouveautés : la doctrine AIAD et le logiciel aiad-sdd</h1>
+      <p class="doc-lede">AIAD évolue selon <strong>deux cycles de versionnage</strong> distincts : la <strong>doctrine</strong> du framework (valeurs, responsabilités, artefacts, rituels, gouvernance) et le <strong>logiciel</strong> <code>aiad-sdd</code> (CLI, commandes slash, skills, hooks, dashboards), qui suit le versionnage SemVer de son CHANGELOG. Les deux n'avancent pas au même tempo : « v1.9 » de la doctrine et « aiad-sdd 1.9 » ne désignent pas la même chose. Cette page présente les deux fils, du plus récent au plus ancien.</p>
+
+      <h2 id="v2-0">2.0</h2>
+      <p>La 2.0 fait d'AIAD une méthode, de SDD Mode son framework, et ajoute des preuves exécutées, des Gates enregistrées et des missions. Elle est disponible en version candidate <code>2.0.0-rc.1</code>, sur le canal <code>next</code> de npm (<code>npm install aiad-sdd@next</code>). Les ajouts décrits ici (<code>gate</code>, <code>verify</code>, <code>evidence</code>, <code>mission</code>, <code>mcp</code>, runtimes Kilo et OpenCode) sont postérieurs à cette candidate et <strong>pas encore publiés</strong>, d'après le <code>CHANGELOG.md</code>. Le guide complet est <code>MIGRATION-2.0.md</code>, dans le dépôt.</p>
+
+      <h3 id="v2-arrive">Ce qui arrive</h3>
+      <ul>
+        <li><strong>Gate enregistrée</strong> : <code>aiad-sdd gate open | status | close | list</code>. L'ouverture est un fichier de <code>.aiad/gates/</code>, lié à l'empreinte de la SPEC, refusé depuis une session d'agent détectée. Voir <a href="commandes/cli.html#v2-gate">la référence</a>.</li>
+        <li><strong>Preuves exécutées</strong> : <code>aiad-sdd verify</code> lance les contrôles de <code>.aiad/verify.json</code> et conserve sorties, codes et empreintes ; <code>evidence pack | check</code> assemble et vérifie le dossier d'un changement. Voir <a href="concepts/preuves.html">Dossier de preuves</a>.</li>
+        <li><strong>Missions</strong> : le contrat d'exécution d'un Intent ambitieux, en lots, vagues, budget, arrêts et points humains. Voir <a href="concepts/mission.html">Missions</a>.</li>
+        <li><strong>Serveur MCP local</strong> : <code>aiad-sdd mcp</code> (stdio) donne à un harness l'état de la démarche. Ses outils n'ouvrent aucune Gate et n'approuvent rien.</li>
+        <li><strong>Kilo Code et OpenCode</strong> : <code>emit-rules --runtime kilo</code> et <code>--runtime opencode</code>, et <code>--runtime all</code> les inclut.</li>
+        <li><strong>Commandes slash</strong> <code>/sdd mission</code> et <code>/sdd verify</code>, et clé <code>profil</code> (<code>noyau</code> ou <code>regule</code>) dans <code>.aiad/config.yml</code>.</li>
+      </ul>
+
+      <h3 id="v2-changements">Ce qui change pour un projet 1.x</h3>
+      <p>Rien de ce qui précède n'est obligatoire : sans <code>profil</code>, sans <code>verify.json</code> et sans mission, votre cycle SPEC, Gate, exécution reste ce qu'il était. Les changements de rupture, eux, s'appliquent dès la mise à jour :</p>
+      <ul>
+        <li><strong>Node 22 au minimum.</strong> Node 18 et 20 ne sont plus maintenus.</li>
+        <li><strong>Les garde-fous sont réellement installés.</strong> <code>update</code> fusionne tous les hooks AIAD dans votre <code>.claude/settings.json</code> en gardant les vôtres ; <code>doctor</code> échoue en nommant les hooks manquants.</li>
+        <li><strong>Le veto de gouvernance refuse quand il ne peut pas vérifier.</strong> Installez <code>aiad-sdd</code> en dépendance de développement (<code>npm install --save-dev aiad-sdd@^2</code>).</li>
+        <li><strong>Le chaînage automatique du cycle est désactivé par défaut.</strong> Pour l'ancien comportement : <code>auto_chain.enabled: true</code> dans <code>.aiad/config.yml</code>.</li>
+        <li><strong>Le pré-contrôle de Gate refuse une SPEC vide</strong>, restée au gabarit, sans Intent parent ou sans critère d'acceptation.</li>
+        <li><strong>Le Drift Lock du pre-commit</strong> demande qu'un fichier <code>.aiad/specs/SPEC-*.md</code> fasse partie du commit.</li>
+        <li><strong>Les alias plats</strong> (<code>/sdd-spec</code>, <code>/aiad-status</code>…) sont retirés : utilisez <code>/sdd spec</code>, <code>/aiad status</code>.</li>
+        <li><strong>Les instantanés de métriques ne sont plus purgés</strong>, et <code>emit-rules --runtime all</code> écrit désormais aussi <code>.kilo/</code>, <code>.opencode/</code>, <code>kilo.jsonc</code> et <code>opencode.jsonc</code>. Pour les éviter, nommez les runtimes un par un.</li>
+        <li><strong>Les workflows d'intégration continue déjà présents ne sont pas modifiés.</strong> Fixez la version (<code>aiad-sdd@^2</code>) à la main ; la publication du tableau de bord ne se fait plus qu'à la demande.</li>
+      </ul>
+<pre class="terminal" tabindex="0" aria-label="Mise à jour d'un projet 1.x vers la 2.0"><code>npm install --save-dev aiad-sdd@^2
+npx aiad-sdd update --dry-run   # voir ce qui change, sans rien écrire
+npx aiad-sdd update
+npx aiad-sdd doctor</code></pre>
+      <p>Pour revenir en arrière : <code>npm install --save-dev aiad-sdd@1.21</code>, puis <code>npx aiad-sdd update</code>. Aucun format d'artefact existant n'est modifié par la 2.0 ; les fichiers ajoutés (<code>.aiad/gates/</code>, <code>.aiad/evidence/</code>, <code>.aiad/missions/</code>, <code>.aiad/verify.json</code>, fichiers Kilo et OpenCode) se suppriment à la main.</p>
+
+      <h3 id="v2-limites">Limites connues</h3>
+      <ul>
+        <li>Aucun harness Kilo Code ou OpenCode réel n'a chargé les fichiers générés : les formats ont été relevés dans leur documentation le 12 décembre 2026, pas essayés en session.</li>
+        <li>Les signatures du dossier de preuves sont des HMAC à secret partagé (<code>AIAD_AUDIT_SECRET</code>), pas des signatures à clé publique : qui détient le secret peut signer.</li>
+        <li>La détection d'une session d'agent lit des variables d'environnement. Elle écarte l'erreur honnête, pas la fraude. Le contrôle opposable est <code>gate status --git</code>, rejoué en intégration continue.</li>
+        <li>Une preuve atteste qu'une commande a rendu tel code à tel instant, pas que les tests sont bons.</li>
+        <li>Windows n'est pas testé, et le hook pre-commit exige bash.</li>
+        <li>Le comportement des agents de rôle n'est pas mesuré par des évaluations rejouables, et les guides de gouvernance n'ont pas été relus en entier par un juriste.</li>
+      </ul>
 
       <h2 id="doctrine">Doctrine AIAD</h2>
       <p>Les évolutions de la doctrine sont publiées sur <a href="https://aiad.ovh">aiad.ovh</a>. Chaque ajout est étiqueté dans le texte du framework par la version qui l'introduit.</p>
 
-      <h3 id="doctrine-v1-10">Doctrine v1.10 (novembre 2026) — supervision graduée, contrôles appliqués, outillage gouverné</h3>
+      <h3 id="doctrine-v1-10">Doctrine v1.10 (novembre 2026) : supervision graduée, contrôles appliqués, outillage gouverné</h3>
       <ul>
-        <li><strong>Supervision graduée</strong> : la supervision humaine se gradue par classe de réversibilité, avec un seuil vérifiable par classe — validation motivée d'un humain qualifié pour tout changement irréversible, revue sur échantillon pour le coûteusement réversible, fusion automatique admise pour le réversible si tous les contrôles requis sont appliqués et passants. Ce sont des valeurs de départ, à calibrer par chaque équipe — voir <a href="concepts/execution-gate.html#porte-reelle">Execution Gate</a>.</li>
-        <li><strong>Supervision de théâtre</strong> : une porte humaine n'est réelle que si elle réunit un critère vérifié, un auteur identifié et la possibilité effective de refuser ; trois indicateurs permettent de la mesurer — voir <a href="metriques.html#porte-humaine">Métriques</a>.</li>
-        <li><strong>Contrôle appliqué, contrôle déclaratif</strong> : un contrôle appliqué s'exécute hors du modèle (hook, intégration continue, politique, droit d'accès) ; un contrôle déclaratif est une instruction donnée au modèle. Tout contrôle qui garde une action irréversible est appliqué ; le SDD Mode classe ses propres contrôles — voir <a href="concepts/validation.html#controles">Validation</a>.</li>
-        <li><strong>SPEC</strong> : deux sections conditionnelles nouvelles, « Exigences critiques : contrôle et clause d'échec » (bloquer, escalader ou accepter par dérogation tracée) et « Humain qualifié » (compétence, autorité, information suffisante, trace), à nommer dès qu'un domaine sensible est touché — voir <a href="concepts/spec.html#exigences-critiques">SPEC</a>.</li>
-        <li><strong>Ce qui n'est pas un gate</strong> : ni le consentement global de session (« tout approuver »), ni le refus exprimé en langage naturel ne valent autorisation humaine. Contourner un refus ou un blocage devient un drift à arrêt immédiat, quelle que soit l'issue de la tâche — voir <a href="concepts/autonomie-agent.html#pas-un-gate">Autonomie de l'agent</a>.</li>
-        <li><strong>Tout ce que l'agent charge est gouverné</strong> : revue humaine de toute modification d'un fichier de contexte ou d'un skill, interdiction des directives qui relâchent la supervision sans condition, liste blanche des extensions, plugins et serveurs MCP, approbation des actions destructives configurée côté application. Les approbations mémorisées par l'outil (« oui, et ne plus demander ») deviennent des artefacts de gouvernance — voir <a href="concepts/autonomie-agent.html#charge-gouverne">Autonomie de l'agent</a>.</li>
-        <li><strong>Fichier d'instructions gouverné</strong> : en-tête obligatoire (propriétaire nommé, dernière et prochaine revue), source unique dont les variantes par outil sont générées, gabarit à sections qualifiées et borné en taille, aucun fichier généré par un agent versionné sans relecture humaine ; une durée de vie par catégorie de mémoire d'agent — voir <a href="artefacts.html#fichier-gouverne">Les artefacts</a> et <a href="concepts/context-budget.html#memoire">Context Engineering Budget</a>.</li>
-        <li><strong>Gouvernance</strong> : AIAD-AI-ACT ajoute la responsabilité du déployeur d'agents (partagée et étagée entre fournisseur et déployeur), une fiche réflexe « Incident agentique » (qualification, destinataires, délais) et la conduite à tenir en cas d'outillage compromis ; AIAD-RGPD ajoute les règles sur les secrets dans les fichiers d'approbation, l'incident agentique dans la procédure de violation de données, et cite la position de l'autorité britannique sur les agents comme référence non contraignante dans l'UE — voir <a href="gouvernance/index.html#deployeur">Gouvernance</a>.</li>
-        <li><strong>Positionnement</strong> : AIAD et OpenSpec sont tous deux au niveau <em>spec-anchored</em> ; OpenSpec peut servir de moteur de spec sous AIAD, et la doctrine dit aussi ce qu'il fait plus finement. Le vocabulaire <em>spec-first</em> / <em>spec-anchored</em> / <em>spec-as-source</em> est attribué à son autrice, Birgitta Böckeler (martinfowler.com, octobre 2025), et ses réserves sur l'approche sont rapportées — voir <a href="a-propos.html#openspec">À propos</a>.</li>
+        <li><strong>Supervision graduée</strong> : la supervision humaine se gradue par classe de réversibilité, avec un seuil vérifiable par classe, validation motivée d'un humain qualifié pour tout changement irréversible, revue sur échantillon pour le coûteusement réversible, fusion automatique admise pour le réversible si tous les contrôles requis sont appliqués et passants. Ce sont des valeurs de départ, à calibrer par chaque équipe, voir <a href="concepts/execution-gate.html#porte-reelle">Execution Gate</a>.</li>
+        <li><strong>Supervision de théâtre</strong> : une porte humaine n'est réelle que si elle réunit un critère vérifié, un auteur identifié et la possibilité effective de refuser ; trois indicateurs permettent de la mesurer, voir <a href="metriques.html#porte-humaine">Métriques</a>.</li>
+        <li><strong>Contrôle appliqué, contrôle déclaratif</strong> : un contrôle appliqué s'exécute hors du modèle (hook, intégration continue, politique, droit d'accès) ; un contrôle déclaratif est une instruction donnée au modèle. Tout contrôle qui garde une action irréversible est appliqué ; le SDD Mode classe ses propres contrôles, voir <a href="concepts/validation.html#controles">Validation</a>.</li>
+        <li><strong>SPEC</strong> : deux sections conditionnelles nouvelles, « Exigences critiques : contrôle et clause d'échec » (bloquer, escalader ou accepter par dérogation tracée) et « Humain qualifié » (compétence, autorité, information suffisante, trace), à nommer dès qu'un domaine sensible est touché, voir <a href="concepts/spec.html#exigences-critiques">SPEC</a>.</li>
+        <li><strong>Ce qui n'est pas un gate</strong> : ni le consentement global de session (« tout approuver »), ni le refus exprimé en langage naturel ne valent autorisation humaine. Contourner un refus ou un blocage devient un drift à arrêt immédiat, quelle que soit l'issue de la tâche, voir <a href="concepts/autonomie-agent.html#pas-un-gate">Autonomie de l'agent</a>.</li>
+        <li><strong>Tout ce que l'agent charge est gouverné</strong> : revue humaine de toute modification d'un fichier de contexte ou d'un skill, interdiction des directives qui relâchent la supervision sans condition, liste blanche des extensions, plugins et serveurs MCP, approbation des actions destructives configurée côté application. Les approbations mémorisées par l'outil (« oui, et ne plus demander ») deviennent des artefacts de gouvernance, voir <a href="concepts/autonomie-agent.html#charge-gouverne">Autonomie de l'agent</a>.</li>
+        <li><strong>Fichier d'instructions gouverné</strong> : en-tête obligatoire (propriétaire nommé, dernière et prochaine revue), source unique dont les variantes par outil sont générées, gabarit à sections qualifiées et borné en taille, aucun fichier généré par un agent versionné sans relecture humaine ; une durée de vie par catégorie de mémoire d'agent, voir <a href="artefacts.html#fichier-gouverne">Les artefacts</a> et <a href="concepts/context-budget.html#memoire">Context Engineering Budget</a>.</li>
+        <li><strong>Gouvernance</strong> : AIAD-AI-ACT ajoute la responsabilité du déployeur d'agents (partagée et étagée entre fournisseur et déployeur), une fiche réflexe « Incident agentique » (qualification, destinataires, délais) et la conduite à tenir en cas d'outillage compromis ; AIAD-RGPD ajoute les règles sur les secrets dans les fichiers d'approbation, l'incident agentique dans la procédure de violation de données, et cite la position de l'autorité britannique sur les agents comme référence non contraignante dans l'UE, voir <a href="gouvernance/index.html#deployeur">Gouvernance</a>.</li>
+        <li><strong>Positionnement</strong> : AIAD et OpenSpec sont tous deux au niveau <em>spec-anchored</em> ; OpenSpec peut servir de moteur de spec sous AIAD, et la doctrine dit aussi ce qu'il fait plus finement. Le vocabulaire <em>spec-first</em> / <em>spec-anchored</em> / <em>spec-as-source</em> est attribué à son autrice, Birgitta Böckeler (martinfowler.com, octobre 2025), et ses réserves sur l'approche sont rapportées, voir <a href="a-propos.html#openspec">À propos</a>.</li>
         <li><strong>Légitimation</strong> : dossiers de preuves mis à jour avec des sources vérifiées sur leur origine, leur nature (preprints non relus par les pairs, chiffres d'éditeur non audités) et les éléments qui contredisent ou nuancent la thèse d'AIAD.</li>
       </ul>
       <p>Côté logiciel, ces règles ne sont pas encore toutes outillées : les pages concernées signalent ce que le paquet <code>aiad-sdd</code> ne fait pas encore (contrôle des nouvelles sections de SPEC à la Gate, vérification de l'en-tête de gouvernance, classe de réversibilité dans la trace de la Gate).</p>
 
-      <h3 id="doctrine-v1-9">Doctrine v1.9 (septembre 2026) — autonomie de l'agent, vérification, conformité</h3>
+      <h3 id="doctrine-v1-9">Doctrine v1.9 (septembre 2026) : autonomie de l'agent, vérification, conformité</h3>
       <ul>
         <li><strong>Autonomie de l'agent</strong> : <a href="concepts/autonomie-agent.html">continuum d'autorité</a> en cinq niveaux (« Répondre n'est pas consentir »), points d'arrêt à l'initiative de l'agent (approbation, avis d'expert, pluralité de points de vue, témoin), classe de réversibilité et seuil d'arrêt dans le Critère de Drift de l'<a href="concepts/intent-statement.html">Intent Statement</a>.</li>
-        <li><strong>SPEC</strong> : deux sections nouvelles, « Points d'arrêt de l'agent » (optionnelle) et « Périmètre d'exécution de l'agent » (conditionnelle, dès que l'agent dispose de credentials ou d'un accès en écriture à une ressource partagée) — voir <a href="concepts/spec.html">SPEC</a>.</li>
-        <li><strong>Agents Engineer</strong> : « un mode de permission n'est pas un contrôle » (la protection repose sur l'isolation) et « le confinement se juge sur la surface partagée, pas agent par agent » — voir <a href="equipe/responsabilites.html#ae">Les 5 responsabilités</a>.</li>
-        <li><strong>Vérification</strong> : « la vérification se conçoit, elle ne s'achète pas » (quatre règles, dont la conversation critique d'abord à l'Execution Gate), exemplars de revue, Verification Tax ; côté QA, « efficacité n'est pas qualité » — voir <a href="concepts/validation.html">Validation</a>.</li>
-        <li><strong>Déploiement automatisé</strong> : la confiance est une chaîne de preuve (Intent, SPEC validée à la Gate, vérifications tracées, Drift Lock) — voir <a href="concepts/drift-lock.html">Drift Lock</a>.</li>
-        <li><strong>Context Engineering Budget</strong> : budget, délégation et datation — fenêtres de 1M tokens généralisées, coût du contexte hérité par les sous-agents (déléguer tôt), toute hypothèse de capacité ou de prix datée — voir <a href="concepts/context-budget.html">Context Engineering Budget</a>.</li>
+        <li><strong>SPEC</strong> : deux sections nouvelles, « Points d'arrêt de l'agent » (optionnelle) et « Périmètre d'exécution de l'agent » (conditionnelle, dès que l'agent dispose de credentials ou d'un accès en écriture à une ressource partagée), voir <a href="concepts/spec.html">SPEC</a>.</li>
+        <li><strong>Agents Engineer</strong> : « un mode de permission n'est pas un contrôle » (la protection repose sur l'isolation) et « le confinement se juge sur la surface partagée, pas agent par agent », voir <a href="equipe/responsabilites.html#ae">Les 5 responsabilités</a>.</li>
+        <li><strong>Vérification</strong> : « la vérification se conçoit, elle ne s'achète pas » (quatre règles, dont la conversation critique d'abord à l'Execution Gate), exemplars de revue, Verification Tax ; côté QA, « efficacité n'est pas qualité », voir <a href="concepts/validation.html">Validation</a>.</li>
+        <li><strong>Déploiement automatisé</strong> : la confiance est une chaîne de preuve (Intent, SPEC validée à la Gate, vérifications tracées, Drift Lock), voir <a href="concepts/drift-lock.html">Drift Lock</a>.</li>
+        <li><strong>Context Engineering Budget</strong> : budget, délégation et datation, fenêtres de 1M tokens généralisées, coût du contexte hérité par les sous-agents (déléguer tôt), toute hypothèse de capacité ou de prix datée, voir <a href="concepts/context-budget.html">Context Engineering Budget</a>.</li>
         <li><strong>Human Learnings</strong> : catégorie « défaillances de supervision », et question associée en rétrospective.</li>
-        <li><strong>Gouvernance</strong> : calendrier AI Act recalé sur le Règlement (UE) 2026/1744 (« Omnibus numérique IA », adopté, en vigueur depuis le 27 juillet 2026), profil « Agents à effet irréversible », trace de délégation ; RGPD : décisions automatisées et agents (Art. 22 — amende infligée à Uber le 21 août 2026, dont Uber a fait appel), résidence des données du modèle selon le canal ; 4 guides Tier 1, avec l'agent CRA livré en complément par le paquet (obligation de signalement à l'ENISA en vigueur depuis le 11 septembre 2026) — voir <a href="gouvernance/index.html">Gouvernance</a>.</li>
-        <li><strong>Légitimation</strong> : dossiers de preuves publiés avec leurs limites (vérification, responsabilité, cas réglementaires 2026) ; validations industrielles (Tang et al. : 91,49 % de sessions nécessitant une correction humaine) — voir <a href="valeurs.html">Valeurs &amp; piliers</a>.</li>
+        <li><strong>Gouvernance</strong> : calendrier AI Act recalé sur le Règlement (UE) 2026/1744 (« Omnibus numérique IA », adopté, en vigueur depuis le 27 juillet 2026), profil « Agents à effet irréversible », trace de délégation ; RGPD : décisions automatisées et agents (Art. 22, amende infligée à Uber le 21 août 2026, dont Uber a fait appel), résidence des données du modèle selon le canal ; 4 guides Tier 1, avec l'agent CRA livré en complément par le paquet (obligation de signalement à l'ENISA en vigueur depuis le 11 septembre 2026), voir <a href="gouvernance/index.html">Gouvernance</a>.</li>
+        <li><strong>Légitimation</strong> : dossiers de preuves publiés avec leurs limites (vérification, responsabilité, cas réglementaires 2026) ; validations industrielles (Tang et al. : 91,49 % de sessions nécessitant une correction humaine), voir <a href="valeurs.html">Valeurs &amp; piliers</a>.</li>
       </ul>
 
-      <h3 id="doctrine-v1-8">Doctrine v1.8 — GitHub Copilot agent-native</h3>
+      <h3 id="doctrine-v1-8">Doctrine v1.8 : GitHub Copilot agent-native</h3>
       <ul>
         <li>Relation avec GitHub Copilot en mode « agent-native » (multi-agents en parallèle, worktrees isolés) : l'Intent Statement cadre chaque session, l'Execution Gate valide la SPEC avant chaque lancement d'agent parallèle, le Drift Lock synchronise chaque worktree avec sa SPEC.</li>
       </ul>
 
-      <h3 id="doctrine-v1-7">Doctrine v1.7 (juin 2026) — vocabulaire partagé et ère des agent labs</h3>
+      <h3 id="doctrine-v1-7">Doctrine v1.7 (juin 2026) : vocabulaire partagé et ère des agent labs</h3>
       <ul>
-        <li>Human Authorship rattaché à la « programmation agentique sérieuse » (Fowler) par opposition au <em>vibe coding</em>, et à la prévention de la <em>cognitive debt</em> ; pattern Interrogatory LLM pour <code>/sdd intent</code> — voir le <a href="glossaire.html">Glossaire</a>.</li>
+        <li>Human Authorship rattaché à la « programmation agentique sérieuse » (Fowler) par opposition au <em>vibe coding</em>, et à la prévention de la <em>cognitive debt</em> ; pattern Interrogatory LLM pour <code>/sdd intent</code>, voir le <a href="glossaire.html">Glossaire</a>.</li>
         <li>AIAD dans l'ère des agent labs : vide de gouvernance de l'intention, caractère model-agnostic, résistance aux disruptions de modèles.</li>
         <li>Illustration de la Responsabilité Partagée par un cas d'agent doté d'autonomie financière.</li>
       </ul>
 
-      <h3 id="doctrine-v1-6">Doctrine v1.6 — positionnement et Harness Engineering</h3>
+      <h3 id="doctrine-v1-6">Doctrine v1.6 : positionnement et Harness Engineering</h3>
       <ul>
         <li>Positionnement dans l'écosystème des outils SDD (Kiro, Spec Kit, SPDD, Symphony) ; Harness Engineering comme pratique centrale de l'Agents Engineer ; context rot et règle des 60-70 % ; appui empirique R2Code.</li>
       </ul>
 
-      <h3 id="doctrine-v1-5">Doctrine v1.5 — l'intention comme artefact de premier ordre</h3>
+      <h3 id="doctrine-v1-5">Doctrine v1.5 : l'intention comme artefact de premier ordre</h3>
       <ul>
         <li>Intent Statement (<code>.aiad/intents/</code>), Human Authorship comme 7<sup>e</sup> valeur, Test de l'Étranger (critère 6 du SQS), Human Learnings, Atelier d'Intention mensuel, Product Engineer redéfini comme gardien de l'intention, pilier « Excellence Intentionnelle » ; gouvernance réglementaire de Niveau 0 (4 guides Tier 1).</li>
       </ul>
@@ -204,14 +259,14 @@
       <h2 id="logiciel">Logiciel aiad-sdd</h2>
       <p>Résumé du <code>CHANGELOG.md</code> officiel du paquet <code>aiad-sdd</code>, de la plus récente à la plus ancienne version. Chaque version est reliée aux articles du site qui documentent les fonctionnalités concernées.</p>
 
-      <h3 id="a-paraitre">Prochaine version — à paraître</h3>
-      <p><strong>aiad-sdd 2.0 — agents de rôle.</strong> Chacune des cinq responsabilités dispose d'un assistant (<code>aiad-pm</code>, <code>aiad-pe</code>, <code>aiad-ae</code>, <code>aiad-qa</code>, <code>aiad-tech-lead</code>) qui gère ses propres sous-agents — 21 au total, chacun avec un seul gestionnaire — et 16 skills les accompagnent. L'humain garde l'intention et les décisions ; la limite de délégation est appliquée par l'outil quand l'assistant est lancé par <code>claude --agent</code>. Commandes <code>aiad-sdd agents</code> et <code>/aiad agents</code>. L'utilité de chaque sous-agent reste à mesurer — voir <a href="equipe/responsabilites.html#assistants">Un assistant par responsabilité</a>.</p>
+      <h3 id="a-paraitre">Prochaine version : à paraître</h3>
+      <p><strong>aiad-sdd 2.0, agents de rôle.</strong> Chacune des cinq responsabilités dispose d'un assistant (<code>aiad-pm</code>, <code>aiad-pe</code>, <code>aiad-ae</code>, <code>aiad-qa</code>, <code>aiad-tech-lead</code>) qui gère ses propres sous-agents, 21 au total, chacun avec un seul gestionnaire, et 16 skills les accompagnent. L'humain garde l'intention et les décisions ; la limite de délégation est appliquée par l'outil quand l'assistant est lancé par <code>claude --agent</code>. Commandes <code>aiad-sdd agents</code> et <code>/aiad agents</code>. L'utilité de chaque sous-agent reste à mesurer, voir <a href="equipe/responsabilites.html#assistants">Un assistant par responsabilité</a>.</p>
       <p>Fonctions intégrées au dépôt mais <strong>pas encore publiées</strong> sur npm. Elles ne font pas partie d'<code>aiad-sdd</code> 1.19.0 :</p>
       <ul>
-        <li><strong>Pré-contrôle déterministe de la Gate</strong> : <code>aiad-sdd gate-precheck &lt;SPEC&gt;</code> vérifie, hors modèle et avant le scoring SQS, la section « Périmètre d'exécution de l'agent » (action irréversible sans seuil d'arrêt, credentials ou ressources partagées sans isolation ni sorties réseau déclarées). Verdict <code>PASS</code> / <code>FAIL</code> / <code>JNSP</code> (exit 0 / 1 / 2) : <code>FAIL</code> ferme la Gate, <code>JNSP</code> la rend inconnue — voir <a href="commandes/cli.html#gate-precheck">CLI — gate-precheck</a>.</li>
-        <li><strong>Gabarits de SPEC</strong> : sections « Points d'arrêt de l'agent » et « Périmètre d'exécution de l'agent » dans les formats prose et EARS — voir <a href="commandes/sdd.html#spec">/sdd spec</a>.</li>
-        <li><strong>Contexte hérité</strong> : <code>/sdd context</code> compte le contexte hérité aux points de fork des sous-agents (ligne « Contexte hérité (délégations) ») et signale les délégations tardives (contexte hérité &gt; 50 % du total) — voir <a href="commandes/sdd.html#context">/sdd context</a>.</li>
-        <li><strong>Mise à jour sans perte</strong> : <code>aiad-sdd update</code> sauvegarde tout agent de gouvernance modifié localement (<code>AIAD-X.md.bak-AAAA-MM-JJ</code>) avant de l'écraser, grâce au manifeste <code>.aiad-shipped.json</code> des agents livrés — voir <a href="commandes/cli.html#update">CLI — update</a>.</li>
+        <li><strong>Pré-contrôle déterministe de la Gate</strong> : <code>aiad-sdd gate-precheck &lt;SPEC&gt;</code> vérifie, hors modèle et avant le scoring SQS, la section « Périmètre d'exécution de l'agent » (action irréversible sans seuil d'arrêt, credentials ou ressources partagées sans isolation ni sorties réseau déclarées). Verdict <code>PASS</code> / <code>FAIL</code> / <code>JNSP</code> (exit 0 / 1 / 2) : <code>FAIL</code> ferme la Gate, <code>JNSP</code> la rend inconnue, voir <a href="commandes/cli.html#gate-precheck">CLI, gate-precheck</a>.</li>
+        <li><strong>Gabarits de SPEC</strong> : sections « Points d'arrêt de l'agent » et « Périmètre d'exécution de l'agent » dans les formats prose et EARS, voir <a href="commandes/sdd.html#spec">/sdd spec</a>.</li>
+        <li><strong>Contexte hérité</strong> : <code>/sdd context</code> compte le contexte hérité aux points de fork des sous-agents (ligne « Contexte hérité (délégations) ») et signale les délégations tardives (contexte hérité &gt; 50 % du total), voir <a href="commandes/sdd.html#context">/sdd context</a>.</li>
+        <li><strong>Mise à jour sans perte</strong> : <code>aiad-sdd update</code> sauvegarde tout agent de gouvernance modifié localement (<code>AIAD-X.md.bak-AAAA-MM-JJ</code>) avant de l'écraser, grâce au manifeste <code>.aiad-shipped.json</code> des agents livrés, voir <a href="commandes/cli.html#update">CLI, update</a>.</li>
         <li><strong>Doctrine livrée</strong> : agents de gouvernance, guides et dossiers de légitimation synchronisés depuis la doctrine publiée, verrouillés par <code>doctrine.lock.json</code> et contrôlés en CI et avant publication.</li>
         <li><strong>Parité des commandes</strong> : les commandes livrées sont resynchronisées avec leurs copies de référence, et un contrôle de parité empêche une nouvelle divergence.</li>
       </ul>
@@ -219,21 +274,21 @@
       <h3 id="v1-19">aiad-sdd 1.19.0 (30 juin 2026)</h3>
       <p>Version de consolidation : multi-runtime étendu, sobriété mesurée, pilotage produit et garde-fous outillés.</p>
       <ul>
-        <li><strong>Kiro</strong> rejoint les runtimes de <code>emit-rules</code> (fichiers <code>.kiro/steering/</code>) — voir <a href="commandes/cli.html#emit-rules">CLI — emit-rules</a> ; publication d'un <a href="comparaison.html">comparatif public</a> qui assume forces et faiblesses.</li>
+        <li><strong>Kiro</strong> rejoint les runtimes de <code>emit-rules</code> (fichiers <code>.kiro/steering/</code>), voir <a href="commandes/cli.html#emit-rules">CLI, emit-rules</a> ; publication d'un <a href="comparaison.html">comparatif public</a> qui assume forces et faiblesses.</li>
         <li><strong>Sobriété mesurée</strong> : empreinte tokens attribuée à chaque artefact et restituée dans <code>/sdd context</code> (<code>aiad-sdd footprint</code>) ; dashboard d'impact environnemental ; budgets de poids par page vérifiés en CI.</li>
-        <li><strong>Dashboard PM</strong> : page « Aujourd'hui », pages détail par SPEC, hill charts, aires EBM et Investment Balance, backlog Impact × Effort, matrice outcomes ↔ Intents, inbox de triage ; <code>data.json</code> v2 avec JSON Schema publié — voir <a href="metriques.html#dashboards">Métriques — dashboards</a>.</li>
-        <li><strong>Traçabilité et archivage</strong> : commande <code>archive done</code> (y compris SPECs découpées et FACTs résolus) ; un nouveau module sans <code>@spec</code> devient un gap bloquant ; squelettes de tests générés depuis une SPEC EARS (<code>suggest-tests</code>) — voir <a href="concepts/traceability.html">Traçabilité</a>.</li>
+        <li><strong>Dashboard PM</strong> : page « Aujourd'hui », pages détail par SPEC, hill charts, aires EBM et Investment Balance, backlog Impact × Effort, matrice outcomes ↔ Intents, inbox de triage ; <code>data.json</code> v2 avec JSON Schema publié, voir <a href="metriques.html#dashboards">Métriques, dashboards</a>.</li>
+        <li><strong>Traçabilité et archivage</strong> : commande <code>archive done</code> (y compris SPECs découpées et FACTs résolus) ; un nouveau module sans <code>@spec</code> devient un gap bloquant ; squelettes de tests générés depuis une SPEC EARS (<code>suggest-tests</code>), voir <a href="concepts/traceability.html">Traçabilité</a>.</li>
         <li><strong>Redevabilité</strong> : FACT enrichi d'un signal de contrainte violée ; collecte automatisée des métriques DORA après déploiement.</li>
         <li><strong>Garde-fous outillés</strong> : matrice enforced / advisory (<code>guardrails</code>), registre catégorisé des commandes (<code>commands</code>), cycle de dépréciation douce, télémétrie d'usage par commande (opt-in), recommandation de modèle actionnable (<code>/model</code>) dans les commandes <code>/sdd</code> et <code>/aiad</code>, enchaînement automatique configurable des étapes du cycle.</li>
         <li><strong>Qualité</strong> : gates CI bloquants et badge de couverture, gate d'accessibilité WCAG 2 AA (pa11y-ci) avant publication du site, synchronisation des versions (<code>version-sync</code>) ; le budget de 50K tokens est requalifié en heuristique de sobriété assumée, non sourcée.</li>
       </ul>
 
-      <h3 id="v1-18">aiad-sdd 1.18 — « advisory → enforced » (juin 2026)</h3>
-      <p>Release majeure : chaque règle critique du SDD devient une primitive <strong>vérifiée par le harness</strong>, et chaque verdict est calculé par un script déterministe (exit <code>0/1/2</code> + JSON validé), jamais par le jugement libre du modèle. Tout est additif et opt-in — aucune rupture.</p>
+      <h3 id="v1-18">aiad-sdd 1.18 : « advisory → enforced » (juin 2026)</h3>
+      <p>Release majeure : chaque règle critique du SDD devient une primitive <strong>vérifiée par le harness</strong>, et chaque verdict est calculé par un script déterministe (exit <code>0/1/2</code> + JSON validé), jamais par le jugement libre du modèle. Tout est additif et opt-in, aucune rupture.</p>
       <ul>
         <li><strong>Gouvernance enforced</strong> : hooks <code>PreToolUse</code> (<a href="concepts/jnsp.html">JNSP</a>, veto <a href="gouvernance/index.html">Tier 1</a> fail-closed) et <code>Stop</code> (<a href="concepts/drift-lock.html">Drift Lock</a>), subagents de gouvernance read-only, veto non désactivable par un simple toggle.</li>
         <li><strong><a href="concepts/research.html">Phase Research</a></strong> : verdict gradué <code>GO | CONDITIONAL GO | DEFER | NO-GO</code> ancré dans la Discovery, intercalé entre l'Intent et la SPEC.</li>
-        <li><strong>Exécution phasée</strong> : mini-gates par tranche et troisième verdict <code>CONDITIONAL</code> — voir <a href="concepts/execution.html">Exécution agent</a>.</li>
+        <li><strong>Exécution phasée</strong> : mini-gates par tranche et troisième verdict <code>CONDITIONAL</code>, voir <a href="concepts/execution.html">Exécution agent</a>.</li>
         <li><strong>Mémoire, cycle, canary, observabilité</strong> : mémoire « from logs » auto-curée, cycle SDD matérialisé en graphe de tâches, suite canary anti-bruit de serving, <code>statusLine</code> live.</li>
         <li><strong>Garde-fous</strong> : proportionnalité, gate interactif <code>grill-me</code>, métadonnée d'obsolescence <code>sunset</code>, review cross-model additive-only.</li>
       </ul>
@@ -241,40 +296,40 @@
       <h3 id="v1-15-17">aiad-sdd 1.15 → 1.17 (juin 2026)</h3>
       <p>Trois versions de consolidation produit (la 1.17 ne contient pas de changement utilisateur). L'essentiel :</p>
       <ul>
-        <li><strong>Dashboard PM cockpit</strong> : des dizaines de modules de pilotage produit (couverture PRD, vélocité, OKR, Kanban role-aware, scorecards, forecast) — voir <a href="metriques.html#dashboards">Métriques — dashboards</a>.</li>
+        <li><strong>Dashboard PM cockpit</strong> : des dizaines de modules de pilotage produit (couverture PRD, vélocité, OKR, Kanban role-aware, scorecards, forecast), voir <a href="metriques.html#dashboards">Métriques, dashboards</a>.</li>
         <li><strong>Guide pratique SDD Mode</strong> + score de santé du backlog, commande de feedback qualitatif opt-in.</li>
-        <li><strong>Trace</strong> : parsing frontmatter, cache, worker threads, mode watch, multi-langage — voir <a href="concepts/traceability.html">Traçabilité</a>.</li>
-        <li>Assistants <code>/sdd prd</code> et <code>/sdd arch</code> + plan de parallélisme des SPECs — voir <a href="commandes/sdd.html#prd">Commandes /sdd</a>.</li>
+        <li><strong>Trace</strong> : parsing frontmatter, cache, worker threads, mode watch, multi-langage, voir <a href="concepts/traceability.html">Traçabilité</a>.</li>
+        <li>Assistants <code>/sdd prd</code> et <code>/sdd arch</code> + plan de parallélisme des SPECs, voir <a href="commandes/sdd.html#prd">Commandes /sdd</a>.</li>
       </ul>
 
-      <h3 id="v1-14">aiad-sdd 1.14 — fondations EU et écosystème (mai 2026)</h3>
-      <p>46 items livrés pour positionner <code>aiad-sdd</code> comme framework européen de développement basé sur l'intention — 323 tests automatisés, zéro dépendance runtime.</p>
+      <h3 id="v1-14">aiad-sdd 1.14 : fondations EU et écosystème (mai 2026)</h3>
+      <p>46 items livrés pour positionner <code>aiad-sdd</code> comme framework européen de développement basé sur l'intention, 323 tests automatisés, zéro dépendance runtime.</p>
       <ul>
-        <li><strong><code>ai-act audit</code></strong> : pré-remplit la documentation Annexe IV du Règlement (UE) 2024/1689 — voir <a href="gouvernance/index.html#ai-act">AIAD-AI-ACT</a>.</li>
-        <li><strong>Packs de gouvernance par juridiction</strong> (<code>eu-baseline</code>, <code>us-baseline</code>, <code>uk-baseline</code>) et marketplace de packs signés SHA-256 — voir <a href="gouvernance/index.html#packs">Gouvernance — packs</a>.</li>
+        <li><strong><code>ai-act audit</code></strong> : pré-remplit la documentation Annexe IV du Règlement (UE) 2024/1689, voir <a href="gouvernance/index.html#ai-act">AIAD-AI-ACT</a>.</li>
+        <li><strong>Packs de gouvernance par juridiction</strong> (<code>eu-baseline</code>, <code>us-baseline</code>, <code>uk-baseline</code>) et marketplace de packs signés SHA-256, voir <a href="gouvernance/index.html#packs">Gouvernance, packs</a>.</li>
         <li><strong>Trace ++</strong> : <code>--watch</code>, <code>--suggest</code>, annotations dans 13 langages, export SARIF v2.1.0, scan via <code>git ls-files</code> (100 000 fichiers en ~1,8 s).</li>
-        <li><strong>Outillage</strong> : <code>doctor</code>, <code>workspace</code> multi-projet, REPL, <code>migrate</code>, télémétrie opt-in RGPD-compliant, i18n FR/EN — voir <a href="commandes/cli.html">CLI npx aiad-sdd</a>.</li>
+        <li><strong>Outillage</strong> : <code>doctor</code>, <code>workspace</code> multi-projet, REPL, <code>migrate</code>, télémétrie opt-in RGPD-compliant, i18n FR/EN, voir <a href="commandes/cli.html">CLI npx aiad-sdd</a>.</li>
         <li><strong>Écosystème</strong> : GitHub Action officielle, templates GitLab CI / Bitbucket / Drone, extension VS Code, site de documentation.</li>
       </ul>
 
-      <h3 id="v1-13">aiad-sdd 1.13 — dashboard HTML (mai 2026)</h3>
+      <h3 id="v1-13">aiad-sdd 1.13 : dashboard HTML (mai 2026)</h3>
       <ul>
-        <li>Dashboard HTML multi-pages, mode <code>--serve</code> et workflow GitHub Pages — voir <a href="metriques.html#dashboards">Métriques</a> et <a href="commandes/aiad.html">/aiad dashboard-html</a>.</li>
+        <li>Dashboard HTML multi-pages, mode <code>--serve</code> et workflow GitHub Pages, voir <a href="metriques.html#dashboards">Métriques</a> et <a href="commandes/aiad.html">/aiad dashboard-html</a>.</li>
       </ul>
 
-      <h3 id="v1-12">aiad-sdd 1.12 — multi-runtime (mai 2026)</h3>
+      <h3 id="v1-12">aiad-sdd 1.12 : multi-runtime (mai 2026)</h3>
       <ul>
-        <li><code>aiad-sdd emit-rules</code> fait d'AIAD la <strong>source amont</strong> des règles agent : <code>.aiad/AGENT-GUIDE.md</code> + gouvernance génèrent <code>AGENTS.md</code>, <code>.cursor/rules/</code>, <code>.codex/AGENT.md</code> et <code>GEMINI.md</code> — voir <a href="commandes/cli.html#emit-rules">CLI — emit-rules</a>. Le workflow CI <code>aiad-emit-rules-check.yml</code> bloque toute divergence.</li>
+        <li><code>aiad-sdd emit-rules</code> fait d'AIAD la <strong>source amont</strong> des règles agent : <code>.aiad/AGENT-GUIDE.md</code> + gouvernance génèrent <code>AGENTS.md</code>, <code>.cursor/rules/</code>, <code>.codex/AGENT.md</code> et <code>GEMINI.md</code>, voir <a href="commandes/cli.html#emit-rules">CLI, emit-rules</a>. Le workflow CI <code>aiad-emit-rules-check.yml</code> bloque toute divergence.</li>
       </ul>
 
-      <h3 id="v1-11">aiad-sdd 1.11 — variante EARS (mai 2026)</h3>
+      <h3 id="v1-11">aiad-sdd 1.11 : variante EARS (mai 2026)</h3>
       <ul>
-        <li>Rédaction optionnelle des SPECs au format <strong>EARS</strong> (<code>/sdd spec --ears</code>) avec linter strict R1–R7 : 0 violation garantit +1 sur le critère SQS Testabilité — voir <a href="concepts/spec.html#ears">SPEC — variante EARS</a>. À réserver aux SPECs où l'ambiguïté coûte cher (sécurité, paiement, conformité).</li>
+        <li>Rédaction optionnelle des SPECs au format <strong>EARS</strong> (<code>/sdd spec --ears</code>) avec linter strict R1–R7 : 0 violation garantit +1 sur le critère SQS Testabilité, voir <a href="concepts/spec.html#ears">SPEC, variante EARS</a>. À réserver aux SPECs où l'ambiguïté coûte cher (sécurité, paiement, conformité).</li>
       </ul>
 
-      <h3 id="v1-10">aiad-sdd 1.10 — traçabilité machine-vérifiable (avril 2026)</h3>
+      <h3 id="v1-10">aiad-sdd 1.10 : traçabilité machine-vérifiable (avril 2026)</h3>
       <ul>
-        <li>Matrice Intent ↔ SPEC ↔ Code ↔ Tests construite depuis les annotations <code>@intent</code>, <code>@spec</code>, <code>@verified-by</code>, <code>@governance</code>, générée par <code>/sdd trace</code> ou <code>npx aiad-sdd trace</code> — voir <a href="concepts/traceability.html">Traçabilité</a>. La GitHub Action <code>sdd-trace.yml</code> fait échouer la PR sur gap bloquant.</li>
+        <li>Matrice Intent ↔ SPEC ↔ Code ↔ Tests construite depuis les annotations <code>@intent</code>, <code>@spec</code>, <code>@verified-by</code>, <code>@governance</code>, générée par <code>/sdd trace</code> ou <code>npx aiad-sdd trace</code>, voir <a href="concepts/traceability.html">Traçabilité</a>. La GitHub Action <code>sdd-trace.yml</code> fait échouer la PR sur gap bloquant.</li>
       </ul>
 
       <h3 id="versions-anterieures">Versions antérieures (aiad-sdd 1.6 → 1.9)</h3>
@@ -284,16 +339,16 @@
           <tr><th scope="col">Version</th><th scope="col">Apport principal</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>aiad-sdd 1.9</strong></td><td>7 <strong>skills réutilisables</strong> auto-déclenchées factorisent la logique récurrente des commandes SDD (<code>sqs-scoring</code>, <code>drift-detection</code>, <code>regulatory-veto</code>…) — le paquet en livre 9 aujourd'hui — voir <a href="commandes/sdd.html">Commandes /sdd</a>.</td></tr>
-          <tr><td><strong>aiad-sdd 1.8</strong></td><td>Profil <code>--minimal</code> (Intent + SQS + Drift Lock, &lt; 1 000 tokens cold-start) et chemin d'upgrade incrémental — voir <a href="demarrer.html">Démarrer</a>.</td></tr>
-          <tr><td><strong>aiad-sdd 1.7</strong></td><td>Les 27 commandes d'alors regroupées sous <strong>3 routers</strong> (<code>/sdd</code>, <code>/aiad</code>, <code>/aiad-help</code>), corps chargés à la demande (-94 % de frontmatter à froid) — voir <a href="commandes/sdd.html#routers">les routers</a>.</td></tr>
+          <tr><td><strong>aiad-sdd 1.9</strong></td><td>7 <strong>skills réutilisables</strong> auto-déclenchées factorisent la logique récurrente des commandes SDD (<code>sqs-scoring</code>, <code>drift-detection</code>, <code>regulatory-veto</code>…), le paquet en livre 9 aujourd'hui, voir <a href="commandes/sdd.html">Commandes /sdd</a>.</td></tr>
+          <tr><td><strong>aiad-sdd 1.8</strong></td><td>Profil <code>--minimal</code> (Intent + SQS + Drift Lock, &lt; 1 000 tokens cold-start) et chemin d'upgrade incrémental, voir <a href="demarrer.html">Démarrer</a>.</td></tr>
+          <tr><td><strong>aiad-sdd 1.7</strong></td><td>Les 27 commandes d'alors regroupées sous <strong>3 routers</strong> (<code>/sdd</code>, <code>/aiad</code>, <code>/aiad-help</code>), corps chargés à la demande (-94 % de frontmatter à froid), voir <a href="commandes/sdd.html#routers">les routers</a>.</td></tr>
           <tr><td><strong>aiad-sdd 1.6</strong></td><td>Base SDD Mode publiée en paquet npm : hook pre-commit qui applique le <a href="concepts/drift-lock.html">Drift Lock</a>, hook SessionStart qui injecte l'Intent actif et le statut de Gate.</td></tr>
         </tbody>
       </table>
 
       <div class="callout info">
         <span class="callout-title">Sources de vérité</span>
-        <p>La doctrine fait foi dans le texte du framework publié sur <a href="https://aiad.ovh">aiad.ovh</a>. Le fil logiciel résume le <code>CHANGELOG.md</code> du dépôt (format Keep a Changelog, versionnage SemVer). Pour le détail exhaustif — y compris l'historique des artefacts internes — consultez le dépôt sur <a href="https://github.com/everssteeve/sdd-mode">github.com/everssteeve/sdd-mode</a>.</p>
+        <p>La doctrine fait foi dans le texte du framework publié sur <a href="https://aiad.ovh">aiad.ovh</a>. Le fil logiciel résume le <code>CHANGELOG.md</code> du dépôt (format Keep a Changelog, versionnage SemVer). Pour le détail exhaustif, y compris l'historique des artefacts internes, consultez le dépôt sur <a href="https://github.com/everssteeve/sdd-mode">github.com/everssteeve/sdd-mode</a>.</p>
       </div>
 
       <nav class="doc-pagination" aria-label="Pages voisines">
@@ -302,54 +357,51 @@
       </nav>
     </article>
   </div>
+
 </main>
 
 <footer class="site-footer">
   <div class="inner">
     <div>
-      <h2>Framework</h2>
+      <h2>Méthode</h2>
       <ul>
-        <li><a href="big-picture.html">Big Picture</a></li>
-        <li><a href="demarrer.html">Démarrer</a></li>
-        <li><a href="valeurs.html">Valeurs &amp; piliers</a></li>
-        <li><a href="artefacts.html">Les artefacts</a></li>
+        <li><a href="methode.html">La méthode AIAD</a></li>
+        <li><a href="valeurs.html">Valeurs et piliers</a></li>
         <li><a href="equipe/responsabilites.html">Les 5 responsabilités</a></li>
+        <li><a href="big-picture.html">Big Picture</a></li>
       </ul>
     </div>
     <div>
-      <h2>Cycle SDD</h2>
+      <h2>SDD Mode</h2>
       <ul>
-        <li><a href="concepts/intent-statement.html">Intent Statement</a></li>
-        <li><a href="concepts/spec.html">SPEC</a></li>
-        <li><a href="concepts/execution-gate.html">Execution Gate &amp; SQS</a></li>
-        <li><a href="concepts/drift-lock.html">Drift Lock</a></li>
-        <li><a href="concepts/jnsp.html">JNSP — incertitude</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Référence</h2>
-      <ul>
-        <li><a href="commandes/sdd.html">Commandes /sdd</a></li>
-        <li><a href="commandes/aiad.html">Commandes /aiad</a></li>
+        <li><a href="sdd-mode.html">Le framework en 2.0</a></li>
+        <li><a href="concepts/mission.html">Missions</a></li>
+        <li><a href="concepts/preuves.html">Dossier de preuves</a></li>
         <li><a href="commandes/cli.html">CLI npx aiad-sdd</a></li>
-        <li><a href="metriques.html">Métriques</a></li>
-        <li><a href="glossaire.html">Glossaire</a></li>
       </ul>
     </div>
     <div>
-      <h2>Gouvernance</h2>
+      <h2>Outil et réglementaire</h2>
       <ul>
-        <li><a href="gouvernance/index.html#ai-act">AIAD-AI-ACT</a></li>
-        <li><a href="gouvernance/index.html#rgpd">AIAD-RGPD</a></li>
-        <li><a href="gouvernance/index.html#rgaa">AIAD-RGAA</a></li>
-        <li><a href="gouvernance/index.html#rgesn">AIAD-RGESN</a></li>
-        <li><a href="https://aiad.ovh">aiad.ovh</a></li>
+        <li><a href="timonier.html">Timonier</a></li>
+        <li><a href="reglementaire/finance.html">Banque et finance</a></li>
+        <li><a href="gouvernance/index.html">Guides de gouvernance</a></li>
+        <li><a href="comparaison.html">Comparatif</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Projet</h2>
+      <ul>
+        <li><a href="nouveautes.html" aria-current="page">Nouveautés</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a href="https://github.com/everssteeve/sdd-mode">Code source</a></li>
+        <li><a href="https://www.npmjs.com/package/aiad-sdd">Paquet npm</a></li>
       </ul>
     </div>
   </div>
-  <p class="legal">Doctrine AIAD v1.10 · SDD Mode (aiad-sdd) v<!--VERSION:START-->2.0.0-rc.1<!--VERSION:END--> — <a href="https://aiad.ovh">aiad.ovh</a> — Open Source — Steeve Evers</p>
+  <p class="legal">Méthode AIAD 2.0 · aiad-sdd v<!--VERSION:START-->2.0.0-rc.1<!--VERSION:END--> · Open source, licence MIT. Aide à la preuve, pas certificat de conformité.</p>
 </footer>
 
-<script src="../assets/js/main.js"></script>
+<script src="../assets/js/main.js" defer></script>
 </body>
 </html>

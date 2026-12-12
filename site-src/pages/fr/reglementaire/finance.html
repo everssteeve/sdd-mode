@@ -1,0 +1,103 @@
+<!--meta
+title: Banque et finance européennes : exigences, pratiques et preuves | AIAD
+description: Ce que DORA, son RTS 2024/1774, l'AI Act et MiFID II demandent à la gestion des changements informatiques, et ce que la méthode AIAD et SDD Mode aident à montrer. Une table exigence, pratique, preuve, avec ses limites. Ce n'est pas un avis juridique.
+alt: en/regulatory/finance.html
+-->
+<header class="page-tete">
+  <p class="kicker">Réglementaire européen</p>
+  <h1>Banque et finance : ce que vous pourrez montrer</h1>
+  <p class="lede">Un établissement financier qui laisse des agents écrire du code doit répondre à la même question qu'avant : qui a demandé ce changement, qui l'a approuvé, comment a-t-il été testé, et où est la trace. AIAD organise le travail pour que la réponse existe déjà.</p>
+</header>
+
+<section class="section" aria-labelledby="f-avert">
+  <div class="split inverse">
+    <div class="prose">
+      <h2 id="f-avert">À lire d'abord</h2>
+      <p>Cette page n'est pas un avis juridique. Elle rapporte une lecture des textes faite en décembre 2026, dans leur version d'origine et non consolidée. Elle n'a pas encore été relue par un juriste ou un responsable de la conformité : tant que ce n'est pas fait, prenez-la comme une base de travail.</p>
+      <p>AIAD ne rend aucun établissement conforme à quoi que ce soit. La responsabilité reste celle de l'entité, y compris quand elle s'appuie sur un prestataire (DORA, article 28). La méthode produit des traces qui peuvent alimenter vos contrôles.</p>
+    </div>
+    <aside class="note-marge">
+      <h3>Le constat de départ</h3>
+      <p>Aucun texte que nous avons lu n'impose ni n'interdit de coder avec des agents. Les exigences viennent de DORA et de son règlement délégué, qui ne s'intéressent pas à l'outil mais au changement.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section alt" aria-labelledby="f-table">
+  <div class="inner">
+    <p class="kicker">La table</p>
+    <h2 id="f-table">Exigence, pratique, preuve</h2>
+    <p class="section-lede">Le règlement délégué (UE) 2024/1774 précise DORA. Ses articles 16 et 17 sont les plus proches du cycle de développement.</p>
+
+    <div class="table-wrapper">
+      <table class="registre">
+        <caption>Gestion des changements et développement, RTS (UE) 2024/1774</caption>
+        <thead>
+          <tr><th scope="col">Référence</th><th scope="col">Ce que le texte demande</th><th scope="col">Ce que la méthode met en place</th><th scope="col">Trace produite</th><th scope="col">État</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="ref">art. 17(1)(b)</td><th scope="row">Indépendance entre ceux qui demandent, mettent en œuvre et approuvent</th><td>En profil <code>regule</code>, l'auteur d'une SPEC ne peut pas ouvrir sa propre Gate, et une session d'agent ne peut en ouvrir aucune. Le logiciel ne vérifie pas que celui qui exécute est distinct de celui qui demande.</td><td><code>.aiad/gates/</code> : nom, date, empreinte de la SPEC</td><td><span class="etat propose">partiel</span></td></tr>
+          <tr><td class="ref">art. 17(1)(d), (e)</td><th scope="row">Description du changement et plan de repli</th><td>La SPEC décrit le changement et ses critères d'acceptation. Le plan de repli n'est pas encore une section imposée par le gabarit : à vous de l'exiger.</td><td>Fichier de SPEC versionné</td><td><span class="etat propose">partiel</span></td></tr>
+          <tr><td class="ref">art. 17(1)(f), (g)</td><th scope="row">Changements d'urgence, réévalués ensuite</th><td>Aucun chemin d'urgence n'est outillé à ce jour. La régularisation après coup reste à définir par votre procédure.</td><td>Aucune</td><td><span class="etat hors">non couvert</span></td></tr>
+          <tr><td class="ref">art. 16(2)</td><th scope="row">Tests et approbation avant usage</th><td>Les contrôles sont déclarés par l'équipe puis exécutés par une commande, sans modèle.</td><td><code>.aiad/evidence/</code> : sorties, codes de retour, empreintes</td><td><span class="etat livre">2.0</span></td></tr>
+          <tr><td class="ref">art. 16(3)</td><th scope="row">Revue de code statique et dynamique</th><td>La revue et l'analyse sont des contrôles comme les autres : vous les déclarez, ils sont exécutés et conservés.</td><td>Pièces du dossier de preuves</td><td><span class="etat livre">2.0</span></td></tr>
+          <tr><td class="ref">art. 16(5), (6)</td><th scope="row">Pas de données de production hors production</th><td>Rien dans le framework ne l'empêche techniquement. C'est à votre environnement de le garantir.</td><td>Aucune trace automatique</td><td><span class="etat hors">hors périmètre</span></td></tr>
+          <tr><td class="ref">art. 16(7)</td><th scope="row">Intégrité du code source</th><td>La Gate porte l'empreinte de la SPEC approuvée. Le Drift Lock compare code et SPEC.</td><td>Empreintes, rapport de traçabilité</td><td><span class="etat livre">2.0</span></td></tr>
+          <tr><td class="ref">art. 16(8)</td><th scope="row">Code tiers et open source analysé avant production</th><td>C'est l'exigence la plus proche du code écrit par un agent. Ce rapprochement est notre déduction, pas une position d'autorité. La méthode traite ce code comme un apport à vérifier.</td><td>Preuves d'exécution par changement</td><td><span class="etat propose">déduction</span></td></tr>
+          <tr><td class="ref">art. 12</td><th scope="row">Journalisation protégée contre l'altération</th><td>Le journal d'audit est chaîné : modifier une ligne casse la chaîne. Le dossier de preuves peut être signé.</td><td><code>.aiad/audit/</code>, signature HMAC</td><td><span class="etat livre">2.0</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn">
+      <span class="callout-title">Limites à connaître</span>
+      <p>La Gate autorise une SPEC avant l'exécution. Elle n'approuve ni le code livré ni sa mise en production : ces approbations restent dans votre chaîne de livraison. La signature repose sur un secret partagé, pas sur une clé publique : elle prouve qu'un dossier n'a pas changé, pas qui l'a produit. L'identité de la personne qui ouvre une Gate est celle qu'elle déclare, recoupée avec git. Une session d'agent est détectée par son environnement d'exécution, ce qu'un acteur déterminé peut contourner. Pour un contrôle opposable, rejouez ces vérifications dans votre intégration continue.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="f-autres">
+  <p class="kicker">Les autres textes</p>
+  <h2 id="f-autres">Ce qui s'applique autour</h2>
+  <div class="table-wrapper">
+    <table class="registre">
+      <caption>Autres textes et leur conséquence pour une équipe</caption>
+      <thead>
+        <tr><th scope="col">Texte</th><th scope="col">Ce qu'il faut retenir</th><th scope="col">Conséquence pour une équipe</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">DORA, art. 28(1)(a) et 28(3)</th><td>L'entité reste pleinement responsable. Elle tient un registre de tous ses accords avec des prestataires informatiques.</td><td>Un assistant de code est très probablement un service informatique tiers. C'est une déduction : nous n'avons trouvé aucune décision d'autorité sur ce point.</td></tr>
+        <tr><th scope="row">AI Act</th><td>Le règlement (UE) 2026/1744 reporte les obligations des systèmes à haut risque au 2 décembre 2027 (annexe III) et au 2 août 2028 (annexe I).</td><td>Un assistant de code ne figure pas à l'annexe III. Le système qu'il sert à construire peut y figurer, par exemple un outil d'évaluation de solvabilité.</td></tr>
+        <tr><th scope="row">MiFID II, RTS 6</th><td>Pour le trading algorithmique seulement : tests en environnement séparé, revue de tout changement important par une personne désignée.</td><td>La Gate nominative et les preuves d'exécution répondent à la même logique.</td></tr>
+        <tr><th scope="row">Cyber Resilience Act</th><td>Signalement depuis le 11 septembre 2026, application générale au 11 décembre 2027. Il vise les produits mis sur le marché.</td><td>À regarder si vous distribuez un logiciel, pas pour un développement interne.</td></tr>
+        <tr><th scope="row">Supervision bancaire</th><td>La gestion des changements informatiques figure parmi les thèmes examinés dans les priorités 2026 à 2028 de la BCE.</td><td>Lu dans un résumé, pas dans le texte d'origine.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section alt" aria-labelledby="f-profil">
+  <div class="inner">
+    <div class="split">
+      <div>
+        <p class="kicker">En pratique</p>
+        <h2 id="f-profil">Deux profils, un seul framework</h2>
+        <p>Le profil <code>noyau</code> convient à une équipe qui veut la discipline sans la contrainte : une personne peut écrire une SPEC et ouvrir sa Gate.</p>
+        <p>Le profil <code>regule</code> impose la séparation. Celui qui a écrit n'approuve pas, et l'outil le refuse au lieu de le rappeler.</p>
+<pre class="terminal" tabindex="0" aria-label="Activation du profil régulé"><code><span class="dim"># .aiad/config.yml</span>
+profil: regule</code></pre>
+      </div>
+      <div>
+        <h3>Ce que nous n'avons pas vérifié</h3>
+        <ul>
+          <li>Les articles 9 à 15 et 53 à 55 de l'AI Act, relus en entier.</li>
+          <li>Les orientations de l'EBA et les guides de la BCE.</li>
+          <li>BCBS 239, le RGPD et les transferts de données, MiCA.</li>
+          <li>Les normes ISO souvent citées dans ce domaine.</li>
+        </ul>
+        <p>Si l'un de ces textes compte pour vous, ne déduisez rien de son absence dans la table.</p>
+        <p><a href="../gouvernance/index.html">Voir les guides de gouvernance</a></p>
+      </div>
+    </div>
+  </div>
+</section>

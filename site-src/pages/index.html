@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIAD : méthode, SDD Mode et Timonier | AIAD method, SDD Mode and Timonier</title>
+<meta name="description" content="AIAD, la méthode pour développer avec des agents IA quand il faut en rendre compte. Choisissez votre langue. Choose your language.">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="alternate" hreflang="fr" href="fr/index.html">
+<link rel="alternate" hreflang="en" href="en/index.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1d24'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f6f3ec' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23d9482b'/%3E%3C/svg%3E">
+<script>
+/* Redirection selon la langue mémorisée ou celle du navigateur */
+(function () {
+  try {
+    var saved = localStorage.getItem("sdd-lang");
+    var lang = saved || ((navigator.language || "fr").slice(0, 2) === "en" ? "en" : "fr");
+    location.replace(lang === "en" ? "en/index.html" : "fr/index.html");
+  } catch (_) { /* la page de choix reste affichée */ }
+})();
+</script>
+</head>
+<body>
+<main>
+  <section class="masthead" aria-labelledby="titre">
+    <ul class="folio">
+      <li>Registre AIAD</li>
+      <li>aiad-sdd v{{version}}</li>
+      <li>MIT</li>
+    </ul>
+    <div>
+      <h1 id="titre">L'agent exécute. <em>Un humain décide.</em> La preuve reste.</h1>
+      <p class="lede" lang="en">The agent executes. A human decides. The evidence stays.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="fr/index.html" hreflang="fr" lang="fr">Français</a>
+        <a class="btn btn-ghost" href="en/index.html" hreflang="en" lang="en">English</a>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

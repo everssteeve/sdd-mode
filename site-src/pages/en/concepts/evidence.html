@@ -1,0 +1,96 @@
+<!--meta
+title: Evidence file: verify, evidence and signature | SDD Mode
+description: aiad-sdd verify runs the checks the team declared in verify.json, with no model, and keeps outputs, exit codes and fingerprints. evidence pack assembles the file for a change, evidence check re-verifies it. Verdicts, exit codes, HMAC signature and its limits.
+alt: fr/concepts/preuves.html
+-->
+<div class="page-grid">
+
+{{lateral}}
+
+    <article class="doc">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../sdd-mode.html">SDD Mode</a></li>
+          <li aria-current="page">Evidence file</li>
+        </ol>
+      </nav>
+
+      <p class="kicker">New in 2.0 · <code>aiad-sdd verify</code>, <code>aiad-sdd evidence</code></p>
+      <h1>Evidence file: executed facts, not a story</h1>
+      <p class="doc-lede">"The tests pass" used to be a sentence from the agent, or a model's reading, with no trace. In 2.0 it is the output of commands the team declared, run without a model, with their exit code and a fingerprint. An auditor can read them without taking anyone's word for it.</p>
+
+      <h2 id="verify-json">Declaring your checks: verify.json</h2>
+      <p>Checks (tests, lint, static analysis, dependencies, secrets) are declared once in <code>.aiad/verify.json</code>. <code>init</code> and <code>update</code> create an example if it is missing, and never overwrite yours: adapt it to your stack.</p>
+<pre class="terminal" tabindex="0" aria-label="verify.json template"><code>{
+  "controles": [
+    { "id": "tests", "commande": "npm test", "obligatoire": true, "delai_s": 900 },
+    { "id": "lint", "commande": "npm run lint", "obligatoire": false }
+  ]
+}</code></pre>
+      <p>The <code>id</code> follows <code>[a-z0-9-]+</code> and is unique. <code>obligatoire</code> (mandatory) defaults to <code>true</code>, and <code>delai_s</code> (timeout in seconds) to 900.</p>
+      <div class="callout warn">
+        <span class="callout-title">Review it like code</span>
+        <p>These commands go through a shell, like npm scripts. Same level of trust: review them in code review. A check that is too weak, for example <code>exit 0</code>, produces green and empty evidence.</p>
+      </div>
+
+      <h2 id="verify">Running: aiad-sdd verify</h2>
+<pre class="terminal" tabindex="0" aria-label="Running the checks of a SPEC"><code>aiad-sdd verify SPEC-012-1
+aiad-sdd verify SPEC-012-1 --only tests</code></pre>
+      <p>Checks run in order, in the project folder. A failing check does not stop the next ones. Each run writes, under <code>.aiad/evidence/&lt;SPEC&gt;/&lt;timestamp&gt;/</code>, one log per check and a <code>preuve.json</code>, copied to <code>derniere.json</code>. A log is capped at 1 MB, but the SHA-256 fingerprint covers the full output.</p>
+
+      <h2 id="verdicts">Verdicts and exit codes</h2>
+      <div class="table-wrapper">
+        <table>
+          <caption class="visually-hidden">verify verdicts and exit codes</caption>
+          <thead><tr><th scope="col">Verdict</th><th scope="col">Exit</th><th scope="col">Case</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">PASS</th><td><code>0</code></td><td>Every check succeeds.</td></tr>
+            <tr><th scope="row">CONDITIONAL</th><td><code>0</code></td><td>Only optional checks fail. The evidence stays valid, with a warning.</td></tr>
+            <tr><th scope="row">FAIL</th><td><code>1</code></td><td>A mandatory check returns a non-zero code or exceeds its timeout.</td></tr>
+            <tr><th scope="row">JNSP</th><td><code>2</code></td><td>Nothing could be verified: SPEC not found, invalid configuration, no check declared, or a partial run that leaves a mandatory check out (<code>derniere.json</code> is then not replaced).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A PASS is never returned when nothing ran. Evidence is <em>stale</em> if the SPEC changed since the run: status, SQS score and ticked boxes are not part of the fingerprint, any other change is.</p>
+
+      <h2 id="contents">What .aiad/evidence/&lt;SPEC&gt;/ contains</h2>
+      <ul>
+        <li><code>&lt;timestamp&gt;/&lt;id&gt;.log</code>: the output of each check;</li>
+        <li><code>&lt;timestamp&gt;/preuve.json</code>: the SPEC and its fingerprint, the Intent, the date, the git commit, whether the tree was clean, then for each check the command, the code, the duration and the output fingerprint, and finally the verdict and the tool version;</li>
+        <li><code>derniere.json</code>: a copy of the latest valid evidence;</li>
+        <li><code>dossier.json</code>: the file itself, described below.</li>
+      </ul>
+
+      <h2 id="pack">The file: evidence pack and evidence check</h2>
+<pre class="terminal" tabindex="0" aria-label="Assembling then checking the evidence file of a change"><code>aiad-sdd evidence pack SPEC-012-1
+aiad-sdd evidence check SPEC-012-1</code></pre>
+      <p><code>pack</code> gathers the Intent, the SPEC, the Gate record, the evidence and each log, with one SHA-256 fingerprint per piece. The file is <strong>complete</strong> if the Intent and the SPEC are present, the Gate is valid and the evidence is valid. An incomplete file is still written, with the FAIL verdict and a plain-language list of what is missing, such as "Gate absent" or "evidence stale: the SPEC changed since the run".</p>
+      <p><code>check</code> recomputes every fingerprint. A modified or deleted piece, a path outside the project, an invalid signature: FAIL, naming the piece. File absent: JNSP.</p>
+
+      <h2 id="signature">The HMAC signature, and its limits</h2>
+      <p>If the <code>AIAD_AUDIT_SECRET</code> variable holds at least 16 characters, the file carries an <code>hmac-sha256</code> signature covering everything except itself. Without a key, <code>signature</code> is <code>null</code>. A signed file checked without a key returns JNSP, never PASS. An unsigned file checked with a key returns FAIL: the signature may have been removed.</p>
+      <div class="callout warn">
+        <span class="callout-title">What the signature does not prove</span>
+        <ul>
+          <li>It is a shared secret, not a public key: it proves integrity to whoever holds the key, and whoever holds it can sign again. It is not a SLSA or in-toto attestation either.</li>
+          <li>Without a key, the file does not resist someone who rewrites both the file and its pieces.</li>
+          <li>Evidence shows that a command returned a given code at a given moment, not that the tests are good or that they cover the SPEC.</li>
+          <li>An evidence file is not proof of compliance with any regulatory text: it provides readable pieces, and qualifying them remains a human decision.</li>
+        </ul>
+      </div>
+
+      <h2 id="ci">In continuous integration</h2>
+      <p>The three commands return 0, 1 or 2: a pipeline step stops on FAIL, and a JNSP (code 2) can be told apart from an error. The enforceable check is the one you replay away from the workstation.</p>
+<pre class="terminal" tabindex="0" aria-label="Checks to replay in continuous integration"><code>aiad-sdd gate status SPEC-012-1 --git   # author, message and signature of the commit
+aiad-sdd verify SPEC-012-1
+aiad-sdd evidence pack SPEC-012-1
+aiad-sdd evidence check SPEC-012-1</code></pre>
+      <p>Pin the tool version in the pipeline, for example the one in your development dependencies, rather than <code>@latest</code>.</p>
+
+      <nav class="doc-pagination" aria-label="Neighbouring pages">
+        <a class="prev" href="mission.html"><span class="dir">← Previous</span>Missions</a>
+        <a class="next" href="human-authorship.html"><span class="dir">Next →</span>Human Authorship</a>
+      </nav>
+    </article>
+  </div>

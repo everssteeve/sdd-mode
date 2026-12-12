@@ -18,9 +18,13 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'site-src/**'
+      - 'scripts/build-site.js'
   pull_request:
     paths:
       - 'site/**'
+      - 'site-src/**'
+      - 'scripts/build-site.js'
   # Déclenchement manuel : permet le 1er déploiement par un humain (geste de
   # release explicite, RESEARCH-014) et un re-déploiement à la demande.
   workflow_dispatch:
@@ -52,6 +56,12 @@ jobs:
       # Gate version (C-R3) : bloque la publication si une zone de version
       # marquée de `site/` diffère de package.json. Sur PR, ce gate s'exécute
       # aussi (vérification), mais l'étape de publication est sautée.
+      # Gate génération (SPEC-040-6) : `site/` doit être exactement ce que
+      # `site-src/` produit, sans lien interne cassé. Une page éditée à la main
+      # dans `site/` fait échouer la publication.
+      - name: Gate génération (site-src → site)
+        run: node scripts/build-site.js --check
+
       - name: Gate version (site ↔ package.json)
         run: node bin/aiad-sdd.js version-sync --check
 

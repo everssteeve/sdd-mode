@@ -1,0 +1,240 @@
+<!--meta
+title: AIAD 2.0 : la méthode, SDD Mode et Timonier pour développer avec des agents IA
+description: AIAD est une méthode open source pour construire du logiciel avec des agents IA quand il faut en rendre compte. Intention écrite par son auteur, autorisation donnée par une personne nommée, preuve exécutée. Pensée pour la banque et la finance européennes.
+alt: en/index.html
+js: mission
+-->
+<section class="masthead" aria-labelledby="titre-une">
+  <ul class="folio">
+    <li>Registre AIAD</li>
+    <li>{{doctrine}}</li>
+    <li>aiad-sdd v{{version}}, licence MIT</li>
+  </ul>
+
+  <div>
+    <h1 id="titre-une">L'agent exécute. <em>Un humain décide.</em> La preuve reste.</h1>
+    <p class="lede">AIAD est une méthode pour construire du logiciel avec des agents IA quand il faut pouvoir en rendre compte. Une intention écrite par son auteur, une autorisation donnée par une personne nommée, une preuve exécutée et conservée. Elle est pensée pour la banque et la finance européennes.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="demarrer.html">Démarrer en dix minutes</a>
+      <a class="btn btn-ghost" href="#mission">Voir une mission se dérouler</a>
+    </div>
+  </div>
+
+  <div class="masthead-aside">
+    <svg class="seal" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+      <defs><path id="cercle-sceau" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0"/></defs>
+      <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="60" cy="60" r="33" fill="none" stroke="currentColor" stroke-width="1"/>
+      <text><textPath href="#cercle-sceau">GATE OUVERTE · PAR UNE PERSONNE NOMMÉE · </textPath></text>
+      <text class="seal-mot" x="60" y="65" text-anchor="middle">décidé</text>
+    </svg>
+    <p>Une commande installe le framework dans votre dépôt. Aucune dépendance, aucun service distant.</p>
+    <p class="install-line"><code>npx aiad-sdd init</code></p>
+  </div>
+</section>
+
+<section class="section alt" aria-labelledby="titre-etages">
+  <div class="inner">
+    <p class="kicker">Ce qui change en 2.0</p>
+    <h2 id="titre-etages">Trois étages, chacun à sa place</h2>
+    <p class="section-lede">Jusqu'ici, AIAD et SDD Mode se confondaient. La version 2.0 les sépare et ajoute l'outil qui manquait au Product Engineer.</p>
+
+    <ol class="tiers">
+      <li data-apparait>
+        <span class="rang" aria-hidden="true">i.</span>
+        <div>
+          <h3>AIAD</h3>
+          <p class="role">La méthode</p>
+        </div>
+        <div>
+          <p>Qui décide quoi, à quel moment, et ce qu'il faut pouvoir montrer ensuite. Sept valeurs, cinq responsabilités, un cycle. La 2.0 l'oriente vers les exigences européennes de gestion des changements informatiques, sans prétendre s'y substituer.</p>
+          <p class="suite"><a href="methode.html">Lire la méthode</a></p>
+        </div>
+      </li>
+      <li data-apparait>
+        <span class="rang" aria-hidden="true">ii.</span>
+        <div>
+          <h3>SDD Mode</h3>
+          <p class="role">Le framework de développement</p>
+        </div>
+        <div>
+          <p>Des fichiers dans votre dépôt et une ligne de commande, <code>aiad-sdd</code>. Il trace l'intention jusqu'au code, enregistre la Gate, exécute les preuves et assemble le dossier. Il fonctionne avec l'agent que vous utilisez déjà.</p>
+          <p class="suite"><a href="sdd-mode.html">Découvrir le framework</a></p>
+        </div>
+      </li>
+      <li data-apparait>
+        <span class="rang" aria-hidden="true">iii.</span>
+        <div>
+          <h3>Timonier</h3>
+          <p class="role">L'outil du Product Engineer</p>
+        </div>
+        <div>
+          <p>Un poste de conduite pour mener des agents sur plusieurs jours. Sa première marche arrive avec la 2.0 : elle équipe Kilo Code, OpenCode et Claude Code sans les modifier. Les suivantes sont des propositions, présentées comme telles.</p>
+          <p class="suite"><a href="timonier.html">Voir où en est Timonier</a></p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band band-night" id="mission" aria-labelledby="titre-mission">
+  <div class="inner">
+    <div class="split">
+      <div>
+        <p class="kicker">Nouveau : la mission</p>
+        <h2 id="titre-mission">Une intention plus ambitieuse, sans lâcher la barre</h2>
+        <p>Les agents tiennent désormais des tâches de plusieurs dizaines d'heures. Ce qui manque n'est plus la puissance : c'est un contrat. Une mission découpe un Intent en lots, les ordonne par vagues, fixe un budget et des critères d'arrêt, et nomme les moments où un humain doit trancher.</p>
+        <p>Son état ne se déclare pas. Il se déduit des Gates ouvertes et des preuves exécutées. Un lot sans preuve n'est pas fait.</p>
+        <p><a href="concepts/mission.html">Comprendre les missions</a></p>
+      </div>
+
+      <div class="mission" data-mission>
+        <p class="mission-tete"><strong>MISSION-001</strong> <span>Virement instantané, parcours complet</span> <span>INTENT-012</span></p>
+        <ol class="vagues">
+          <li class="vague">
+            <span class="vague-nom">Vague 1</span>
+            <ul class="lots">
+              <li class="lot" data-vague="1" data-etat="attente"><b>SPEC-012-1</b>Contrat d'API<i>Gate fermée</i></li>
+              <li class="lot" data-vague="1" data-etat="attente"><b>SPEC-012-2</b>Plafonds et contrôles<i>Gate fermée</i></li>
+              <li class="lot" data-vague="1" data-etat="attente"><b>SPEC-012-3</b>Journal d'audit<i>Gate fermée</i></li>
+            </ul>
+          </li>
+          <li class="point-humain" data-point data-etat="futur">Point humain</li>
+          <li class="vague">
+            <span class="vague-nom">Vague 2</span>
+            <ul class="lots">
+              <li class="lot" data-vague="2" data-etat="attente"><b>SPEC-012-4</b>Écran de confirmation<i>Gate fermée</i></li>
+              <li class="lot" data-vague="2" data-etat="attente"><b>SPEC-012-5</b>Reprise sur échec<i>Gate fermée</i></li>
+            </ul>
+          </li>
+        </ol>
+        <div class="mission-pied">
+          <div>
+            <p class="jauge-label"><span>Budget consommé</span><span data-budget>0 sur 40 h</span></p>
+            <div class="jauge" aria-hidden="true"><span data-jauge></span></div>
+            <p class="mission-journal" data-journal aria-live="polite">Une mission en brouillon. Rien ne démarre tant qu'une personne ne l'a pas approuvée.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="button" data-action hidden>Approuver la mission</button>
+            <button class="btn btn-ghost" type="button" data-reset hidden>Recommencer</button>
+          </div>
+        </div>
+        <noscript><p class="mission-journal">Cette démonstration demande JavaScript. Le déroulé est décrit pas à pas dans la page Missions.</p></noscript>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titre-cycle">
+  <p class="kicker">Le cycle</p>
+  <h2 id="titre-cycle">Sept étapes, deux couleurs</h2>
+  <p class="section-lede">Le cycle ne change pas. La 2.0 rend vérifiables deux choses qui reposaient sur la parole : qui a autorisé, et ce qui a été prouvé.</p>
+
+  <ol class="fil">
+    <li class="humain"><strong>Intent</strong><span>Le pourquoi, dans les mots de son auteur.</span></li>
+    <li><strong>Research</strong><span>Les faits, sourcés, avant de s'engager.</span></li>
+    <li><strong>SPEC</strong><span>Un changement, des critères testables.</span></li>
+    <li class="humain"><strong>Gate</strong><span>Une personne nommée ouvre, ou refuse.</span></li>
+    <li><strong>Exécution</strong><span>L'agent écrit, dans le périmètre.</span></li>
+    <li class="preuve"><strong>Validation</strong><span>Les contrôles sont exécutés, pas racontés.</span></li>
+    <li class="preuve"><strong>Drift Lock</strong><span>Le code ne s'écarte plus de la SPEC.</span></li>
+  </ol>
+  <ul class="legende">
+    <li class="humain">Décision humaine, enregistrée</li>
+    <li class="preuve">Preuve exécutée, conservée</li>
+    <li>Travail préparé avec l'agent</li>
+  </ul>
+</section>
+
+<section class="section alt" aria-labelledby="titre-reg">
+  <div class="inner">
+    <div class="split inverse">
+      <div>
+        <p class="kicker">Banque et finance européennes</p>
+        <h2 id="titre-reg">Ce que le contrôle demande, et ce que vous pourrez montrer</h2>
+        <p class="section-lede">Aucun texte que nous avons lu n'impose ni n'interdit de coder avec des agents. Les exigences portent sur la gestion des changements, quel que soit l'outil. La méthode les prend une par une.</p>
+        <div class="table-wrapper">
+          <table class="registre">
+            <caption>Extrait de la table exigence, pratique, preuve</caption>
+            <thead>
+              <tr><th scope="col">Exigence</th><th scope="col">Ce que produit SDD Mode</th><th scope="col">Référence</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Celui qui approuve n'est pas celui qui exécute</th><td>Gate ouverte par une personne nommée, refusée à une session d'agent. En profil <code>regule</code>, l'auteur d'une SPEC ne peut pas l'approuver</td><td class="ref">RTS 2024/1774, 17(1)(b)</td></tr>
+              <tr><th scope="row">Tests et approbation avant usage</th><td>Contrôles déclarés puis exécutés par <code>aiad-sdd verify</code>, sorties conservées</td><td class="ref">RTS 2024/1774, 16(2)</td></tr>
+              <tr><th scope="row">Intégrité du code source</th><td>Empreinte de la SPEC liée à la Gate, Drift Lock entre SPEC et code</td><td class="ref">RTS 2024/1774, 16(7)</td></tr>
+              <tr><th scope="row">Journal protégé contre l'altération</th><td>Journal d'audit chaîné, signature du dossier de preuves</td><td class="ref">RTS 2024/1774, art. 12</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><a href="reglementaire/finance.html">Lire la table complète et ses limites</a></p>
+      </div>
+      <aside class="note-marge">
+        <h3>À lire avant d'aller plus loin</h3>
+        <p>AIAD aide à produire des preuves. Il ne certifie rien, ne remplace ni votre dispositif de contrôle ni votre juriste, et aucune autorité ne l'a validé.</p>
+        <p>Les textes ont été lus dans leur version d'origine. La relecture de cette table par un professionnel du droit reste à faire : nous le disons ici plutôt que dans une note de bas de page.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titre-cli">
+  <div class="split">
+    <div>
+      <p class="kicker">Dans le terminal</p>
+      <h2 id="titre-cli">Une Gate qu'un agent ne peut pas ouvrir</h2>
+      <p>L'enregistrement porte le nom de la personne, la date, la note de qualité de la SPEC et l'empreinte du texte approuvé. Si la SPEC change ensuite, la Gate tombe.</p>
+      <p>Lancée depuis une session d'agent, la commande est refusée. Cette détection s'appuie sur l'environnement d'exécution : c'est un garde-fou, pas une barrière infranchissable, et la documentation le dit.</p>
+      <p><a href="commandes/cli.html">Toutes les commandes</a></p>
+    </div>
+    <div>
+<pre class="terminal" tabindex="0" aria-label="Exemple de session dans le terminal"><code><span class="inv">$</span> aiad-sdd gate open SPEC-012-1 --by "c.martin" --sqs 4
+<span class="ok">PASS</span>  Gate ouverte par c.martin
+      empreinte sha256:9f2c…e41a
+
+<span class="inv">$</span> aiad-sdd verify SPEC-012-1
+<span class="ok">PASS</span>  lint        3,1 s
+<span class="ok">PASS</span>  tests      41,7 s
+      preuve écrite dans .aiad/evidence/SPEC-012-1/
+
+<span class="inv">$</span> aiad-sdd evidence pack SPEC-012-1
+<span class="ok">PASS</span>  dossier complet : spec, gate, preuve, journal
+
+<span class="dim"># la même commande, lancée par un agent</span>
+<span class="inv">$</span> aiad-sdd gate open SPEC-012-2 --by "agent" --sqs 5
+<span class="ko">FAIL</span>  une Gate est une décision humaine</code></pre>
+      <p class="note-marge">Sortie abrégée pour la lecture. Le format exact figure dans la référence des commandes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" aria-labelledby="titre-dire">
+  <div class="inner">
+    <p class="kicker">Ce que nous disons</p>
+    <h2 id="titre-dire">Les phrases que vous ne lirez pas ici</h2>
+    <ul class="dire">
+      <li><del><span class="sr-only">Nous n'écrivons pas : </span>Conforme DORA, certifié AI Act</del> <ins><span class="sr-only">Nous écrivons : </span>Produit des traces qui peuvent alimenter les contrôles de votre établissement.</ins></li>
+      <li><del><span class="sr-only">Nous n'écrivons pas : </span>Garantit la qualité du code généré</del> <ins><span class="sr-only">Nous écrivons : </span>Exécute vos contrôles et garde leurs sorties.</ins></li>
+      <li><del><span class="sr-only">Nous n'écrivons pas : </span>Remplace la revue humaine</del> <ins><span class="sr-only">Nous écrivons : </span>Rend la décision humaine visible, datée et attribuée.</ins></li>
+      <li><del><span class="sr-only">Nous n'écrivons pas : </span>Dix fois plus vite</del> <ins><span class="sr-only">Nous écrivons : </span>Nous n'avons pas de mesure indépendante à vous donner.</ins></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titre-suite">
+  <div class="split">
+    <blockquote class="parole">
+      <p>L'usage d'un harness très performant doit permettre désormais de produire des intentions de plus grande ambition.</p>
+      <footer>Intention de l'auteur, INTENT-040</footer>
+    </blockquote>
+    <div>
+      <h2 id="titre-suite">Par où commencer</h2>
+      <p>Si vous découvrez : installez le framework dans un dépôt d'essai et menez un premier Intent jusqu'à sa preuve.</p>
+      <p>Si vous venez de la 1.x : la 2.0 n'enlève rien à vos projets. Les nouveautés s'activent une à une.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="demarrer.html">Démarrer</a>
+        <a class="btn btn-ghost" href="nouveautes.html">Ce qui change depuis la 1.x</a>
+      </div>
+    </div>
+  </div>
+</section>

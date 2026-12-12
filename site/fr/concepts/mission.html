@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missions : le contrat d'exécution d'un Intent ambitieux | SDD Mode</title>
+<meta name="description" content="Une mission découpe un Intent trop ambitieux pour une SPEC en lots, les ordonne par vagues, fixe un budget, des critères d'arrêt et des points humains. Son état se déduit des Gates et des preuves, jamais d'une déclaration. Commandes aiad-sdd mission, rôles, limites.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Missions : le contrat d'exécution d'un Intent ambitieux | SDD Mode">
+<meta property="og:description" content="Une mission découpe un Intent trop ambitieux pour une SPEC en lots, les ordonne par vagues, fixe un budget, des critères d'arrêt et des points humains. Son état se déduit des Gates et des preuves, jamais d'une déclaration. Commandes aiad-sdd mission, rôles, limites.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.aiad.ovh/fr/concepts/mission.html">
+<link rel="canonical" href="https://www.aiad.ovh/fr/concepts/mission.html">
+<link rel="alternate" hreflang="en" href="../../en/concepts/mission.html">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1d24'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f6f3ec' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23d9482b'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/><path d="M16 2.5v8.3M16 21.2v8.3M2.5 16h8.3M21.2 16h8.3M6.5 6.5l5.8 5.8M19.7 19.7l5.8 5.8M25.5 6.5l-5.8 5.8M12.3 19.7l-5.8 5.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="brand-name">AIAD<span class="tag">Méthode · SDD Mode · Timonier</span></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-principal">Menu</button>
+    <nav class="site-nav" id="nav-principal" aria-label="Navigation principale">
+      <ul>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">Méthode</button>
+          <ul class="submenu">
+            <li><a href="../methode.html">La méthode AIAD</a></li>
+            <li><a href="../big-picture.html">Big Picture</a></li>
+            <li><a href="../valeurs.html">Valeurs et piliers</a></li>
+            <li><a href="../equipe/responsabilites.html">Les 5 responsabilités</a></li>
+            <li><a href="../equipe/rituels.html">Boucles et rituels</a></li>
+            <li><a href="human-authorship.html">Human Authorship</a></li>
+            <li><a href="autonomie-agent.html">Autonomie de l'agent</a></li>
+            <li><a href="../metriques.html">Métriques</a></li>
+          </ul>
+        </li>
+        <li class="has-menu is-active">
+          <button class="menu-btn" aria-expanded="false">SDD Mode</button>
+          <ul class="submenu">
+            <li><a href="../sdd-mode.html">Le framework en 2.0</a></li>
+            <li><a href="intent-statement.html">1. Intent Statement</a></li>
+            <li><a href="research.html">2. Research</a></li>
+            <li><a href="spec.html">3. SPEC</a></li>
+            <li><a href="execution-gate.html">4. Execution Gate</a></li>
+            <li><a href="execution.html">5. Exécution</a></li>
+            <li><a href="validation.html">6. Validation</a></li>
+            <li><a href="drift-lock.html">7. Drift Lock</a></li>
+            <li><a href="mission.html" aria-current="page">Missions <span class="nav-new">nouveau</span></a></li>
+            <li><a href="preuves.html">Dossier de preuves <span class="nav-new">nouveau</span></a></li>
+            <li><a href="traceability.html">Traçabilité</a></li>
+            <li><a href="jnsp.html">JNSP</a></li>
+            <li><a href="context-budget.html">Budget de contexte</a></li>
+            <li><a href="../artefacts.html">Les artefacts</a></li>
+          </ul>
+        </li>
+        <li><a href="../timonier.html">Timonier <span class="nav-new">nouveau</span></a></li>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">Réglementaire</button>
+          <ul class="submenu">
+            <li><a href="../reglementaire/finance.html">Banque et finance <span class="nav-new">nouveau</span></a></li>
+            <li><a href="../gouvernance/index.html">Guides de gouvernance</a></li>
+          </ul>
+        </li>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">Référence</button>
+          <ul class="submenu">
+            <li><a href="../commandes/sdd.html">Commandes /sdd</a></li>
+            <li><a href="../commandes/aiad.html">Commandes /aiad</a></li>
+            <li><a href="../commandes/cli.html">CLI npx aiad-sdd</a></li>
+            <li><a href="../glossaire.html">Glossaire</a></li>
+            <li><a href="../bibliotheque-specs.html">Bibliothèque de SPECs</a></li>
+            <li><a href="../comparaison.html">Comparatif</a></li>
+            <li><a href="../nouveautes.html">Nouveautés</a></li>
+            <li><a href="../recherche.html">Recherche</a></li>
+            <li><a href="../a-propos.html">À propos</a></li>
+          </ul>
+        </li>
+        <li class="nav-cta"><a class="btn btn-primary btn-small" href="../demarrer.html">Démarrer</a></li>
+        <li class="lang-switch" aria-label="Choix de la langue">
+          <a href="mission.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
+          <a href="../../en/concepts/mission.html" hreflang="en" lang="en">EN</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+<div class="page-grid">
+
+<aside class="sidebar">
+    <nav aria-label="Navigation de la documentation">
+      <h2>Méthode</h2>
+      <ul>
+        <li><a href="../methode.html">La méthode AIAD</a></li>
+        <li><a href="../big-picture.html">Big Picture</a></li>
+        <li><a href="../valeurs.html">Valeurs et piliers</a></li>
+        <li><a href="../equipe/responsabilites.html">Les 5 responsabilités</a></li>
+        <li><a href="../equipe/rituels.html">Boucles et rituels</a></li>
+        <li><a href="human-authorship.html">Human Authorship</a></li>
+        <li><a href="autonomie-agent.html">Autonomie de l'agent</a></li>
+        <li><a href="../metriques.html">Métriques</a></li>
+      </ul>
+      <h2>SDD Mode</h2>
+      <ul>
+        <li><a href="../sdd-mode.html">Le framework en 2.0</a></li>
+        <li><a href="intent-statement.html">1. Intent Statement</a></li>
+        <li><a href="research.html">2. Research</a></li>
+        <li><a href="spec.html">3. SPEC</a></li>
+        <li><a href="execution-gate.html">4. Execution Gate</a></li>
+        <li><a href="execution.html">5. Exécution</a></li>
+        <li><a href="validation.html">6. Validation</a></li>
+        <li><a href="drift-lock.html">7. Drift Lock</a></li>
+        <li><a href="mission.html" aria-current="page">Missions</a></li>
+        <li><a href="preuves.html">Dossier de preuves</a></li>
+        <li><a href="traceability.html">Traçabilité</a></li>
+        <li><a href="jnsp.html">JNSP</a></li>
+        <li><a href="context-budget.html">Budget de contexte</a></li>
+        <li><a href="../artefacts.html">Les artefacts</a></li>
+      </ul>
+      <h2>Outil</h2>
+      <ul>
+        <li><a href="../timonier.html">Timonier</a></li>
+      </ul>
+      <h2>Réglementaire</h2>
+      <ul>
+        <li><a href="../reglementaire/finance.html">Banque et finance</a></li>
+        <li><a href="../gouvernance/index.html">Guides de gouvernance</a></li>
+      </ul>
+      <h2>Référence</h2>
+      <ul>
+        <li><a href="../commandes/sdd.html">Commandes /sdd</a></li>
+        <li><a href="../commandes/aiad.html">Commandes /aiad</a></li>
+        <li><a href="../commandes/cli.html">CLI npx aiad-sdd</a></li>
+        <li><a href="../glossaire.html">Glossaire</a></li>
+        <li><a href="../bibliotheque-specs.html">Bibliothèque de SPECs</a></li>
+        <li><a href="../comparaison.html">Comparatif</a></li>
+        <li><a href="../nouveautes.html">Nouveautés</a></li>
+        <li><a href="../recherche.html">Recherche</a></li>
+        <li><a href="../a-propos.html">À propos</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+    <article class="doc">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <ol>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../sdd-mode.html">SDD Mode</a></li>
+          <li aria-current="page">Missions</li>
+        </ol>
+      </nav>
+
+      <p class="kicker">Nouveau en 2.0 · <code>aiad-sdd mission</code></p>
+      <h1>Missions : le contrat d'exécution d'un Intent ambitieux</h1>
+      <p class="doc-lede">Un Intent plus ambitieux qu'une SPEC ne tient pas en un seul changement. La mission est le plan borné qui le fait avancer : des lots, un ordre, un budget, des arrêts, et les moments où une personne reprend la main. Son avancement n'est jamais déclaré : il se déduit des Gates ouvertes et des preuves exécutées.</p>
+
+      <h2 id="nature">Ce que c'est, et ce que ce n'est pas</h2>
+      <p>Une mission n'est pas un niveau au-dessus de l'<a href="intent-statement.html">Intent</a>. L'Intent reste le pourquoi, écrit par son auteur. La mission est la façon de l'exécuter : un contrat, enregistré dans <code>.aiad/missions/&lt;MISSION-NNN-slug&gt;/</code>, avec <code>mission.json</code> (contrat et état) et <code>journal.md</code> (une ligne datée par événement). Le JSON est choisi parce qu'un agent le réécrit moins librement que du Markdown.</p>
+
+      <h2 id="contrat">Le contrat</h2>
+      <div class="table-wrapper">
+        <table>
+          <caption class="visually-hidden">Les cinq éléments du contrat de mission</caption>
+          <thead><tr><th scope="col">Élément</th><th scope="col">Ce qu'il fixe</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Lots</th><td>Un lot est une <a href="spec.html">SPEC</a>, avec ses dépendances. Chaque SPEC garde sa propre Gate.</td></tr>
+            <tr><th scope="row">Vagues</th><td>Calculées depuis les dépendances : la vague 1 réunit les lots sans dépendance, un lot suit la plus tardive des siennes. Un cycle est refusé et nommé.</td></tr>
+            <tr><th scope="row">Budget</th><td>Au moins une dimension positive parmi <code>tokens_max</code>, <code>duree_max_h</code>, <code>cout_max_eur</code>.</td></tr>
+            <tr><th scope="row">Critères d'arrêt</th><td>Un plafond de budget atteint, ou <code>echecs_consecutifs_max</code> échecs de suite (3 dans le gabarit).</td></tr>
+            <tr><th scope="row">Points humains</th><td>Des numéros de vague après lesquels la mission s'arrête jusqu'à ce qu'une personne les franchisse.</td></tr>
+          </tbody>
+        </table>
+      </div>
+<pre class="terminal" tabindex="0" aria-label="Extrait d'un contrat de mission"><code>"lots": [
+  { "id": "L1", "spec": "SPEC-012-1", "titre": "Contrat d'API", "depend": [] },
+  { "id": "L4", "spec": "SPEC-012-4", "titre": "Écran de confirmation", "depend": ["L1", "L2"] }
+],
+"budget": { "tokens_max": null, "duree_max_h": 40, "cout_max_eur": null },
+"arret": { "echecs_consecutifs_max": 3 },
+"points_humains": [1]</code></pre>
+      <p>L'approbation porte l'empreinte du contrat. Élargir le budget, ajouter un lot ou retirer un point humain l'invalide : il faut réapprouver. L'avancement, la consommation et le journal ne sont pas couverts par l'empreinte.</p>
+
+      <h2 id="etat">L'état se déduit, il ne se déclare pas</h2>
+      <p>À chaque appel, l'outil recalcule l'état de chaque lot. Un lot est <code>verifie</code> si et seulement si la <a href="execution-gate.html">Gate</a> de sa SPEC est valide et que sa <a href="preuves.html">preuve d'exécution</a> l'est aussi. Un <code>verifie</code> écrit à la main dans <code>mission.json</code> est ignoré : le lot revient à <code>a-verifier</code> et l'anomalie est signalée. Un lot sans preuve n'est pas fait.</p>
+
+      <h2 id="roles">Qui fait quoi</h2>
+      <div class="table-wrapper">
+        <table>
+          <caption class="visually-hidden">Répartition des gestes entre l'agent et la personne</caption>
+          <thead><tr><th scope="col">Geste</th><th scope="col">Agent</th><th scope="col">Personne</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Proposer le découpage en lots</th><td>oui</td><td>relit et corrige</td></tr>
+            <tr><th scope="row">Approuver le contrat (<code>approve</code>)</th><td>refusé</td><td>oui</td></tr>
+            <tr><th scope="row">Ouvrir la Gate de chaque SPEC</th><td>refusé</td><td>oui</td></tr>
+            <tr><th scope="row">Démarrer et soumettre un lot</th><td>oui</td><td>oui</td></tr>
+            <tr><th scope="row">Consigner la consommation (<code>log</code>)</th><td>oui</td><td>oui</td></tr>
+            <tr><th scope="row">Franchir un point humain (<code>checkpoint</code>)</th><td>refusé</td><td>oui</td></tr>
+            <tr><th scope="row">Reprendre (<code>resume</code>) ou abandonner (<code>abandon</code>)</th><td>refusé</td><td>oui</td></tr>
+            <tr><th scope="row">Suspendre (<code>suspend</code>)</th><td>oui</td><td>oui</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Freiner ne demande aucun droit : n'importe qui peut suspendre. En profil <code>regule</code>, l'auteur d'une mission ne peut pas l'approuver.</p>
+
+      <h2 id="deroule">Le déroulé pas à pas</h2>
+<pre class="terminal" tabindex="0" aria-label="Déroulé d'une mission en ligne de commande"><code>aiad-sdd mission new --title "Virement instantané" --intent INTENT-012 --by "c.martin"
+aiad-sdd mission lot remove MISSION-001 L1   # lot d'exemple du gabarit
+aiad-sdd mission lot add MISSION-001 L1 --spec SPEC-012-1 --title "Contrat d'API"
+aiad-sdd mission lot add MISSION-001 L4 --spec SPEC-012-4 --after L1
+aiad-sdd mission budget MISSION-001 --hours 40
+aiad-sdd mission stop-criteria MISSION-001 --failures 3
+aiad-sdd mission checkpoint-plan MISSION-001 1
+aiad-sdd mission plan MISSION-001            # vagues calculées, erreurs restantes
+
+aiad-sdd mission approve MISSION-001 --by "p.durand"   # une personne
+aiad-sdd gate open SPEC-012-1 --by "p.durand" --sqs 4   # une Gate par SPEC
+aiad-sdd mission next MISSION-001                       # lots à lancer
+aiad-sdd mission start MISSION-001 L1
+aiad-sdd verify SPEC-012-1
+aiad-sdd mission log MISSION-001 --hours 3 --tokens 400000
+aiad-sdd mission submit MISSION-001 L1                  # recalcule l'état
+aiad-sdd mission checkpoint MISSION-001 1 --by "p.durand"
+aiad-sdd mission status MISSION-001</code></pre>
+      <p>Le gabarit créé par <code>mission new</code> est volontairement invalide tant que le budget n'est pas fixé et que son lot d'exemple n'est pas remplacé ; <code>mission plan</code> liste ce qu'il reste à corriger. Ces commandes de rédaction ne servent qu'avant l'approbation : on peut aussi éditer <code>mission.json</code> à la main. <code>mission next</code> ne propose rien sans approbation valide. Un lot est proposé quand toutes ses dépendances sont vérifiées, et <em>prêt</em> seulement si la Gate de sa SPEC est ouverte. Plusieurs lots d'une même vague peuvent être prêts ensemble. <code>submit</code> rend PASS si Gate et preuve sont valides, FAIL sinon avec les motifs, et incrémente le compteur d'échecs.</p>
+
+      <h2 id="arrets">Quand une mission s'arrête</h2>
+      <ul>
+        <li>un plafond de budget est atteint ;</li>
+        <li>le nombre d'échecs consécutifs atteint le seuil : <code>resume</code> le remet à zéro, c'est le moyen de lever cet arrêt ;</li>
+        <li>une vague listée en point humain est terminée et pas encore franchie : tout ce qui la suit est retenu ;</li>
+        <li>la mission est suspendue ou abandonnée.</li>
+      </ul>
+      <p>Quand tous les lots sont vérifiés, la mission passe à <code>terminee</code>. Le verdict de <code>mission status</code> est JNSP si le contrat ou l'approbation est invalide, FAIL sur un arrêt, CONDITIONAL si un point humain attend, PASS sinon.</p>
+
+      <div class="callout warn">
+        <span class="callout-title">Limites à connaître</span>
+        <ul>
+          <li>La consommation est déclarée par qui appelle <code>log</code>. L'outil ne la mesure pas : un budget n'arrête que ce qu'on lui déclare.</li>
+          <li>L'outil ne lance aucun agent. Il dit quels lots lancer, vérifie ce qu'on lui soumet et arrête. L'ordonnancement et le parallélisme restent au harness.</li>
+          <li>Le refus des gestes humains repose sur la détection d'une session d'agent par variables d'environnement. Elle écarte l'erreur honnête, pas la fraude. Le contrôle opposable est celui que vous rejouez en intégration continue.</li>
+          <li>L'empreinte détecte qu'un contrat a changé, pas qui l'a changé. Le compteur d'échecs est global, pas par lot.</li>
+          <li>Aucune mission réelle de plusieurs jours n'a encore été conduite avec ce module : les seuils (trois échecs, points humains) sont des valeurs de départ, pas des valeurs éprouvées.</li>
+        </ul>
+      </div>
+
+      <nav class="doc-pagination" aria-label="Pages voisines">
+        <a class="prev" href="drift-lock.html"><span class="dir">← Précédent</span>7. Drift Lock</a>
+        <a class="next" href="preuves.html"><span class="dir">Suivant →</span>Dossier de preuves</a>
+      </nav>
+    </article>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <h2>Méthode</h2>
+      <ul>
+        <li><a href="../methode.html">La méthode AIAD</a></li>
+        <li><a href="../valeurs.html">Valeurs et piliers</a></li>
+        <li><a href="../equipe/responsabilites.html">Les 5 responsabilités</a></li>
+        <li><a href="../big-picture.html">Big Picture</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>SDD Mode</h2>
+      <ul>
+        <li><a href="../sdd-mode.html">Le framework en 2.0</a></li>
+        <li><a href="mission.html" aria-current="page">Missions</a></li>
+        <li><a href="preuves.html">Dossier de preuves</a></li>
+        <li><a href="../commandes/cli.html">CLI npx aiad-sdd</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Outil et réglementaire</h2>
+      <ul>
+        <li><a href="../timonier.html">Timonier</a></li>
+        <li><a href="../reglementaire/finance.html">Banque et finance</a></li>
+        <li><a href="../gouvernance/index.html">Guides de gouvernance</a></li>
+        <li><a href="../comparaison.html">Comparatif</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Projet</h2>
+      <ul>
+        <li><a href="../nouveautes.html">Nouveautés</a></li>
+        <li><a href="../a-propos.html">À propos</a></li>
+        <li><a href="https://github.com/everssteeve/sdd-mode">Code source</a></li>
+        <li><a href="https://www.npmjs.com/package/aiad-sdd">Paquet npm</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="legal">Méthode AIAD 2.0 · aiad-sdd v<!--VERSION:START-->2.0.0-rc.1<!--VERSION:END--> · Open source, licence MIT. Aide à la preuve, pas certificat de conformité.</p>
+</footer>
+
+<script src="../../assets/js/main.js" defer></script>
+</body>
+</html>

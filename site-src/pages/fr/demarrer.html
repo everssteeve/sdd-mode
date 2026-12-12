@@ -1,0 +1,106 @@
+<!--meta
+title: Démarrer : votre premier cycle SDD en une journée | SDD Mode
+description: Guide de démarrage SDD Mode : installation en 1 minute avec npx aiad-sdd init, cadrage des 3 artefacts fondamentaux, puis premier cycle complet : Intent, Research, SPEC, Gate, exécution agent, validation et Drift Lock.
+alt: en/get-started.html
+-->
+<div class="page-grid">
+
+{{lateral}}
+
+    <article class="doc">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <ol>
+          <li><a href="index.html">Accueil</a></li>
+          <li aria-current="page">Démarrer</li>
+        </ol>
+      </nav>
+
+      <p class="kicker">Guide de démarrage</p>
+      <h1>Démarrer : votre premier cycle SDD en une journée</h1>
+      <p class="doc-lede">De l'installation à la première PR verrouillée par le Drift Lock : ce guide condense tout ce qu'il faut pour passer en SDD Mode. Une commande pour installer, une matinée pour cadrer, un après-midi pour livrer votre première fonctionnalité <strong>spec-anchored</strong>.</p>
+
+      <h2 id="prerequis">Prérequis</h2>
+      <ul>
+        <li><strong>Node.js 22+</strong>, la CLI <code>aiad-sdd</code> s'exécute via <code>npx</code>, sans installation globale ;</li>
+        <li><strong>un agent IA de développement</strong>, Claude Code en première intention, mais aussi Cursor, GitHub Copilot, Codex, Gemini ou Kiro : depuis <code>aiad-sdd</code> 1.12, SDD Mode est <strong>multi-runtime</strong> (Kiro depuis la 1.19.0), les règles sont émises pour chaque outil depuis une source unique (<code>npx aiad-sdd emit-rules</code>) ;</li>
+        <li>un dépôt Git, neuf ou existant, les deux chemins sont couverts ci-dessous.</li>
+      </ul>
+
+      <h2 id="installation">Installation en 1 minute</h2>
+      <pre><code>npx aiad-sdd init</code></pre>
+      <p>Cette unique commande installe dans votre projet : la structure <code>.aiad/</code> (templates PRD, ARCHITECTURE, AGENT-GUIDE, index des intents et des SPECs), les <strong>4 agents de gouvernance Tier 1</strong> (AI-ACT, RGPD, RGAA, RGESN) complétés de l'agent CRA pour les produits logiciels, les <strong>commandes slash</strong> <code>/sdd</code> et <code>/aiad</code> regroupées sous les routers <code>/sdd</code>, <code>/aiad</code> et <code>/aiad-help</code>, les skills réutilisables, et un <code>CLAUDE.md</code> configuré avec le cycle, la hiérarchie documentaire et les règles absolues.</p>
+      <table>
+        <caption class="visually-hidden">Options d'installation de npx aiad-sdd init</caption>
+        <thead><tr><th scope="col">Option</th><th scope="col">Effet</th></tr></thead>
+        <tbody>
+          <tr><td><code>--sans-gouvernance</code></td><td>Installe le cycle SDD sans les 4 agents de gouvernance Tier 1.</td></tr>
+          <tr><td><code>--minimal</code></td><td>Profil AIAD-Lean : Intent Statement + SQS + Drift Lock, 4 commandes, &lt; 1&nbsp;000 tokens à froid. Évoluez ensuite avec <code>--upgrade gouvernance|rituals|metrics|all</code>.</td></tr>
+          <tr><td><code>--runtime cursor|codex|copilot|gemini|kiro|all</code></td><td>Émet les fichiers de règles pour le runtime ciblé (multi-runtime depuis <code>aiad-sdd</code> 1.12 ; <code>kiro</code> depuis la 1.19.0).</td></tr>
+        </tbody>
+      </table>
+      <p>Puis, dans votre agent, lancez <code>/sdd init</code>. La commande affiche d'abord un <strong>message de redémarrage recommandé</strong> : pour charger toutes les commandes fraîchement installées dans la session, relancez l'agent (<code>/exit</code> puis nouvelle session) avant de poursuivre. Vous pouvez continuer sans redémarrer, mais certaines skills pourraient ne pas être disponibles.</p>
+
+      <h2 id="cadrage">Le cadrage : trois artefacts fondamentaux</h2>
+      <p><code>/sdd init</code> guide la rédaction interactive des trois documents qui structurent tout le reste, et propose deux assistants de discovery dédiés :</p>
+      <ul>
+        <li><code>/sdd prd</code>, l'assistant <strong>PRD</strong> pose les questions d'un Product Manager : vision, utilisateurs, outcomes. Le PRD ne sera injecté qu'en phase de cadrage, jamais en développement ;</li>
+        <li><code>/sdd arch</code>, l'assistant <strong>ARCHITECTURE</strong> pose les questions d'un architecte : stack, patterns, contraintes. Le document sera injecté condensé (~500 tokens) dans chaque session agent ;</li>
+        <li>l'<strong>AGENT-GUIDE</strong>, contexte permanent de l'agent : règles absolues, conventions, puis au fil des itérations les Lessons Learned et Human Learnings.</li>
+      </ul>
+      <div class="callout info">
+        <span class="callout-title">Sur un projet neuf</span>
+        <p>Le cadrage complet prend de 3 à 7 jours pour une équipe, mais une version minimale viable des trois artefacts s'écrit en une matinée. Ne visez pas la perfection : ce sont des documents vivants.</p>
+      </div>
+
+      <h2 id="premier-cycle">Votre premier cycle pas à pas</h2>
+      <p>Le cycle SDD compte sept étapes, on n'en saute jamais aucune. Pour une fonctionnalité bien délimitée, l'ensemble tient dans une journée :</p>
+      <table>
+        <caption class="visually-hidden">Les 7 étapes du cycle SDD avec commande, durée et livrable</caption>
+        <thead><tr><th scope="col">Étape</th><th scope="col">Commande</th><th scope="col">Durée indicative</th><th scope="col">Livrable</th></tr></thead>
+        <tbody>
+          <tr><td><a href="concepts/intent-statement.html">1. Intent Statement</a></td><td><code>/sdd intent</code></td><td>15-30 min</td><td>Intent archivé dans <code>.aiad/intents/</code>, auteur humain identifiable.</td></tr>
+          <tr><td><a href="concepts/research.html">2. Research</a></td><td><code>/sdd research</code></td><td>Variable (proportionnée)</td><td>Discovery ancrée dans le code + verdict GO / CONDITIONAL GO / DEFER / NO-GO tranché par l'humain.</td></tr>
+          <tr><td><a href="concepts/spec.html">3. SPEC</a></td><td><code>/sdd spec</code></td><td>30-60 min</td><td>SPEC committée dans <code>.aiad/specs/</code>, format prose ou EARS. Si l'agent dispose de credentials ou d'un accès en écriture partagé : section « Périmètre d'exécution de l'agent » (gabarits du paquet : à paraître).</td></tr>
+          <tr><td><a href="concepts/execution-gate.html">4. Execution Gate</a></td><td><code>/sdd gate</code></td><td>15-30 min</td><td>SQS ≥ 4/5, Gate ouverte, Context Engineering Budget préparé. Pré-contrôle déterministe <code>gate-precheck</code> avant le SQS : à paraître.</td></tr>
+          <tr><td><a href="concepts/execution.html">5. Exécution agent</a></td><td><code>/sdd exec</code></td><td>2 h - 3 jours</td><td>Plan d'implémentation validé, puis code + tests annotés <code>@spec</code>.</td></tr>
+          <tr><td><a href="concepts/validation.html">6. Validation</a></td><td><code>/sdd validate</code></td><td>1-4 h</td><td>Rapport technique + fonctionnel + gouvernance Tier 1, puis validation métier de l'intention.</td></tr>
+          <tr><td><a href="concepts/drift-lock.html">7. Drift Lock</a></td><td><code>/sdd drift-check</code></td><td>10 min</td><td>SPEC et code synchronisés dans la même PR, mergeable.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout warn">
+        <span class="callout-title">Aucun code avant la Gate</span>
+        <p>La règle est absolue : tant que le SQS n'atteint pas 4/5, l'agent ne démarre pas. Si la SPEC est trop volumineuse pour être atomique, <code>/sdd split</code> la découpe ; si la session agent s'interrompt, <code>/sdd resume</code> la reprend avec un contexte minimal.</p>
+      </div>
+
+      <h2 id="projet-existant">Adoption sur un projet existant</h2>
+      <p>Vous n'avez pas besoin de repartir de zéro. <code>/aiad init</code> réalise un <strong>bootstrap progressif</strong> : il analyse le codebase réel et génère les artefacts initiaux depuis l'état du projet, l'ARCHITECTURE depuis les patterns observés, l'AGENT-GUIDE depuis les conventions en place. Aucune disruption : le cycle SDD s'applique d'abord aux nouvelles fonctionnalités, et la couverture en SPECs s'étend itération après itération.</p>
+      <p>Quand un nouveau membre rejoint l'équipe, <code>/aiad onboard</code> génère un briefing contextualisé depuis les artefacts (PRD, ARCHITECTURE, SPECs actives, Lessons Learned) avec une liste de lecture priorisée.</p>
+
+      <h2 id="dual-mode">Dual-mode : <code>--guided</code> et <code>--fast</code></h2>
+      <p>Chaque commande supporte deux modes. <code>--guided</code> est le mode débutant : questions une par une, concepts expliqués (SQS, Drift Lock…), exemples proposés, utilisez-le la première fois. <code>--fast</code> est le mode expert : inputs en bloc, rendu direct. Sans flag, l'agent auto-détecte : structure <code>.aiad/</code> vide ou quasi vide → guidé, sinon → fast. Pour votre première journée, restez en <code>--guided</code>.</p>
+
+      <h2 id="conseils">Conseils pour la première itération</h2>
+      <ul>
+        <li><strong>Commencez petit</strong>, choisissez une fonctionnalité bien délimitée, pas le chantier structurant du trimestre ;</li>
+        <li><strong>une seule SPEC atomique</strong>, une session agent = une SPEC. C'est la règle du Context Engineering Budget, et la meilleure protection contre le context rot ;</li>
+        <li><strong>mesurez dès la première itération</strong>, SQS, drifts détectés, first-time success : les <a href="metriques.html">métriques</a> n'ont de valeur qu'avec une tendance, et la tendance commence au premier point.</li>
+      </ul>
+
+      <h2 id="mise-a-jour">Rester à jour</h2>
+      <pre><code>npx aiad-sdd update</code></pre>
+      <p>Met à jour les commandes, les skills et les agents de gouvernance vers la version du paquet, sans toucher à vos artefacts <code>.aiad/</code> (PRD, Intents, SPECs, métriques). En CI, <code>npx aiad-sdd update --check</code> échoue si le projet diverge du paquet. <strong>Prochaine version, à paraître :</strong> <code>update</code> sauvegardera tout agent de gouvernance que vous avez adapté localement (<code>AIAD-X.md.bak-AAAA-MM-JJ</code>) avant de l'écraser, voir la <a href="commandes/cli.html#update">référence CLI</a>.</p>
+
+      <h2 id="maturite">Vérifier sa maturité</h2>
+      <pre><code>npx aiad-sdd status</code></pre>
+      <p>La commande calcule un <strong>score de maturité SDD de 0 à 5</strong> : fraîcheur des artefacts, SPECs actives et leur SQS, gouvernance activée, recommandations immédiates. Lancez-la après chaque itération, la progression du score raconte l'adoption mieux que n'importe quel ressenti.</p>
+      <div class="callout success">
+        <span class="callout-title">Et ensuite ?</span>
+        <p>Votre premier cycle bouclé, explorez chaque étape en détail en commençant par l'<a href="concepts/intent-statement.html">Intent Statement</a>, puis installez les <a href="equipe/rituels.html">rituels d'équipe</a>, rétrospective, Atelier d'Intention, pour faire vivre la boucle d'amélioration.</p>
+      </div>
+
+      <nav class="doc-pagination" aria-label="Pages voisines">
+        <a class="prev" href="big-picture.html"><span class="dir">← Précédent</span>Big Picture</a>
+        <a class="next" href="concepts/intent-statement.html"><span class="dir">Suivant →</span>1. Intent Statement</a>
+      </nav>
+    </article>
+  </div>

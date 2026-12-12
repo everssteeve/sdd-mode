@@ -3,136 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Metrics — measuring value, not activity | SDD Mode</title>
-<meta name="description" content="SDD Mode metrics: SQS and the Stranger Test, drift rate, first-time success rate, DORA Metrics (Deployment Frequency, Lead Time, CFR, MTTR), Flow Metrics and dashboards, human gate indicators by reversibility class, efficiency versus quality (Verification Tax) — data-informed, never data-driven.">
-<link rel="stylesheet" href="../assets/css/main.css">
+<title>Metrics : measuring value, not activity | SDD Mode</title>
+<meta name="description" content="SDD Mode metrics: SQS and the Stranger Test, drift rate, first-time success rate, DORA Metrics (Deployment Frequency, Lead Time, CFR, MTTR), Flow Metrics and dashboards, human gate indicators by reversibility class, efficiency versus quality (Verification Tax) : data-informed, never data-driven.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Metrics : measuring value, not activity | SDD Mode">
+<meta property="og:description" content="SDD Mode metrics: SQS and the Stranger Test, drift rate, first-time success rate, DORA Metrics (Deployment Frequency, Lead Time, CFR, MTTR), Flow Metrics and dashboards, human gate indicators by reversibility class, efficiency versus quality (Verification Tax) : data-informed, never data-driven.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.aiad.ovh/en/metrics.html">
+<link rel="canonical" href="https://www.aiad.ovh/en/metrics.html">
 <link rel="alternate" hreflang="fr" href="../fr/metriques.html">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a1f3d'/%3E%3Ctext x='16' y='22' font-size='13' font-weight='bold' text-anchor='middle' fill='%23e8a020' font-family='sans-serif'%3ESDD%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1d24'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f6f3ec' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23d9482b'/%3E%3C/svg%3E">
 </head>
 <body>
-<a class="skip-link" href="#content">Skip to content</a>
+<a class="skip-link" href="#contenu">Skip to content</a>
 
 <header class="site-header">
   <div class="inner">
     <a class="brand" href="index.html">
-      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" fill="#e8a020"/><path d="M16 6a10 10 0 1 0 10 10h-3a7 7 0 1 1-7-7V6z" fill="#0a1f3d"/><circle cx="26" cy="9" r="3" fill="#0a1f3d"/></svg>
-      <span>SDD Mode<span class="tag">AIAD Framework</span></span>
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/><path d="M16 2.5v8.3M16 21.2v8.3M2.5 16h8.3M21.2 16h8.3M6.5 6.5l5.8 5.8M19.7 19.7l5.8 5.8M25.5 6.5l-5.8 5.8M12.3 19.7l-5.8 5.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="brand-name">AIAD<span class="tag">Method · SDD Mode · Timonier</span></span>
     </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
-    <nav class="site-nav" id="main-nav" aria-label="Main navigation">
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-principal">Menu</button>
+    <nav class="site-nav" id="nav-principal" aria-label="Main navigation">
       <ul>
-        <li><a href="big-picture.html">Big Picture</a></li>
-        <li><a href="get-started.html">Get Started</a></li>
-        <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">SDD Cycle</button>
+        <li class="has-menu is-active">
+          <button class="menu-btn" aria-expanded="false">Method</button>
           <ul class="submenu">
-            <li><a href="concepts/intent-statement.html">1. Intent Statement</a></li>
-            <li><a href="concepts/research.html">2. Research Phase</a></li>
-            <li><a href="concepts/spec.html">3. SPEC</a></li>
-            <li><a href="concepts/execution-gate.html">4. Execution Gate &amp; SQS</a></li>
-            <li><a href="concepts/execution.html">5. Agent Execution</a></li>
-            <li><a href="concepts/validation.html">6. Validation</a></li>
-            <li><a href="concepts/drift-lock.html">7. Drift Lock</a></li>
-          </ul>
-        </li>
-        <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">Concepts</button>
-          <ul class="submenu">
+            <li><a href="method.html">The AIAD method</a></li>
+            <li><a href="big-picture.html">Big Picture</a></li>
+            <li><a href="values.html">Values and pillars</a></li>
+            <li><a href="team/responsibilities.html">The 5 responsibilities</a></li>
+            <li><a href="team/rituals.html">Loops and rituals</a></li>
             <li><a href="concepts/human-authorship.html">Human Authorship</a></li>
             <li><a href="concepts/agent-autonomy.html">Agent autonomy</a></li>
-            <li><a href="concepts/context-budget.html">Context Engineering Budget</a></li>
-            <li><a href="concepts/jnsp.html">JNSP — uncertainty policy</a></li>
-            <li><a href="concepts/traceability.html">Machine-verifiable traceability</a></li>
+            <li><a href="metrics.html" aria-current="page">Metrics</a></li>
+          </ul>
+        </li>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">SDD Mode</button>
+          <ul class="submenu">
+            <li><a href="sdd-mode.html">The framework in 2.0</a></li>
+            <li><a href="concepts/intent-statement.html">1. Intent Statement</a></li>
+            <li><a href="concepts/research.html">2. Research</a></li>
+            <li><a href="concepts/spec.html">3. SPEC</a></li>
+            <li><a href="concepts/execution-gate.html">4. Execution Gate</a></li>
+            <li><a href="concepts/execution.html">5. Execution</a></li>
+            <li><a href="concepts/validation.html">6. Validation</a></li>
+            <li><a href="concepts/drift-lock.html">7. Drift Lock</a></li>
+            <li><a href="concepts/mission.html">Missions <span class="nav-new">new</span></a></li>
+            <li><a href="concepts/evidence.html">Evidence file <span class="nav-new">new</span></a></li>
+            <li><a href="concepts/traceability.html">Traceability</a></li>
+            <li><a href="concepts/jnsp.html">JNSP</a></li>
+            <li><a href="concepts/context-budget.html">Context budget</a></li>
             <li><a href="artifacts.html">The artifacts</a></li>
-            <li><a href="values.html">AIAD values &amp; pillars</a></li>
+          </ul>
+        </li>
+        <li><a href="timonier.html">Timonier <span class="nav-new">new</span></a></li>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">Regulatory</button>
+          <ul class="submenu">
+            <li><a href="regulatory/finance.html">Banking and finance <span class="nav-new">new</span></a></li>
+            <li><a href="governance/index.html">Governance guides</a></li>
           </ul>
         </li>
         <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">Commands</button>
+          <button class="menu-btn" aria-expanded="false">Reference</button>
           <ul class="submenu">
-            <li><a href="commands/sdd.html">/sdd — SDD cycle (17)</a></li>
-            <li><a href="commands/aiad.html">/aiad — rituals &amp; metrics (16)</a></li>
+            <li><a href="commands/sdd.html">/sdd commands</a></li>
+            <li><a href="commands/aiad.html">/aiad commands</a></li>
             <li><a href="commands/cli.html">npx aiad-sdd CLI</a></li>
-          </ul>
-        </li>
-        <li><a href="governance/index.html">Governance</a></li>
-        <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">Team</button>
-          <ul class="submenu">
-            <li><a href="team/responsibilities.html">The 5 responsibilities</a></li>
-            <li><a href="team/rituals.html">Loops &amp; rituals</a></li>
-          </ul>
-        </li>
-        <li><a href="metrics.html" aria-current="page">Metrics</a></li>
-        <li><a href="glossary.html">Glossary</a></li>
-        <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">Resources</button>
-          <ul class="submenu">
+            <li><a href="glossary.html">Glossary</a></li>
+            <li><a href="spec-library.html">SPEC library</a></li>
+            <li><a href="whats-new.html">What's new</a></li>
             <li><a href="search.html">Search</a></li>
-            <li><a href="whats-new.html">What's New</a></li>
-            <li><a href="spec-library.html">SPEC Library</a></li>
             <li><a href="about.html">About</a></li>
-            <li><a href="../assets/img/big-picture-en.svg" download="sdd-big-picture-en.svg">Big Picture poster (SVG)</a></li>
-        </ul>
+          </ul>
         </li>
+        <li class="nav-cta"><a class="btn btn-primary btn-small" href="get-started.html">Get started</a></li>
         <li class="lang-switch" aria-label="Language selection">
           <a href="../fr/metriques.html" hreflang="fr" lang="fr">FR</a>
-          <a href="metrics.html" hreflang="en" aria-current="true" lang="en">EN</a>
+          <a href="metrics.html" hreflang="en" lang="en" aria-current="true">EN</a>
         </li>
       </ul>
     </nav>
   </div>
 </header>
 
-<main id="content">
-  <div class="page-grid">
+<main id="contenu">
 
-    <aside class="sidebar">
-      <nav aria-label="Documentation navigation">
-        <h2>SDD Cycle</h2>
-        <ul>
-          <li><a href="concepts/intent-statement.html">1. Intent Statement</a></li>
-          <li><a href="concepts/research.html">2. Research Phase</a></li>
-          <li><a href="concepts/spec.html">3. SPEC</a></li>
-          <li><a href="concepts/execution-gate.html">4. Execution Gate &amp; SQS</a></li>
-          <li><a href="concepts/execution.html">5. Agent Execution</a></li>
-          <li><a href="concepts/validation.html">6. Validation</a></li>
-          <li><a href="concepts/drift-lock.html">7. Drift Lock</a></li>
-        </ul>
-        <h2>Concepts</h2>
-        <ul>
-          <li><a href="concepts/human-authorship.html">Human Authorship</a></li>
-          <li><a href="concepts/agent-autonomy.html">Agent autonomy</a></li>
-          <li><a href="concepts/context-budget.html">Context Engineering Budget</a></li>
-          <li><a href="concepts/jnsp.html">JNSP — uncertainty</a></li>
-          <li><a href="concepts/traceability.html">Traceability</a></li>
-          <li><a href="artifacts.html">The artifacts</a></li>
-          <li><a href="values.html">Values &amp; pillars</a></li>
-        </ul>
-        <h2>Commands</h2>
-        <ul>
-          <li><a href="commands/sdd.html">/sdd (17)</a></li>
-          <li><a href="commands/aiad.html">/aiad (16)</a></li>
-          <li><a href="commands/cli.html">npx aiad-sdd CLI</a></li>
-        </ul>
-        <h2>Organisation</h2>
-        <ul>
-          <li><a href="governance/index.html">Tier 1 governance</a></li>
-          <li><a href="team/responsibilities.html">The 5 responsibilities</a></li>
-          <li><a href="team/rituals.html">Loops &amp; rituals</a></li>
-        </ul>
-        <h2>Reference</h2>
-        <ul>
-          <li><a href="get-started.html">Get Started</a></li>
-          <li><a href="metrics.html" aria-current="page">Metrics</a></li>
-          <li><a href="glossary.html">Glossary</a></li>
-          <li><a href="search.html">Search</a></li>
-          <li><a href="whats-new.html">What's New</a></li>
-          <li><a href="spec-library.html">SPEC Library</a></li>
-          <li><a href="about.html">About</a></li>
-        </ul>
-      </nav>
-    </aside>
+<div class="page-grid">
+
+<aside class="sidebar">
+    <nav aria-label="Documentation navigation">
+      <h2>Method</h2>
+      <ul>
+        <li><a href="method.html">The AIAD method</a></li>
+        <li><a href="big-picture.html">Big Picture</a></li>
+        <li><a href="values.html">Values and pillars</a></li>
+        <li><a href="team/responsibilities.html">The 5 responsibilities</a></li>
+        <li><a href="team/rituals.html">Loops and rituals</a></li>
+        <li><a href="concepts/human-authorship.html">Human Authorship</a></li>
+        <li><a href="concepts/agent-autonomy.html">Agent autonomy</a></li>
+        <li><a href="metrics.html" aria-current="page">Metrics</a></li>
+      </ul>
+      <h2>SDD Mode</h2>
+      <ul>
+        <li><a href="sdd-mode.html">The framework in 2.0</a></li>
+        <li><a href="concepts/intent-statement.html">1. Intent Statement</a></li>
+        <li><a href="concepts/research.html">2. Research</a></li>
+        <li><a href="concepts/spec.html">3. SPEC</a></li>
+        <li><a href="concepts/execution-gate.html">4. Execution Gate</a></li>
+        <li><a href="concepts/execution.html">5. Execution</a></li>
+        <li><a href="concepts/validation.html">6. Validation</a></li>
+        <li><a href="concepts/drift-lock.html">7. Drift Lock</a></li>
+        <li><a href="concepts/mission.html">Missions</a></li>
+        <li><a href="concepts/evidence.html">Evidence file</a></li>
+        <li><a href="concepts/traceability.html">Traceability</a></li>
+        <li><a href="concepts/jnsp.html">JNSP</a></li>
+        <li><a href="concepts/context-budget.html">Context budget</a></li>
+        <li><a href="artifacts.html">The artifacts</a></li>
+      </ul>
+      <h2>Tool</h2>
+      <ul>
+        <li><a href="timonier.html">Timonier</a></li>
+      </ul>
+      <h2>Regulatory</h2>
+      <ul>
+        <li><a href="regulatory/finance.html">Banking and finance</a></li>
+        <li><a href="governance/index.html">Governance guides</a></li>
+      </ul>
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="commands/sdd.html">/sdd commands</a></li>
+        <li><a href="commands/aiad.html">/aiad commands</a></li>
+        <li><a href="commands/cli.html">npx aiad-sdd CLI</a></li>
+        <li><a href="glossary.html">Glossary</a></li>
+        <li><a href="spec-library.html">SPEC library</a></li>
+        <li><a href="whats-new.html">What's new</a></li>
+        <li><a href="search.html">Search</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </aside>
 
     <article class="doc">
       <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -143,19 +156,19 @@
       </nav>
 
       <p class="kicker">Uncompromising empiricism</p>
-      <h1>Metrics — measuring value, not activity</h1>
-      <p class="doc-lede">AIAD metrics <strong>inform</strong> decisions — they do not dictate them. Generated organically by the SDD cycle itself and persisted in <code>.aiad/metrics/</code>, they measure outcomes, never velocity.</p>
+      <h1>Metrics : measuring value, not activity</h1>
+      <p class="doc-lede">AIAD metrics <strong>inform</strong> decisions, they do not dictate them. Generated organically by the SDD cycle itself and persisted in <code>.aiad/metrics/</code>, they measure outcomes, never velocity.</p>
 
       <h2 id="philosophie">Philosophy: outcome, not output</h2>
-      <p>In a data-driven approach, the numbers decide. In AIAD's <strong>data-informed</strong> approach, the numbers illuminate: you optimise the value, not the metric, and you read trends rather than react to fluctuations. It is the framework's fifth value — uncompromising empiricism — applied to measurement itself.</p>
-      <p>The direct consequence: <strong>velocity is not measured</strong>. Counting story points or lines of code is measuring activity. SDD Mode measures what matters: does the delivered feature solve the problem, does it reflect the intent, and is the flow that produced it healthy? A good metric is actionable, understandable, comparable and honest — hard to game without genuine improvement (Goodhart's law).</p>
+      <p>In a data-driven approach, the numbers decide. In AIAD's <strong>data-informed</strong> approach, the numbers illuminate: you optimise the value, not the metric, and you read trends rather than react to fluctuations. It is the framework's fifth value, uncompromising empiricism, applied to measurement itself.</p>
+      <p>The direct consequence: <strong>velocity is not measured</strong>. Counting story points or lines of code is measuring activity. SDD Mode measures what matters: does the delivered feature solve the problem, does it reflect the intent, and is the flow that produced it healthy? A good metric is actionable, understandable, comparable and honest, hard to game without genuine improvement (Goodhart's law).</p>
 
-      <h2 id="sqs">The SQS — Spec Quality Score</h2>
-      <p>The SQS is the cycle's entry metric: it determines whether the <a href="concepts/execution-gate.html">Execution Gate</a> opens. Five scorable criteria — <strong>atomicity, precision, testability, non-ambiguity, defined scope</strong> — completed by a sixth, non-scorable criterion, the <strong>Stranger Test</strong>: would a person from outside the project understand the SPEC without any verbal context?</p>
+      <h2 id="sqs">The SQS : Spec Quality Score</h2>
+      <p>The SQS is the cycle's entry metric: it determines whether the <a href="concepts/execution-gate.html">Execution Gate</a> opens. Five scorable criteria, <strong>atomicity, precision, testability, non-ambiguity, defined scope</strong>, completed by a sixth, non-scorable criterion, the <strong>Stranger Test</strong>: would a person from outside the project understand the SPEC without any verbal context?</p>
       <ul>
         <li><strong>SQS ≥ 4/5</strong> → Gate open, the agent can start;</li>
         <li><strong>SQS &lt; 4/5</strong> → back to revision, with a criterion-by-criterion remediation plan;</li>
-        <li><strong>SQS partially unscorable</strong> → score <code>?/5</code> and Gate <strong>UNKNOWN</strong> — JNSP verdict, human decision required. Never any self-clearance.</li>
+        <li><strong>SQS partially unscorable</strong> → score <code>?/5</code> and Gate <strong>UNKNOWN</strong>, JNSP verdict, human decision required. Never any self-clearance.</li>
       </ul>
       <div class="callout info">
         <span class="callout-title">EARS bonus (since aiad-sdd 1.11)</span>
@@ -168,17 +181,17 @@
         <caption class="visually-hidden">SDD metrics and their targets</caption>
         <thead><tr><th scope="col">Metric</th><th scope="col">What it measures</th><th scope="col">Target</th></tr></thead>
         <tbody>
-          <tr><td><strong>Average SQS</strong></td><td>Quality of the SPECs delivered over the period.</td><td>≥ 4/5 — alert below 3.5/5</td></tr>
+          <tr><td><strong>Average SQS</strong></td><td>Quality of the SPECs delivered over the period.</td><td>≥ 4/5, alert below 3.5/5</td></tr>
           <tr><td><strong>Drift rate</strong></td><td>SPECs out of sync with the code, detected by <code>/sdd drift-check</code>.</td><td>Downward trend</td></tr>
           <tr><td><strong>First-time success rate</strong></td><td>Agent sessions that succeed on the first attempt, with no corrective iteration.</td><td>&gt; 70%</td></tr>
-          <tr><td><strong>Intent/delivery alignment rate</strong></td><td>Intent Statements whose DRIFT CRITERION is honoured — checked at the <a href="team/rituals.html#intent-workshop">Intent Workshop</a>.</td><td>&gt; 80%</td></tr>
+          <tr><td><strong>Intent/delivery alignment rate</strong></td><td>Intent Statements whose DRIFT CRITERION is honoured, checked at the <a href="team/rituals.html#intent-workshop">Intent Workshop</a>.</td><td>&gt; 80%</td></tr>
           <tr><td><strong>Generated / manual code ratio</strong></td><td>Share of code produced by agents vs written by hand.</td><td>&gt; 80/20</td></tr>
         </tbody>
       </table>
       <p>A first-time success rate below 70% points to an outdated AGENT-GUIDE or poorly written SPECs; an alignment rate below 80% questions the quality of the Intent Statements themselves.</p>
 
       <h2 id="dora">DORA Metrics</h2>
-      <p>The four indicators from the DORA programme (Google) measure delivery performance. AIAD generates them <strong>organically</strong> from <code>.aiad/metrics/deployments/</code> — no extra data entry. The command: <code>/aiad dora</code>.</p>
+      <p>The four indicators from the DORA programme (Google) measure delivery performance. AIAD generates them <strong>organically</strong> from <code>.aiad/metrics/deployments/</code>, no extra data entry. The command: <code>/aiad dora</code>.</p>
       <table>
         <caption class="visually-hidden">The 4 DORA metrics and the Elite-level threshold</caption>
         <thead><tr><th scope="col">Metric</th><th scope="col">What it measures</th><th scope="col">Elite level</th></tr></thead>
@@ -189,7 +202,7 @@
           <tr><td><strong>MTTR</strong></td><td>Mean time to recovery after an incident.</td><td>&lt; 1 hour</td></tr>
         </tbody>
       </table>
-      <p>The report positions each metric on the <strong>Elite / High / Medium / Low</strong> scale, then traces back to verifiable AIAD causes: non-atomic SPECs, a Gate repeatedly closed, low SQS, governance skipped. Don't aim for Elite right away — one level per quarter is realistic progress, and an honest Change Failure Rate is worth more than an untraced hotfix.</p>
+      <p>The report positions each metric on the <strong>Elite / High / Medium / Low</strong> scale, then traces back to verifiable AIAD causes: non-atomic SPECs, a Gate repeatedly closed, low SQS, governance skipped. Don't aim for Elite right away, one level per quarter is realistic progress, and an honest Change Failure Rate is worth more than an untraced hotfix.</p>
 
       <h2 id="flow">Flow Metrics</h2>
       <p>Where DORA evaluates delivery, Flow Metrics evaluate the <strong>health of the value stream</strong>, from idea to deployment. The command: <code>/aiad flow</code>.</p>
@@ -204,17 +217,17 @@
           <tr><td><strong>Flow Efficiency</strong></td><td>Active time / total time.</td><td>15-40% (normal)</td></tr>
         </tbody>
       </table>
-      <p>The most valuable analysis is the <strong>Lead Time breakdown</strong>, which locates the bottlenecks: a 15-day Lead Time with a 2-day Cycle Time reveals 13 days of hidden waiting — often between the Intent and the SPEC, or in Gate iterations. Little's law (<em>Lead Time = WIP / Throughput</em>) is the lever: to go faster, reduce WIP or increase Throughput.</p>
+      <p>The most valuable analysis is the <strong>Lead Time breakdown</strong>, which locates the bottlenecks: a 15-day Lead Time with a 2-day Cycle Time reveals 13 days of hidden waiting, often between the Intent and the SPEC, or in Gate iterations. Little's law (<em>Lead Time = WIP / Throughput</em>) is the lever: to go faster, reduce WIP or increase Throughput.</p>
 
       <h2 id="porte-humaine">Measuring the human gate (doctrine v1.10)</h2>
       <p>The doctrine grades human oversight by the <a href="concepts/execution-gate.html#porte-reelle">reversibility class</a> of the change and attaches a verifiable threshold to it. Three indicators answer a single question: <strong>does human intervention take place where it is expected, and is it real?</strong></p>
       <table>
-        <caption>The three human gate indicators (AIAD doctrine v1.10, appendix E.13)</caption>
+        <caption>The three human gate indicators (AIAD method 2.0, appendix E.13)</caption>
         <thead><tr><th scope="col">Indicator</th><th scope="col">Definition</th><th scope="col">Reading</th></tr></thead>
         <tbody>
-          <tr><th scope="row">H1 — Share of merged changes with human intervention, by class</th><td>Merged changes that received a reasoned validation or a change request from a human, over merged changes, for each class.</td><td>Compare with the class threshold. Below the threshold on the irreversible class: stop and review, not a mere alert.</td></tr>
-          <tr><th scope="row">H2 — Rate of approvals without comment on the higher classes</th><td>Approvals with no comment or question at all, over approvals, on the irreversible and costly-to-reverse classes.</td><td>Oversight theatre detector: a high, stable rate signals routine approvals. Read it together with H3.</td></tr>
-          <tr><th scope="row">H3 — Human review time relative to volume</th><td>Cumulative human review time, over the number of merged pull requests, by class and by iteration.</td><td>If volume rises and time per pull request collapses, review is becoming nominal. If total time explodes, review is the bottleneck: reduce WIP before lightening the gate.</td></tr>
+          <tr><th scope="row">H1 : Share of merged changes with human intervention, by class</th><td>Merged changes that received a reasoned validation or a change request from a human, over merged changes, for each class.</td><td>Compare with the class threshold. Below the threshold on the irreversible class: stop and review, not a mere alert.</td></tr>
+          <tr><th scope="row">H2 : Rate of approvals without comment on the higher classes</th><td>Approvals with no comment or question at all, over approvals, on the irreversible and costly-to-reverse classes.</td><td>Oversight theatre detector: a high, stable rate signals routine approvals. Read it together with H3.</td></tr>
+          <tr><th scope="row">H3 : Human review time relative to volume</th><td>Cumulative human review time, over the number of merged pull requests, by class and by iteration.</td><td>If volume rises and time per pull request collapses, review is becoming nominal. If total time explodes, review is the bottleneck: reduce WIP before lightening the gate.</td></tr>
         </tbody>
       </table>
       <p>Possible data sources: the Execution Gate log, the review history of the code forge, a class label on the pull request. None is a prerequisite: a team can keep H1 by hand on its irreversible changes alone, which are rare by construction. The thresholds themselves are <strong>starting values, with no empirical basis of their own</strong>, to be calibrated by each team.</p>
@@ -230,14 +243,14 @@
         <caption class="visually-hidden">The two AIAD dashboards</caption>
         <thead><tr><th scope="col">Command</th><th scope="col">Format</th><th scope="col">Usage</th></tr></thead>
         <tbody>
-          <tr><td><code>/aiad dashboard</code></td><td>ASCII, in the chat</td><td>Team ritual — weekly (operational, 15-20 min) or monthly (strategic, 30-45 min, with stakeholders).</td></tr>
-          <tr><td><code>/aiad dashboard-html</code></td><td>Static multi-page HTML in <code>dashboard/</code></td><td>Continuous steering — intents, SPECs, traceability, metrics, governance, drifts, changelog. Regenerated on demand, publishable (GitHub Pages).</td></tr>
+          <tr><td><code>/aiad dashboard</code></td><td>ASCII, in the chat</td><td>Team ritual, weekly (operational, 15-20 min) or monthly (strategic, 30-45 min, with stakeholders).</td></tr>
+          <tr><td><code>/aiad dashboard-html</code></td><td>Static multi-page HTML in <code>dashboard/</code></td><td>Continuous steering, intents, SPECs, traceability, metrics, governance, drifts, changelog. Regenerated on demand, publishable (GitHub Pages).</td></tr>
         </tbody>
       </table>
       <p>Both draw on the same <code>.aiad/metrics/</code> persistence (deployments, specs, standup, drift, retro…). Three signals on the weekly dashboard trigger immediate action: a Cycle Time that doubles, an average SQS below 3.5/5, a Change Failure Rate above 15%.</p>
       <div class="callout warn">
         <span class="callout-title">Missing data = process signal</span>
-        <p>An untraced deployment is not a hole to fill with an estimate — it is a signal that the process is leaking. The metrics commands alert explicitly rather than averaging over an incomplete sample.</p>
+        <p>An untraced deployment is not a hole to fill with an estimate, it is a signal that the process is leaking. The metrics commands alert explicitly rather than averaging over an incomplete sample.</p>
       </div>
 
       <h2 id="responsabilites">Success indicators by responsibility</h2>
@@ -254,16 +267,16 @@
       </table>
       <div class="callout warn">
         <span class="callout-title">Efficiency is not quality</span>
-        <p>A faster review is not a better review: across 1.02 million pull requests studied in 2026, review involving agents saves time without gaining quality. Speed indicators (Cycle Time, Lead Time, Throughput) are therefore always read alongside quality and intent indicators (Change Failure Rate, drift, intent/delivery alignment). The gap between the productivity gain in writing code and the much smaller gain in delivering reliable software has a name — the <strong>Verification Tax</strong> — and it is what the upfront investment in the SPEC and the Gate seeks to reduce. See <a href="team/responsibilities.html#efficiency-quality">the QA Engineer's role</a> and <a href="team/rituals.html#verification">verification in the Validate loop</a>.</p>
+        <p>A faster review is not a better review: across 1.02 million pull requests studied in 2026, review involving agents saves time without gaining quality. Speed indicators (Cycle Time, Lead Time, Throughput) are therefore always read alongside quality and intent indicators (Change Failure Rate, drift, intent/delivery alignment). The gap between the productivity gain in writing code and the much smaller gain in delivering reliable software has a name, the <strong>Verification Tax</strong>, and it is what the upfront investment in the SPEC and the Gate seeks to reduce. See <a href="team/responsibilities.html#efficiency-quality">the QA Engineer's role</a> and <a href="team/rituals.html#verification">verification in the Validate loop</a>.</p>
       </div>
 
       <h2 id="amelioration">The continuous improvement loop</h2>
       <p>Metrics only make sense plugged into a PDCA loop: identify a problem through the metrics, formulate a hypothesis, change at small scale, measure before/after, standardise or retry. Two commands support it:</p>
       <ul>
-        <li><code>/aiad retro</code> — the retrospective collects Lessons Learned and Human Learnings, computes the iteration's metrics and commits to 1 to 3 actions at most, checked at the next retrospective;</li>
-        <li><code>/sdd context</code> — the post-session feedback loop compares the estimated Context Engineering Budget to the actual one (tokens, degradation, duration) and recommends optimisations for the next session.</li>
+        <li><code>/aiad retro</code>, the retrospective collects Lessons Learned and Human Learnings, computes the iteration's metrics and commits to 1 to 3 actions at most, checked at the next retrospective;</li>
+        <li><code>/sdd context</code>, the post-session feedback loop compares the estimated Context Engineering Budget to the actual one (tokens, degradation, duration) and recommends optimisations for the next session.</li>
       </ul>
-      <p>Cadence: automatic daily monitoring, weekly team review (retrospective), monthly outcomes review (strategic sync), quarterly review of the framework itself. Start with five to seven essential metrics — measuring everything means steering nothing.</p>
+      <p>Cadence: automatic daily monitoring, weekly team review (retrospective), monthly outcomes review (strategic sync), quarterly review of the framework itself. Start with five to seven essential metrics, measuring everything means steering nothing.</p>
 
       <nav class="doc-pagination" aria-label="Adjacent pages">
         <a class="prev" href="team/rituals.html"><span class="dir">← Previous</span>Loops &amp; rituals</a>
@@ -271,54 +284,50 @@
       </nav>
     </article>
   </div>
+
 </main>
 
 <footer class="site-footer">
   <div class="inner">
     <div>
-      <h2>Framework</h2>
+      <h2>Method</h2>
       <ul>
-        <li><a href="big-picture.html">Big Picture</a></li>
-        <li><a href="get-started.html">Get Started</a></li>
-        <li><a href="values.html">Values &amp; pillars</a></li>
-        <li><a href="artifacts.html">The artifacts</a></li>
+        <li><a href="method.html">The AIAD method</a></li>
+        <li><a href="values.html">Values and pillars</a></li>
         <li><a href="team/responsibilities.html">The 5 responsibilities</a></li>
+        <li><a href="big-picture.html">Big Picture</a></li>
       </ul>
     </div>
     <div>
-      <h2>SDD Cycle</h2>
+      <h2>SDD Mode</h2>
       <ul>
-        <li><a href="concepts/intent-statement.html">Intent Statement</a></li>
-        <li><a href="concepts/spec.html">SPEC</a></li>
-        <li><a href="concepts/execution-gate.html">Execution Gate &amp; SQS</a></li>
-        <li><a href="concepts/drift-lock.html">Drift Lock</a></li>
-        <li><a href="concepts/jnsp.html">JNSP — uncertainty</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Reference</h2>
-      <ul>
-        <li><a href="commands/sdd.html">/sdd commands</a></li>
-        <li><a href="commands/aiad.html">/aiad commands</a></li>
+        <li><a href="sdd-mode.html">The framework in 2.0</a></li>
+        <li><a href="concepts/mission.html">Missions</a></li>
+        <li><a href="concepts/evidence.html">Evidence file</a></li>
         <li><a href="commands/cli.html">npx aiad-sdd CLI</a></li>
-        <li><a href="metrics.html">Metrics</a></li>
-        <li><a href="glossary.html">Glossary</a></li>
       </ul>
     </div>
     <div>
-      <h2>Governance</h2>
+      <h2>Tool and regulatory</h2>
       <ul>
-        <li><a href="governance/index.html#ai-act">AIAD-AI-ACT</a></li>
-        <li><a href="governance/index.html#rgpd">AIAD-RGPD</a></li>
-        <li><a href="governance/index.html#rgaa">AIAD-RGAA</a></li>
-        <li><a href="governance/index.html#rgesn">AIAD-RGESN</a></li>
-        <li><a href="https://aiad.ovh">aiad.ovh</a></li>
+        <li><a href="timonier.html">Timonier</a></li>
+        <li><a href="regulatory/finance.html">Banking and finance</a></li>
+        <li><a href="governance/index.html">Governance guides</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Project</h2>
+      <ul>
+        <li><a href="whats-new.html">What's new</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="https://github.com/everssteeve/sdd-mode">Source code</a></li>
+        <li><a href="https://www.npmjs.com/package/aiad-sdd">npm package</a></li>
       </ul>
     </div>
   </div>
-  <p class="legal">AIAD doctrine v1.10 · SDD Mode (aiad-sdd) v<!--VERSION:START-->2.0.0-rc.1<!--VERSION:END--> — <a href="https://aiad.ovh">aiad.ovh</a> — Open Source — Steeve Evers</p>
+  <p class="legal">AIAD method 2.0 · aiad-sdd v<!--VERSION:START-->2.0.0-rc.1<!--VERSION:END--> · Open source, MIT licence. Evidence support, not a compliance certificate.</p>
 </footer>
 
-<script src="../assets/js/main.js"></script>
+<script src="../assets/js/main.js" defer></script>
 </body>
 </html>

@@ -3,136 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Execution Gate — SQS ≥ 4/5 or nothing | SDD Mode</title>
+<title>Execution Gate : SQS ≥ 4/5 or nothing | SDD Mode</title>
 <meta name="description" content="The Execution Gate is the checkpoint between a SPEC and launching the agent: 5 SQS criteria, the Stranger Test, caps, stop threshold and execution scope for irreversible actions, strict EARS mode, fail-closed UNKNOWN Gate (JNSP), oversight graded by reversibility class (real gate, theatre gate) and Context Engineering Budget preparation. No code before the Gate is open.">
-<link rel="stylesheet" href="../../assets/css/main.css">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Execution Gate : SQS ≥ 4/5 or nothing | SDD Mode">
+<meta property="og:description" content="The Execution Gate is the checkpoint between a SPEC and launching the agent: 5 SQS criteria, the Stranger Test, caps, stop threshold and execution scope for irreversible actions, strict EARS mode, fail-closed UNKNOWN Gate (JNSP), oversight graded by reversibility class (real gate, theatre gate) and Context Engineering Budget preparation. No code before the Gate is open.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.aiad.ovh/en/concepts/execution-gate.html">
+<link rel="canonical" href="https://www.aiad.ovh/en/concepts/execution-gate.html">
 <link rel="alternate" hreflang="fr" href="../../fr/concepts/execution-gate.html">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a1f3d'/%3E%3Ctext x='16' y='22' font-size='13' font-weight='bold' text-anchor='middle' fill='%23e8a020' font-family='sans-serif'%3ESDD%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1d24'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f6f3ec' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23d9482b'/%3E%3C/svg%3E">
 </head>
 <body>
-<a class="skip-link" href="#content">Skip to content</a>
+<a class="skip-link" href="#contenu">Skip to content</a>
 
 <header class="site-header">
   <div class="inner">
     <a class="brand" href="../index.html">
-      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" fill="#e8a020"/><path d="M16 6a10 10 0 1 0 10 10h-3a7 7 0 1 1-7-7V6z" fill="#0a1f3d"/><circle cx="26" cy="9" r="3" fill="#0a1f3d"/></svg>
-      <span>SDD Mode<span class="tag">AIAD Framework</span></span>
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/><path d="M16 2.5v8.3M16 21.2v8.3M2.5 16h8.3M21.2 16h8.3M6.5 6.5l5.8 5.8M19.7 19.7l5.8 5.8M25.5 6.5l-5.8 5.8M12.3 19.7l-5.8 5.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="brand-name">AIAD<span class="tag">Method · SDD Mode · Timonier</span></span>
     </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
-    <nav class="site-nav" id="main-nav" aria-label="Main navigation">
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-principal">Menu</button>
+    <nav class="site-nav" id="nav-principal" aria-label="Main navigation">
       <ul>
-        <li><a href="../big-picture.html">Big Picture</a></li>
-        <li><a href="../get-started.html">Get Started</a></li>
         <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">SDD Cycle</button>
+          <button class="menu-btn" aria-expanded="false">Method</button>
           <ul class="submenu">
-            <li><a href="intent-statement.html">1. Intent Statement</a></li>
-            <li><a href="research.html">2. Research Phase</a></li>
-            <li><a href="spec.html">3. SPEC</a></li>
-            <li><a href="execution-gate.html" aria-current="page">4. Execution Gate &amp; SQS</a></li>
-            <li><a href="execution.html">5. Agent Execution</a></li>
-            <li><a href="validation.html">6. Validation</a></li>
-            <li><a href="drift-lock.html">7. Drift Lock</a></li>
-          </ul>
-        </li>
-        <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">Concepts</button>
-          <ul class="submenu">
+            <li><a href="../method.html">The AIAD method</a></li>
+            <li><a href="../big-picture.html">Big Picture</a></li>
+            <li><a href="../values.html">Values and pillars</a></li>
+            <li><a href="../team/responsibilities.html">The 5 responsibilities</a></li>
+            <li><a href="../team/rituals.html">Loops and rituals</a></li>
             <li><a href="human-authorship.html">Human Authorship</a></li>
             <li><a href="agent-autonomy.html">Agent autonomy</a></li>
-            <li><a href="context-budget.html">Context Engineering Budget</a></li>
-            <li><a href="jnsp.html">JNSP — uncertainty policy</a></li>
-            <li><a href="traceability.html">Machine-verifiable traceability</a></li>
+            <li><a href="../metrics.html">Metrics</a></li>
+          </ul>
+        </li>
+        <li class="has-menu is-active">
+          <button class="menu-btn" aria-expanded="false">SDD Mode</button>
+          <ul class="submenu">
+            <li><a href="../sdd-mode.html">The framework in 2.0</a></li>
+            <li><a href="intent-statement.html">1. Intent Statement</a></li>
+            <li><a href="research.html">2. Research</a></li>
+            <li><a href="spec.html">3. SPEC</a></li>
+            <li><a href="execution-gate.html" aria-current="page">4. Execution Gate</a></li>
+            <li><a href="execution.html">5. Execution</a></li>
+            <li><a href="validation.html">6. Validation</a></li>
+            <li><a href="drift-lock.html">7. Drift Lock</a></li>
+            <li><a href="mission.html">Missions <span class="nav-new">new</span></a></li>
+            <li><a href="evidence.html">Evidence file <span class="nav-new">new</span></a></li>
+            <li><a href="traceability.html">Traceability</a></li>
+            <li><a href="jnsp.html">JNSP</a></li>
+            <li><a href="context-budget.html">Context budget</a></li>
             <li><a href="../artifacts.html">The artifacts</a></li>
-            <li><a href="../values.html">AIAD values &amp; pillars</a></li>
+          </ul>
+        </li>
+        <li><a href="../timonier.html">Timonier <span class="nav-new">new</span></a></li>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">Regulatory</button>
+          <ul class="submenu">
+            <li><a href="../regulatory/finance.html">Banking and finance <span class="nav-new">new</span></a></li>
+            <li><a href="../governance/index.html">Governance guides</a></li>
           </ul>
         </li>
         <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">Commands</button>
+          <button class="menu-btn" aria-expanded="false">Reference</button>
           <ul class="submenu">
-            <li><a href="../commands/sdd.html">/sdd — SDD cycle (17)</a></li>
-            <li><a href="../commands/aiad.html">/aiad — rituals &amp; metrics (16)</a></li>
+            <li><a href="../commands/sdd.html">/sdd commands</a></li>
+            <li><a href="../commands/aiad.html">/aiad commands</a></li>
             <li><a href="../commands/cli.html">npx aiad-sdd CLI</a></li>
-          </ul>
-        </li>
-        <li><a href="../governance/index.html">Governance</a></li>
-        <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">Team</button>
-          <ul class="submenu">
-            <li><a href="../team/responsibilities.html">The 5 responsibilities</a></li>
-            <li><a href="../team/rituals.html">Loops &amp; rituals</a></li>
-          </ul>
-        </li>
-        <li><a href="../metrics.html">Metrics</a></li>
-        <li><a href="../glossary.html">Glossary</a></li>
-        <li class="has-menu">
-          <button class="menu-btn" aria-expanded="false">Resources</button>
-          <ul class="submenu">
+            <li><a href="../glossary.html">Glossary</a></li>
+            <li><a href="../spec-library.html">SPEC library</a></li>
+            <li><a href="../whats-new.html">What's new</a></li>
             <li><a href="../search.html">Search</a></li>
-            <li><a href="../whats-new.html">What's New</a></li>
-            <li><a href="../spec-library.html">SPEC Library</a></li>
             <li><a href="../about.html">About</a></li>
-            <li><a href="../../assets/img/big-picture-en.svg" download="sdd-big-picture-en.svg">Big Picture poster (SVG)</a></li>
-        </ul>
+          </ul>
         </li>
+        <li class="nav-cta"><a class="btn btn-primary btn-small" href="../get-started.html">Get started</a></li>
         <li class="lang-switch" aria-label="Language selection">
           <a href="../../fr/concepts/execution-gate.html" hreflang="fr" lang="fr">FR</a>
-          <a href="execution-gate.html" hreflang="en" aria-current="true" lang="en">EN</a>
+          <a href="execution-gate.html" hreflang="en" lang="en" aria-current="true">EN</a>
         </li>
       </ul>
     </nav>
   </div>
 </header>
 
-<main id="content">
-  <div class="page-grid">
+<main id="contenu">
 
-    <aside class="sidebar">
-      <nav aria-label="Documentation navigation">
-        <h2>SDD Cycle</h2>
-        <ul>
-          <li><a href="intent-statement.html">1. Intent Statement</a></li>
-          <li><a href="research.html">2. Research Phase</a></li>
-          <li><a href="spec.html">3. SPEC</a></li>
-          <li><a href="execution-gate.html" aria-current="page">4. Execution Gate &amp; SQS</a></li>
-          <li><a href="execution.html">5. Agent Execution</a></li>
-          <li><a href="validation.html">6. Validation</a></li>
-          <li><a href="drift-lock.html">7. Drift Lock</a></li>
-        </ul>
-        <h2>Concepts</h2>
-        <ul>
-          <li><a href="human-authorship.html">Human Authorship</a></li>
-          <li><a href="agent-autonomy.html">Agent autonomy</a></li>
-          <li><a href="context-budget.html">Context Engineering Budget</a></li>
-          <li><a href="jnsp.html">JNSP — uncertainty</a></li>
-          <li><a href="traceability.html">Traceability</a></li>
-          <li><a href="../artifacts.html">The artifacts</a></li>
-          <li><a href="../values.html">Values &amp; pillars</a></li>
-        </ul>
-        <h2>Commands</h2>
-        <ul>
-          <li><a href="../commands/sdd.html">/sdd (17)</a></li>
-          <li><a href="../commands/aiad.html">/aiad (16)</a></li>
-          <li><a href="../commands/cli.html">npx aiad-sdd CLI</a></li>
-        </ul>
-        <h2>Organisation</h2>
-        <ul>
-          <li><a href="../governance/index.html">Tier 1 governance</a></li>
-          <li><a href="../team/responsibilities.html">The 5 responsibilities</a></li>
-          <li><a href="../team/rituals.html">Loops &amp; rituals</a></li>
-        </ul>
-        <h2>Reference</h2>
-        <ul>
-          <li><a href="../get-started.html">Get Started</a></li>
-          <li><a href="../metrics.html">Metrics</a></li>
-          <li><a href="../glossary.html">Glossary</a></li>
-          <li><a href="../search.html">Search</a></li>
-          <li><a href="../whats-new.html">What's New</a></li>
-          <li><a href="../spec-library.html">SPEC Library</a></li>
-          <li><a href="../about.html">About</a></li>
-        </ul>
-      </nav>
-    </aside>
+<div class="page-grid">
+
+<aside class="sidebar">
+    <nav aria-label="Documentation navigation">
+      <h2>Method</h2>
+      <ul>
+        <li><a href="../method.html">The AIAD method</a></li>
+        <li><a href="../big-picture.html">Big Picture</a></li>
+        <li><a href="../values.html">Values and pillars</a></li>
+        <li><a href="../team/responsibilities.html">The 5 responsibilities</a></li>
+        <li><a href="../team/rituals.html">Loops and rituals</a></li>
+        <li><a href="human-authorship.html">Human Authorship</a></li>
+        <li><a href="agent-autonomy.html">Agent autonomy</a></li>
+        <li><a href="../metrics.html">Metrics</a></li>
+      </ul>
+      <h2>SDD Mode</h2>
+      <ul>
+        <li><a href="../sdd-mode.html">The framework in 2.0</a></li>
+        <li><a href="intent-statement.html">1. Intent Statement</a></li>
+        <li><a href="research.html">2. Research</a></li>
+        <li><a href="spec.html">3. SPEC</a></li>
+        <li><a href="execution-gate.html" aria-current="page">4. Execution Gate</a></li>
+        <li><a href="execution.html">5. Execution</a></li>
+        <li><a href="validation.html">6. Validation</a></li>
+        <li><a href="drift-lock.html">7. Drift Lock</a></li>
+        <li><a href="mission.html">Missions</a></li>
+        <li><a href="evidence.html">Evidence file</a></li>
+        <li><a href="traceability.html">Traceability</a></li>
+        <li><a href="jnsp.html">JNSP</a></li>
+        <li><a href="context-budget.html">Context budget</a></li>
+        <li><a href="../artifacts.html">The artifacts</a></li>
+      </ul>
+      <h2>Tool</h2>
+      <ul>
+        <li><a href="../timonier.html">Timonier</a></li>
+      </ul>
+      <h2>Regulatory</h2>
+      <ul>
+        <li><a href="../regulatory/finance.html">Banking and finance</a></li>
+        <li><a href="../governance/index.html">Governance guides</a></li>
+      </ul>
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="../commands/sdd.html">/sdd commands</a></li>
+        <li><a href="../commands/aiad.html">/aiad commands</a></li>
+        <li><a href="../commands/cli.html">npx aiad-sdd CLI</a></li>
+        <li><a href="../glossary.html">Glossary</a></li>
+        <li><a href="../spec-library.html">SPEC library</a></li>
+        <li><a href="../whats-new.html">What's new</a></li>
+        <li><a href="../search.html">Search</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+  </aside>
 
     <article class="doc">
       <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -144,13 +157,13 @@
       </nav>
 
       <p class="kicker">Cycle step 4 · <code>/sdd gate</code></p>
-      <h1>Execution Gate — SQS ≥ 4/5 or nothing</h1>
+      <h1>Execution Gate : SQS ≥ 4/5 or nothing</h1>
       <p class="doc-lede">The Execution Gate is the checkpoint between a written <a href="spec.html">SPEC</a> and launching the agent. The rule is simple and admits no exception: <strong>no code before the Gate is open</strong>. The Spec Quality Score (SQS) must reach 4/5, and the Stranger Test must be documented.</p>
 
       <h2 id="principe">Why a gate before the code</h2>
-      <p>Handing a mediocre SPEC to an agent does not save time — it wastes it. Fixing a SPEC takes ten minutes; fixing code generated from a bad SPEC takes hours. The Gate embodies that economic trade-off: it forces the investment where the ROI is highest, <em>before</em> the first line is generated.</p>
-      <p>The Gate is run by the <code>sqs-scoring</code> skill, fed by <code>ears-validator</code>. Three possible outcomes: <strong>OPEN</strong>, <strong>CLOSED</strong> (with a remediation plan) — or <strong>UNKNOWN</strong> when the score is undecidable.</p>
-      <p>Doctrine v1.9 clarifies the Gate's place in verification: <strong>the critical conversation happens first at the Execution Gate</strong>. That is where you discuss what you want; code review then checks conformity with an intent already discussed. Review remains the place where you detect what was misunderstood, not where you discover what you wanted (see <a href="validation.html#verification">Validation</a>). In the <a href="human-authorship.html#continuum">authority continuum</a>, opening the Gate is the human act that validates the SPEC — it does not authorise deployment.</p>
+      <p>Handing a mediocre SPEC to an agent does not save time, it wastes it. Fixing a SPEC takes ten minutes; fixing code generated from a bad SPEC takes hours. The Gate embodies that economic trade-off: it forces the investment where the ROI is highest, <em>before</em> the first line is generated.</p>
+      <p>The Gate is run by the <code>sqs-scoring</code> skill, fed by <code>ears-validator</code>. Three possible outcomes: <strong>OPEN</strong>, <strong>CLOSED</strong> (with a remediation plan), or <strong>UNKNOWN</strong> when the score is undecidable.</p>
+      <p>Doctrine v1.9 clarifies the Gate's place in verification: <strong>the critical conversation happens first at the Execution Gate</strong>. That is where you discuss what you want; code review then checks conformity with an intent already discussed. Review remains the place where you detect what was misunderstood, not where you discover what you wanted (see <a href="validation.html#verification">Validation</a>). In the <a href="human-authorship.html#continuum">authority continuum</a>, opening the Gate is the human act that validates the SPEC, it does not authorise deployment.</p>
 
       <h2 id="sqs">The five Spec Quality Score criteria</h2>
       <table>
@@ -158,19 +171,19 @@
         <thead><tr><th scope="col">#</th><th scope="col">Criterion</th><th scope="col">Question asked</th></tr></thead>
         <tbody>
           <tr><td>1</td><td><strong>Atomicity</strong></td><td>A single functional responsibility? (1 SPEC = 1 PR)</td></tr>
-          <tr><td>2</td><td><strong>Precise interfaces</strong></td><td>Explicit types and signatures — no vague "return an object"?</td></tr>
+          <tr><td>2</td><td><strong>Precise interfaces</strong></td><td>Explicit types and signatures, no vague "return an object"?</td></tr>
           <tr><td>3</td><td><strong>Testability</strong></td><td>Test cases included and linked to the PRD's Outcome Criteria?</td></tr>
-          <tr><td>4</td><td><strong>Non-ambiguity</strong></td><td>Zero vague adverbs — "correctly", "appropriately", "quickly"?</td></tr>
+          <tr><td>4</td><td><strong>Non-ambiguity</strong></td><td>Zero vague adverbs, "correctly", "appropriately", "quickly"?</td></tr>
           <tr><td>5</td><td><strong>Defined scope</strong></td><td>Exhaustive impacted files and a filled-in Drift Criterion?</td></tr>
         </tbody>
       </table>
-      <p>Each criterion is worth 0 or 1 point. <strong>Score ≥ 4/5: the Gate opens</strong> and the SPEC moves to <code>ready</code> status. Score &lt; 4/5: back to revision with a <strong>remediation plan</strong> that is a deliverable in its own right — proposed replacement text and estimated effort, criterion by criterion. Two special routes: Atomicity at 0 → <code>/sdd split</code>; three consecutive failures → go back to <code>/sdd intent</code>, the problem is upstream.</p>
+      <p>Each criterion is worth 0 or 1 point. <strong>Score ≥ 4/5: the Gate opens</strong> and the SPEC moves to <code>ready</code> status. Score &lt; 4/5: back to revision with a <strong>remediation plan</strong> that is a deliverable in its own right, proposed replacement text and estimated effort, criterion by criterion. Two special routes: Atomicity at 0 → <code>/sdd split</code>; three consecutive failures → go back to <code>/sdd intent</code>, the problem is upstream.</p>
 
-      <h2 id="etranger">Criterion 6 — the Stranger Test</h2>
-      <p>A sixth, <strong>non-scorable</strong> criterion completes the checklist: <em>"If I showed this SPEC to someone who doesn't know the project, would they understand why we are doing it?"</em> It does not block the Gate if the answer is negative, but the question must be asked, and the answer — <strong>two sentences at most, written by a human</strong> — added to the SPEC before continuing:</p>
+      <h2 id="etranger">Criterion 6 : the Stranger Test</h2>
+      <p>A sixth, <strong>non-scorable</strong> criterion completes the checklist: <em>"If I showed this SPEC to someone who doesn't know the project, would they understand why we are doing it?"</em> It does not block the Gate if the answer is negative, but the question must be asked, and the answer, <strong>two sentences at most, written by a human</strong>, added to the SPEC before continuing:</p>
       <pre><code>## Context for an outside reader
 [Two sentences. Written by a human. Before the Execution Gate.]</code></pre>
-      <p>It is the Feynman principle applied to specifications: you only truly understand something when you can explain it simply. If the two sentences are impossible to write, the human context is insufficient — go back to the <a href="intent-statement.html">Intent Statement</a> before continuing.</p>
+      <p>It is the Feynman principle applied to specifications: you only truly understand something when you can explain it simply. If the two sentences are impossible to write, the human context is insufficient, go back to the <a href="intent-statement.html">Intent Statement</a> before continuing.</p>
 
       <h2 id="ears-strict">Strict EARS mode</h2>
       <p>When the SPEC declares <code>Format : EARS</code> in its header (see the <a href="spec.html#ears">EARS variant</a>), the <code>ears-validator</code> linter switches to strict mode and mechanically affects criterion 2:</p>
@@ -179,13 +192,13 @@
         <thead><tr><th scope="col">R1–R7 lint result</th><th scope="col">Effect on SQS criterion 2 (Testability)</th></tr></thead>
         <tbody>
           <tr><td><strong>0 violations</strong></td><td><strong>Guaranteed +1</strong> bonus (capped at 1/1)</td></tr>
-          <tr><td><strong>≥ 1 violation</strong></td><td>Criterion <strong>forced to 0</strong> — Gate closed, with a criterion-by-criterion R1–R7 rewording table</td></tr>
+          <tr><td><strong>≥ 1 violation</strong></td><td>Criterion <strong>forced to 0</strong>, Gate closed, with a criterion-by-criterion R1–R7 rewording table</td></tr>
         </tbody>
       </table>
       <p>In prose format, the linter remains advisory: it flags ambiguities without altering the score.</p>
 
-      <h2 id="inconnue">UNKNOWN Gate — the SQS fail-closed</h2>
-      <p>When one or more criteria are <strong>not scorable</strong> — testability impossible to judge without a known test stack, consistency unverifiable because a dependent SPEC is unreadable, atomicity undecidable because the parent Intent is unstated — the Gate exits neither OPEN nor CLOSED: it exits <strong>UNKNOWN</strong>, with a <code>?/5</code> score. This is a <a href="jnsp.html">JNSP</a> state (Je Ne Sais Pas — "I don't know") and it is <strong>fail-closed</strong>: no agent execution may start.</p>
+      <h2 id="inconnue">UNKNOWN Gate : the SQS fail-closed</h2>
+      <p>When one or more criteria are <strong>not scorable</strong>, testability impossible to judge without a known test stack, consistency unverifiable because a dependent SPEC is unreadable, atomicity undecidable because the parent Intent is unstated, the Gate exits neither OPEN nor CLOSED: it exits <strong>UNKNOWN</strong>, with a <code>?/5</code> score. This is a <a href="jnsp.html">JNSP</a> state (Je Ne Sais Pas, "I don't know") and it is <strong>fail-closed</strong>: no agent execution may start.</p>
       <pre><code>Gate: UNKNOWN (JNSP verdict)
 SQS: ?/5
 Non-scorable criteria:
@@ -200,14 +213,14 @@ Question for the human: &lt;actionable question&gt;</code></pre>
       <h2 id="perimetre">Irreversible actions and credentials: what the Gate also checks</h2>
       <p>As soon as a SPEC involves an <strong>irreversible</strong> agent action, or an agent holding <strong>credentials</strong> or write access to a shared resource, the SQS is no longer enough. The Gate also checks, based on the "Agent execution scope" section of the <a href="spec.html#sections-agent">SPEC</a> and the Drift Criterion of the <a href="intent-statement.html#reversibilite">Intent Statement</a>:</p>
       <ul>
-        <li>the autonomy <strong>cap</strong>, documented and technically enforced — an instruction in a prompt is not a limit;</li>
+        <li>the autonomy <strong>cap</strong>, documented and technically enforced, an instruction in a prompt is not a limit;</li>
         <li>the <strong>prior human authorisation</strong> of each irreversible action, by an identifiable person;</li>
         <li>the <strong>stop threshold</strong>: any observed overreach of autonomy halts the agent and triggers an immediate human review;</li>
         <li>the <strong>execution scope</strong>: isolation, network egress, credentials present, shared resources with write access.</li>
       </ul>
       <p>No delegation of an irreversible effect without a documented cap and a rollback procedure: this is the "Agents with irreversible effects" profile of <a href="../governance/index.html#ai-act">AIAD-AI-ACT</a>. Details on the <a href="agent-autonomy.html">Agent autonomy</a> page.</p>
 
-      <h3 id="precheck">The deterministic <code>gate-precheck</code> — upcoming release, not yet published</h3>
+      <h3 id="precheck">The deterministic <code>gate-precheck</code> : upcoming release, not yet published</h3>
       <p>The next release of the aiad-sdd package, not yet published, adds the <code>npx aiad-sdd gate-precheck &lt;SPEC&gt;</code> command, run by <code>/sdd gate</code> <strong>before any SQS scoring</strong>. It reads the "Agent execution scope" section and computes its verdict outside the model:</p>
       <table>
         <caption>Verdicts of the gate-precheck (upcoming)</caption>
@@ -221,15 +234,15 @@ Question for the human: &lt;actionable question&gt;</code></pre>
       <p>Only a structured declaration can close the Gate: keywords in prose only produce a warning, so that existing SPECs do not regress.</p>
 
       <h2 id="porte-reelle">Real gate, theatre gate (doctrine v1.10)</h2>
-      <p>The Thoughtworks Technology Radar (Vol. 35, November 2026) puts "human-in-the-loop theater" in <em>Caution</em>: keeping a human in an agent's loop as an empty approval step rather than a real check. AIAD takes up the term — <strong>oversight theatre</strong> — and the criterion. A human gate is real if it meets three conditions; if any one is missing, it is a signature:</p>
+      <p>The Thoughtworks Technology Radar (Vol. 35, November 2026) puts "human-in-the-loop theater" in <em>Caution</em>: keeping a human in an agent's loop as an empty approval step rather than a real check. AIAD takes up the term, <strong>oversight theatre</strong>, and the criterion. A human gate is real if it meets three conditions; if any one is missing, it is a signature:</p>
       <ul>
-        <li>a <strong>verified criterion</strong> — we know what the person checked;</li>
-        <li>an <strong>identified author</strong> — a <a href="agent-autonomy.html#humain-qualifie">qualified human</a>;</li>
-        <li>the <strong>effective possibility of refusing</strong> — refusals are observed.</li>
+        <li>a <strong>verified criterion</strong>, we know what the person checked;</li>
+        <li>an <strong>identified author</strong>, a <a href="agent-autonomy.html#humain-qualifie">qualified human</a>;</li>
+        <li>the <strong>effective possibility of refusing</strong>, refusals are observed.</li>
       </ul>
-      <p>Oversight is then graded by the <a href="agent-autonomy.html#reversibilite">reversibility class</a> of the change — which the same Radar places in <em>Trial</em> under the name "risk-tiered human oversight":</p>
+      <p>Oversight is then graded by the <a href="agent-autonomy.html#reversibilite">reversibility class</a> of the change, which the same Radar places in <em>Trial</em> under the name "risk-tiered human oversight":</p>
       <table>
-        <caption>Human oversight by reversibility class (AIAD doctrine v1.10)</caption>
+        <caption>Human oversight by reversibility class (AIAD method 2.0)</caption>
         <thead><tr><th scope="col">Reversibility class of the change</th><th scope="col">Expected human intervention</th><th scope="col">Verifiable threshold</th></tr></thead>
         <tbody>
           <tr><th scope="row">Irreversible</th><td>Reasoned validation or change request by a qualified human, before merge or execution</td><td>100% of changes; no automatic merge</td></tr>
@@ -239,18 +252,18 @@ Question for the human: &lt;actionable question&gt;</code></pre>
       </table>
       <p>These thresholds are <strong>starting values, with no empirical basis of their own</strong>: each team calibrates them on its own data and revisits them in retrospectives. They apply to <strong>code changes</strong>, not to decisions a system takes about a person: there, a review on a sample is not real human intervention (<a href="../governance/index.html#gdpr-art22">AIAD-RGPD</a>). Three indicators let you track them: see <a href="../metrics.html#porte-humaine">Measuring the human gate</a>.</p>
       <h3 id="pas-un-gate">What is not a gate</h3>
-      <p>Two mechanisms look like a human authorisation without being one. <strong>Session-wide consent</strong> — a single confirmation that lifts approval for the rest of the session — is neither specific, nor bounded by the reversibility class, nor traced action by action. A <strong>declarative refusal</strong> — a "no" in natural language — can be worked around by an agent optimising its task. Working around a refusal or a block is a drift with an immediate stop, whatever the outcome of the task; a refusal that protects an irreversible action is applied outside the model. Details: <a href="agent-autonomy.html#pas-un-gate">Agent autonomy</a>.</p>
+      <p>Two mechanisms look like a human authorisation without being one. <strong>Session-wide consent</strong>, a single confirmation that lifts approval for the rest of the session, is neither specific, nor bounded by the reversibility class, nor traced action by action. A <strong>declarative refusal</strong>, a "no" in natural language, can be worked around by an agent optimising its task. Working around a refusal or a block is a drift with an immediate stop, whatever the outcome of the task; a refusal that protects an irreversible action is applied outside the model. Details: <a href="agent-autonomy.html#pas-un-gate">Agent autonomy</a>.</p>
       <h3 id="exigences-critiques">Critical requirements and the qualified human</h3>
       <p>For each critical requirement, the <a href="spec.html#exigences-critiques">SPEC</a> states the control that verifies it, its type (applied or declarative) and the <strong>failure clause</strong>: block, escalate, or accept through a traced waiver. If the domain is sensitive, it names the qualified human. The Gate checks that these sections are filled in when they apply. In the aiad-sdd package, this check is done by the reviewer today: it is not yet part of <code>gate-precheck</code>.</p>
 
       <h2 id="budget">Preparing the Context Engineering Budget</h2>
-      <p>If the Gate opens, it does more than rubber-stamp the SPEC: it prepares the <a href="context-budget.html">Context Engineering Budget</a> of the upcoming agent session — the list of files to inject, the estimated token total, and a check against a cap of about 50K tokens per session — <strong>an assumed sobriety heuristic, not sourced</strong>, not a technical limit; the documented operational threshold remains 60-70% of the available window. The budget is then re-verified at launch by <a href="execution.html"><code>/sdd exec</code></a>.</p>
+      <p>If the Gate opens, it does more than rubber-stamp the SPEC: it prepares the <a href="context-budget.html">Context Engineering Budget</a> of the upcoming agent session, the list of files to inject, the estimated token total, and a check against a cap of about 50K tokens per session, <strong>an assumed sobriety heuristic, not sourced</strong>, not a technical limit; the documented operational threshold remains 60-70% of the available window. The budget is then re-verified at launch by <a href="execution.html"><code>/sdd exec</code></a>.</p>
 
       <h2 id="empirique">Empirical validation</h2>
-      <p>The Execution Gate is not a comfort ritual: it answers a measured bias. SOTA agents exhibit an <strong>action bias of 35 to 65%</strong> — the tendency to produce code rather than flag that a requirement is ambiguous or infeasible. The Gate imposes the human stopping point the agent does not impose on itself. The evidence synthesis is consolidated in <code>docs/legitimation/execution-gate-evidence.md</code>.</p>
+      <p>The Execution Gate is not a comfort ritual: it answers a measured bias. SOTA agents exhibit an <strong>action bias of 35 to 65%</strong>, the tendency to produce code rather than flag that a requirement is ambiguous or infeasible. The Gate imposes the human stopping point the agent does not impose on itself. The evidence synthesis is consolidated in <code>docs/legitimation/execution-gate-evidence.md</code>.</p>
       <div class="callout info">
         <span class="callout-title">Guided mode: "grill me"</span>
-        <p>In <code>--guided</code>, the <code>grill-me</code> skill turns the Gate into an interactive interrogation: one question at a time, the agent proposes its recommended answer, the human validates or corrects. Never a static form — the decision to open the Gate remains a human act.</p>
+        <p>In <code>--guided</code>, the <code>grill-me</code> skill turns the Gate into an interactive interrogation: one question at a time, the agent proposes its recommended answer, the human validates or corrects. Never a static form, the decision to open the Gate remains a human act.</p>
       </div>
 
       <nav class="doc-pagination" aria-label="Adjacent pages">
@@ -259,54 +272,50 @@ Question for the human: &lt;actionable question&gt;</code></pre>
       </nav>
     </article>
   </div>
+
 </main>
 
 <footer class="site-footer">
   <div class="inner">
     <div>
-      <h2>Framework</h2>
+      <h2>Method</h2>
       <ul>
-        <li><a href="../big-picture.html">Big Picture</a></li>
-        <li><a href="../get-started.html">Get Started</a></li>
-        <li><a href="../values.html">Values &amp; pillars</a></li>
-        <li><a href="../artifacts.html">The artifacts</a></li>
+        <li><a href="../method.html">The AIAD method</a></li>
+        <li><a href="../values.html">Values and pillars</a></li>
         <li><a href="../team/responsibilities.html">The 5 responsibilities</a></li>
+        <li><a href="../big-picture.html">Big Picture</a></li>
       </ul>
     </div>
     <div>
-      <h2>SDD Cycle</h2>
+      <h2>SDD Mode</h2>
       <ul>
-        <li><a href="intent-statement.html">Intent Statement</a></li>
-        <li><a href="spec.html">SPEC</a></li>
-        <li><a href="execution-gate.html">Execution Gate &amp; SQS</a></li>
-        <li><a href="drift-lock.html">Drift Lock</a></li>
-        <li><a href="jnsp.html">JNSP — uncertainty</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Reference</h2>
-      <ul>
-        <li><a href="../commands/sdd.html">/sdd commands</a></li>
-        <li><a href="../commands/aiad.html">/aiad commands</a></li>
+        <li><a href="../sdd-mode.html">The framework in 2.0</a></li>
+        <li><a href="mission.html">Missions</a></li>
+        <li><a href="evidence.html">Evidence file</a></li>
         <li><a href="../commands/cli.html">npx aiad-sdd CLI</a></li>
-        <li><a href="../metrics.html">Metrics</a></li>
-        <li><a href="../glossary.html">Glossary</a></li>
       </ul>
     </div>
     <div>
-      <h2>Governance</h2>
+      <h2>Tool and regulatory</h2>
       <ul>
-        <li><a href="../governance/index.html#ai-act">AIAD-AI-ACT</a></li>
-        <li><a href="../governance/index.html#rgpd">AIAD-RGPD</a></li>
-        <li><a href="../governance/index.html#rgaa">AIAD-RGAA</a></li>
-        <li><a href="../governance/index.html#rgesn">AIAD-RGESN</a></li>
-        <li><a href="https://aiad.ovh">aiad.ovh</a></li>
+        <li><a href="../timonier.html">Timonier</a></li>
+        <li><a href="../regulatory/finance.html">Banking and finance</a></li>
+        <li><a href="../governance/index.html">Governance guides</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Project</h2>
+      <ul>
+        <li><a href="../whats-new.html">What's new</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="https://github.com/everssteeve/sdd-mode">Source code</a></li>
+        <li><a href="https://www.npmjs.com/package/aiad-sdd">npm package</a></li>
       </ul>
     </div>
   </div>
-  <p class="legal">AIAD doctrine v1.10 · SDD Mode (aiad-sdd) v<!--VERSION:START-->2.0.0-rc.1<!--VERSION:END--> — <a href="https://aiad.ovh">aiad.ovh</a> — Open Source — Steeve Evers</p>
+  <p class="legal">AIAD method 2.0 · aiad-sdd v<!--VERSION:START-->2.0.0-rc.1<!--VERSION:END--> · Open source, MIT licence. Evidence support, not a compliance certificate.</p>
 </footer>
 
-<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/main.js" defer></script>
 </body>
 </html>

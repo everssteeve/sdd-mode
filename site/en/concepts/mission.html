@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missions: the execution contract for an ambitious Intent | SDD Mode</title>
+<meta name="description" content="A mission breaks an Intent too ambitious for one SPEC into lots, orders them in waves, and sets a budget, stop criteria and human checkpoints. Its state is derived from Gates and evidence, never declared. aiad-sdd mission commands, roles, limits.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Missions: the execution contract for an ambitious Intent | SDD Mode">
+<meta property="og:description" content="A mission breaks an Intent too ambitious for one SPEC into lots, orders them in waves, and sets a budget, stop criteria and human checkpoints. Its state is derived from Gates and evidence, never declared. aiad-sdd mission commands, roles, limits.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.aiad.ovh/en/concepts/mission.html">
+<link rel="canonical" href="https://www.aiad.ovh/en/concepts/mission.html">
+<link rel="alternate" hreflang="fr" href="../../fr/concepts/mission.html">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1d24'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f6f3ec' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23d9482b'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Skip to content</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/><path d="M16 2.5v8.3M16 21.2v8.3M2.5 16h8.3M21.2 16h8.3M6.5 6.5l5.8 5.8M19.7 19.7l5.8 5.8M25.5 6.5l-5.8 5.8M12.3 19.7l-5.8 5.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="brand-name">AIAD<span class="tag">Method · SDD Mode · Timonier</span></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-principal">Menu</button>
+    <nav class="site-nav" id="nav-principal" aria-label="Main navigation">
+      <ul>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">Method</button>
+          <ul class="submenu">
+            <li><a href="../method.html">The AIAD method</a></li>
+            <li><a href="../big-picture.html">Big Picture</a></li>
+            <li><a href="../values.html">Values and pillars</a></li>
+            <li><a href="../team/responsibilities.html">The 5 responsibilities</a></li>
+            <li><a href="../team/rituals.html">Loops and rituals</a></li>
+            <li><a href="human-authorship.html">Human Authorship</a></li>
+            <li><a href="agent-autonomy.html">Agent autonomy</a></li>
+            <li><a href="../metrics.html">Metrics</a></li>
+          </ul>
+        </li>
+        <li class="has-menu is-active">
+          <button class="menu-btn" aria-expanded="false">SDD Mode</button>
+          <ul class="submenu">
+            <li><a href="../sdd-mode.html">The framework in 2.0</a></li>
+            <li><a href="intent-statement.html">1. Intent Statement</a></li>
+            <li><a href="research.html">2. Research</a></li>
+            <li><a href="spec.html">3. SPEC</a></li>
+            <li><a href="execution-gate.html">4. Execution Gate</a></li>
+            <li><a href="execution.html">5. Execution</a></li>
+            <li><a href="validation.html">6. Validation</a></li>
+            <li><a href="drift-lock.html">7. Drift Lock</a></li>
+            <li><a href="mission.html" aria-current="page">Missions <span class="nav-new">new</span></a></li>
+            <li><a href="evidence.html">Evidence file <span class="nav-new">new</span></a></li>
+            <li><a href="traceability.html">Traceability</a></li>
+            <li><a href="jnsp.html">JNSP</a></li>
+            <li><a href="context-budget.html">Context budget</a></li>
+            <li><a href="../artifacts.html">The artifacts</a></li>
+          </ul>
+        </li>
+        <li><a href="../timonier.html">Timonier <span class="nav-new">new</span></a></li>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">Regulatory</button>
+          <ul class="submenu">
+            <li><a href="../regulatory/finance.html">Banking and finance <span class="nav-new">new</span></a></li>
+            <li><a href="../governance/index.html">Governance guides</a></li>
+          </ul>
+        </li>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">Reference</button>
+          <ul class="submenu">
+            <li><a href="../commands/sdd.html">/sdd commands</a></li>
+            <li><a href="../commands/aiad.html">/aiad commands</a></li>
+            <li><a href="../commands/cli.html">npx aiad-sdd CLI</a></li>
+            <li><a href="../glossary.html">Glossary</a></li>
+            <li><a href="../spec-library.html">SPEC library</a></li>
+            <li><a href="../whats-new.html">What's new</a></li>
+            <li><a href="../search.html">Search</a></li>
+            <li><a href="../about.html">About</a></li>
+          </ul>
+        </li>
+        <li class="nav-cta"><a class="btn btn-primary btn-small" href="../get-started.html">Get started</a></li>
+        <li class="lang-switch" aria-label="Language selection">
+          <a href="../../fr/concepts/mission.html" hreflang="fr" lang="fr">FR</a>
+          <a href="mission.html" hreflang="en" lang="en" aria-current="true">EN</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+<div class="page-grid">
+
+<aside class="sidebar">
+    <nav aria-label="Documentation navigation">
+      <h2>Method</h2>
+      <ul>
+        <li><a href="../method.html">The AIAD method</a></li>
+        <li><a href="../big-picture.html">Big Picture</a></li>
+        <li><a href="../values.html">Values and pillars</a></li>
+        <li><a href="../team/responsibilities.html">The 5 responsibilities</a></li>
+        <li><a href="../team/rituals.html">Loops and rituals</a></li>
+        <li><a href="human-authorship.html">Human Authorship</a></li>
+        <li><a href="agent-autonomy.html">Agent autonomy</a></li>
+        <li><a href="../metrics.html">Metrics</a></li>
+      </ul>
+      <h2>SDD Mode</h2>
+      <ul>
+        <li><a href="../sdd-mode.html">The framework in 2.0</a></li>
+        <li><a href="intent-statement.html">1. Intent Statement</a></li>
+        <li><a href="research.html">2. Research</a></li>
+        <li><a href="spec.html">3. SPEC</a></li>
+        <li><a href="execution-gate.html">4. Execution Gate</a></li>
+        <li><a href="execution.html">5. Execution</a></li>
+        <li><a href="validation.html">6. Validation</a></li>
+        <li><a href="drift-lock.html">7. Drift Lock</a></li>
+        <li><a href="mission.html" aria-current="page">Missions</a></li>
+        <li><a href="evidence.html">Evidence file</a></li>
+        <li><a href="traceability.html">Traceability</a></li>
+        <li><a href="jnsp.html">JNSP</a></li>
+        <li><a href="context-budget.html">Context budget</a></li>
+        <li><a href="../artifacts.html">The artifacts</a></li>
+      </ul>
+      <h2>Tool</h2>
+      <ul>
+        <li><a href="../timonier.html">Timonier</a></li>
+      </ul>
+      <h2>Regulatory</h2>
+      <ul>
+        <li><a href="../regulatory/finance.html">Banking and finance</a></li>
+        <li><a href="../governance/index.html">Governance guides</a></li>
+      </ul>
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="../commands/sdd.html">/sdd commands</a></li>
+        <li><a href="../commands/aiad.html">/aiad commands</a></li>
+        <li><a href="../commands/cli.html">npx aiad-sdd CLI</a></li>
+        <li><a href="../glossary.html">Glossary</a></li>
+        <li><a href="../spec-library.html">SPEC library</a></li>
+        <li><a href="../whats-new.html">What's new</a></li>
+        <li><a href="../search.html">Search</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+    <article class="doc">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../sdd-mode.html">SDD Mode</a></li>
+          <li aria-current="page">Missions</li>
+        </ol>
+      </nav>
+
+      <p class="kicker">New in 2.0 · <code>aiad-sdd mission</code></p>
+      <h1>Missions: the execution contract for an ambitious Intent</h1>
+      <p class="doc-lede">An Intent more ambitious than one SPEC cannot be delivered as a single change. The mission is the bounded plan that moves it forward: lots, an order, a budget, stop rules, and the moments where a person takes back control. Its progress is never declared: it is derived from open Gates and executed evidence.</p>
+
+      <h2 id="nature">What it is, and what it is not</h2>
+      <p>A mission is not a level above the <a href="intent-statement.html">Intent</a>. The Intent remains the why, written by its author. The mission is the way of carrying it out: a contract stored in <code>.aiad/missions/&lt;MISSION-NNN-slug&gt;/</code>, with <code>mission.json</code> (contract and state) and <code>journal.md</code> (one dated line per event). JSON was chosen because an agent rewrites it less freely than Markdown.</p>
+
+      <h2 id="contract">The contract</h2>
+      <div class="table-wrapper">
+        <table>
+          <caption class="visually-hidden">The five elements of a mission contract</caption>
+          <thead><tr><th scope="col">Element</th><th scope="col">What it sets</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Lots</th><td>A lot is a <a href="spec.html">SPEC</a>, with its dependencies. Each SPEC keeps its own Gate.</td></tr>
+            <tr><th scope="row">Waves</th><td>Computed from the dependencies: wave 1 holds the lots with no dependency, and a lot follows the latest of its own. A cycle is rejected and named.</td></tr>
+            <tr><th scope="row">Budget</th><td>At least one positive dimension among <code>tokens_max</code>, <code>duree_max_h</code> and <code>cout_max_eur</code>.</td></tr>
+            <tr><th scope="row">Stop criteria</th><td>A budget ceiling reached, or <code>echecs_consecutifs_max</code> failures in a row (3 in the template).</td></tr>
+            <tr><th scope="row">Human checkpoints</th><td>Wave numbers after which the mission stops until a person crosses them.</td></tr>
+          </tbody>
+        </table>
+      </div>
+<pre class="terminal" tabindex="0" aria-label="Excerpt of a mission contract"><code>"lots": [
+  { "id": "L1", "spec": "SPEC-012-1", "titre": "API contract", "depend": [] },
+  { "id": "L4", "spec": "SPEC-012-4", "titre": "Confirmation screen", "depend": ["L1", "L2"] }
+],
+"budget": { "tokens_max": null, "duree_max_h": 40, "cout_max_eur": null },
+"arret": { "echecs_consecutifs_max": 3 },
+"points_humains": [1]</code></pre>
+      <p>The approval carries a fingerprint of the contract. Widening the budget, adding a lot or removing a checkpoint invalidates it, and the contract must be approved again. Progress, consumption and the journal are not covered by the fingerprint.</p>
+
+      <h2 id="state">State is derived, not declared</h2>
+      <p>On every call the tool recomputes the state of each lot. A lot is <code>verifie</code> (verified) if and only if the <a href="execution-gate.html">Gate</a> of its SPEC is valid and its <a href="evidence.html">execution evidence</a> is valid too. A <code>verifie</code> written by hand into <code>mission.json</code> is ignored: the lot goes back to <code>a-verifier</code> and the anomaly is reported. A lot without evidence is not done.</p>
+
+      <h2 id="roles">Who does what</h2>
+      <div class="table-wrapper">
+        <table>
+          <caption class="visually-hidden">Split of actions between the agent and the person</caption>
+          <thead><tr><th scope="col">Action</th><th scope="col">Agent</th><th scope="col">Person</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Propose the breakdown into lots</th><td>yes</td><td>reviews and corrects</td></tr>
+            <tr><th scope="row">Approve the contract (<code>approve</code>)</th><td>refused</td><td>yes</td></tr>
+            <tr><th scope="row">Open the Gate of each SPEC</th><td>refused</td><td>yes</td></tr>
+            <tr><th scope="row">Start and submit a lot</th><td>yes</td><td>yes</td></tr>
+            <tr><th scope="row">Record consumption (<code>log</code>)</th><td>yes</td><td>yes</td></tr>
+            <tr><th scope="row">Cross a human checkpoint (<code>checkpoint</code>)</th><td>refused</td><td>yes</td></tr>
+            <tr><th scope="row">Resume (<code>resume</code>) or abandon (<code>abandon</code>)</th><td>refused</td><td>yes</td></tr>
+            <tr><th scope="row">Suspend (<code>suspend</code>)</th><td>yes</td><td>yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Slowing down needs no authority: anyone can suspend. In the <code>regule</code> profile, the author of a mission cannot approve it.</p>
+
+      <h2 id="walkthrough">Step by step</h2>
+<pre class="terminal" tabindex="0" aria-label="A mission from the command line"><code>aiad-sdd mission new --title "Instant transfer" --intent INTENT-012 --by "c.martin"
+aiad-sdd mission lot remove MISSION-001 L1   # the template's example lot
+aiad-sdd mission lot add MISSION-001 L1 --spec SPEC-012-1 --title "API contract"
+aiad-sdd mission lot add MISSION-001 L4 --spec SPEC-012-4 --after L1
+aiad-sdd mission budget MISSION-001 --hours 40
+aiad-sdd mission stop-criteria MISSION-001 --failures 3
+aiad-sdd mission checkpoint-plan MISSION-001 1
+aiad-sdd mission plan MISSION-001            # computed waves, remaining errors
+
+aiad-sdd mission approve MISSION-001 --by "p.durand"   # a person
+aiad-sdd gate open SPEC-012-1 --by "p.durand" --sqs 4   # one Gate per SPEC
+aiad-sdd mission next MISSION-001                       # lots to launch
+aiad-sdd mission start MISSION-001 L1
+aiad-sdd verify SPEC-012-1
+aiad-sdd mission log MISSION-001 --hours 3 --tokens 400000
+aiad-sdd mission submit MISSION-001 L1                  # recomputes the state
+aiad-sdd mission checkpoint MISSION-001 1 --by "p.durand"
+aiad-sdd mission status MISSION-001</code></pre>
+      <p>The template created by <code>mission new</code> is deliberately invalid until the budget is set and its example lot is replaced; <code>mission plan</code> lists what is left to fix. These drafting commands are only for use before approval: you can also edit <code>mission.json</code> by hand. <code>mission next</code> proposes nothing without a valid approval. A lot is proposed when all its dependencies are verified, and <em>ready</em> only if the Gate of its SPEC is open. Several lots of the same wave can be ready together. <code>submit</code> returns PASS if Gate and evidence are valid, and FAIL otherwise with the reasons, and it increments the failure counter.</p>
+
+      <h2 id="stops">When a mission stops</h2>
+      <ul>
+        <li>a budget ceiling is reached;</li>
+        <li>the number of consecutive failures reaches the threshold: <code>resume</code> resets it, which is how this stop is lifted;</li>
+        <li>a wave listed as a human checkpoint is finished and not yet crossed: everything after it is held back;</li>
+        <li>the mission is suspended or abandoned.</li>
+      </ul>
+      <p>When every lot is verified, the mission becomes <code>terminee</code> (complete). The verdict of <code>mission status</code> is JNSP if the contract or the approval is invalid, FAIL on a stop, CONDITIONAL if a checkpoint is waiting, and PASS otherwise.</p>
+
+      <div class="callout warn">
+        <span class="callout-title">Known limits</span>
+        <ul>
+          <li>Consumption is declared by whoever calls <code>log</code>. The tool does not measure it: a budget only stops what is declared to it.</li>
+          <li>The tool launches no agent. It says which lots to launch, checks what is submitted to it, and stops. Scheduling and parallelism stay with the harness.</li>
+          <li>Refusing human-only actions relies on detecting an agent session through environment variables. That catches an honest mistake, not fraud. The enforceable check is the one you replay in continuous integration.</li>
+          <li>The fingerprint detects that a contract changed, not who changed it. The failure counter is global to the mission, not per lot.</li>
+          <li>No real multi-day mission has yet been run with this module: the thresholds (three failures, checkpoints) are starting values, not proven ones.</li>
+        </ul>
+      </div>
+
+      <nav class="doc-pagination" aria-label="Neighbouring pages">
+        <a class="prev" href="drift-lock.html"><span class="dir">← Previous</span>7. Drift Lock</a>
+        <a class="next" href="evidence.html"><span class="dir">Next →</span>Evidence file</a>
+      </nav>
+    </article>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <h2>Method</h2>
+      <ul>
+        <li><a href="../method.html">The AIAD method</a></li>
+        <li><a href="../values.html">Values and pillars</a></li>
+        <li><a href="../team/responsibilities.html">The 5 responsibilities</a></li>
+        <li><a href="../big-picture.html">Big Picture</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>SDD Mode</h2>
+      <ul>
+        <li><a href="../sdd-mode.html">The framework in 2.0</a></li>
+        <li><a href="mission.html" aria-current="page">Missions</a></li>
+        <li><a href="evidence.html">Evidence file</a></li>
+        <li><a href="../commands/cli.html">npx aiad-sdd CLI</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Tool and regulatory</h2>
+      <ul>
+        <li><a href="../timonier.html">Timonier</a></li>
+        <li><a href="../regulatory/finance.html">Banking and finance</a></li>
+        <li><a href="../governance/index.html">Governance guides</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Project</h2>
+      <ul>
+        <li><a href="../whats-new.html">What's new</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="https://github.com/everssteeve/sdd-mode">Source code</a></li>
+        <li><a href="https://www.npmjs.com/package/aiad-sdd">npm package</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="legal">AIAD method 2.0 · aiad-sdd v<!--VERSION:START-->2.0.0-rc.1<!--VERSION:END--> · Open source, MIT licence. Evidence support, not a compliance certificate.</p>
+</footer>
+
+<script src="../../assets/js/main.js" defer></script>
+</body>
+</html>

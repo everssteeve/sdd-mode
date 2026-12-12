@@ -1,0 +1,96 @@
+<!--meta
+title: Dossier de preuves : verify, evidence et signature | SDD Mode
+description: aiad-sdd verify lance les contrôles que l'équipe a déclarés dans verify.json, sans modèle, et conserve sorties, codes de retour et empreintes. evidence pack assemble le dossier d'un changement, evidence check le revérifie. Verdicts, codes de sortie, signature HMAC et ses limites.
+alt: en/concepts/evidence.html
+-->
+<div class="page-grid">
+
+{{lateral}}
+
+    <article class="doc">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <ol>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../sdd-mode.html">SDD Mode</a></li>
+          <li aria-current="page">Dossier de preuves</li>
+        </ol>
+      </nav>
+
+      <p class="kicker">Nouveau en 2.0 · <code>aiad-sdd verify</code>, <code>aiad-sdd evidence</code></p>
+      <h1>Dossier de preuves : des faits exécutés, pas un récit</h1>
+      <p class="doc-lede">« Les tests passent » était une phrase de l'agent ou la relecture d'un modèle, sans trace. En 2.0, ce sont les sorties de commandes que l'équipe a déclarées, lancées sans modèle, avec leur code de retour et une empreinte. Un auditeur peut les relire sans croire personne sur parole.</p>
+
+      <h2 id="verify-json">Déclarer ses contrôles : verify.json</h2>
+      <p>Les contrôles (tests, lint, analyse statique, dépendances, secrets) se déclarent une fois dans <code>.aiad/verify.json</code>. <code>init</code> et <code>update</code> en créent un exemple s'il manque, sans jamais écraser le vôtre : adaptez-le à votre pile.</p>
+<pre class="terminal" tabindex="0" aria-label="Gabarit de verify.json"><code>{
+  "controles": [
+    { "id": "tests", "commande": "npm test", "obligatoire": true, "delai_s": 900 },
+    { "id": "lint", "commande": "npm run lint", "obligatoire": false }
+  ]
+}</code></pre>
+      <p>L'<code>id</code> suit <code>[a-z0-9-]+</code> et est unique. <code>obligatoire</code> vaut <code>true</code> par défaut, <code>delai_s</code> 900.</p>
+      <div class="callout warn">
+        <span class="callout-title">À relire comme du code</span>
+        <p>Ces commandes passent par un shell, comme des scripts npm. Même niveau de confiance : relisez-les en revue. Un contrôle trop faible, par exemple <code>exit 0</code>, produit une preuve verte et vide.</p>
+      </div>
+
+      <h2 id="verify">Lancer : aiad-sdd verify</h2>
+<pre class="terminal" tabindex="0" aria-label="Lancement des contrôles d'une SPEC"><code>aiad-sdd verify SPEC-012-1
+aiad-sdd verify SPEC-012-1 --only tests</code></pre>
+      <p>Les contrôles tournent dans l'ordre, dans le dossier du projet. Un contrôle en échec n'interrompt pas les suivants. Chaque exécution écrit dans <code>.aiad/evidence/&lt;SPEC&gt;/&lt;horodatage&gt;/</code> un journal par contrôle et un <code>preuve.json</code>, copié vers <code>derniere.json</code>. Un journal est plafonné à 1 Mo, mais l'empreinte SHA-256 porte sur la sortie complète.</p>
+
+      <h2 id="verdicts">Verdicts et codes de sortie</h2>
+      <div class="table-wrapper">
+        <table>
+          <caption class="visually-hidden">Verdicts de verify et codes de sortie</caption>
+          <thead><tr><th scope="col">Verdict</th><th scope="col">Sortie</th><th scope="col">Cas</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">PASS</th><td><code>0</code></td><td>Tous les contrôles réussissent.</td></tr>
+            <tr><th scope="row">CONDITIONAL</th><td><code>0</code></td><td>Seuls des contrôles facultatifs échouent. La preuve reste valide, avec un avertissement.</td></tr>
+            <tr><th scope="row">FAIL</th><td><code>1</code></td><td>Un contrôle obligatoire rend un code non nul ou dépasse son délai.</td></tr>
+            <tr><th scope="row">JNSP</th><td><code>2</code></td><td>Rien n'a pu être vérifié : SPEC introuvable, configuration invalide, aucun contrôle déclaré, ou exécution partielle laissant un contrôle obligatoire de côté (<code>derniere.json</code> n'est alors pas remplacée).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Un PASS n'est jamais rendu quand rien n'a tourné. Une preuve est <em>périmée</em> si la SPEC a changé depuis son exécution : le statut, la note SQS et les cases cochées ne comptent pas dans l'empreinte, tout autre changement oui.</p>
+
+      <h2 id="pieces">Ce que contient .aiad/evidence/&lt;SPEC&gt;/</h2>
+      <ul>
+        <li><code>&lt;horodatage&gt;/&lt;id&gt;.log</code> : la sortie de chaque contrôle ;</li>
+        <li><code>&lt;horodatage&gt;/preuve.json</code> : SPEC et son empreinte, Intent, date, commit git, propreté de l'arbre, puis par contrôle la commande, le code, la durée, l'empreinte de la sortie, enfin le verdict et la version de l'outil ;</li>
+        <li><code>derniere.json</code> : la copie de la dernière preuve valable ;</li>
+        <li><code>dossier.json</code> : le dossier, décrit ci-dessous.</li>
+      </ul>
+
+      <h2 id="dossier">Le dossier : evidence pack et evidence check</h2>
+<pre class="terminal" tabindex="0" aria-label="Assembler puis vérifier le dossier d'un changement"><code>aiad-sdd evidence pack SPEC-012-1
+aiad-sdd evidence check SPEC-012-1</code></pre>
+      <p><code>pack</code> réunit l'Intent, la SPEC, l'enregistrement de Gate, la preuve et chaque journal, avec une empreinte SHA-256 par pièce. Le dossier est <strong>complet</strong> si l'Intent et la SPEC sont présents, la Gate valide et la preuve valide. Un dossier incomplet est écrit quand même, avec le verdict FAIL et la liste de ce qui manque en phrases, par exemple « Gate absente » ou « preuve périmée : la SPEC a changé depuis l'exécution ».</p>
+      <p><code>check</code> recalcule chaque empreinte. Pièce modifiée ou supprimée, chemin hors du projet, signature invalide : FAIL, en nommant la pièce. Dossier absent : JNSP.</p>
+
+      <h2 id="signature">La signature HMAC, et ses limites</h2>
+      <p>Si la variable <code>AIAD_AUDIT_SECRET</code> contient au moins 16 caractères, le dossier porte une signature <code>hmac-sha256</code> qui couvre tout sauf elle-même. Sans clé, <code>signature</code> vaut <code>null</code>. Un dossier signé vérifié sans clé rend JNSP, jamais PASS. Un dossier non signé vérifié avec une clé rend FAIL : la signature a peut-être été retirée.</p>
+      <div class="callout warn">
+        <span class="callout-title">Ce que la signature ne prouve pas</span>
+        <ul>
+          <li>C'est un secret partagé, pas une clé publique : elle prouve l'intégrité à qui détient la clé, et qui la détient peut re-signer. Ce n'est pas non plus une attestation SLSA ou in-toto.</li>
+          <li>Sans clé, le dossier ne résiste pas à quelqu'un qui réécrit à la fois le dossier et ses pièces.</li>
+          <li>Une preuve atteste qu'une commande a rendu tel code à tel instant, pas que les tests sont bons ni qu'ils couvrent la SPEC.</li>
+          <li>Un dossier n'est pas une preuve de conformité à un texte réglementaire : il fournit des pièces relisibles, la qualification reste une décision humaine.</li>
+        </ul>
+      </div>
+
+      <h2 id="ci">En intégration continue</h2>
+      <p>Les trois commandes rendent 0, 1 ou 2 : une étape de pipeline s'arrête sur FAIL, et un JNSP (code 2) se distingue d'une erreur. Le contrôle opposable est celui que vous rejouez hors du poste de travail.</p>
+<pre class="terminal" tabindex="0" aria-label="Contrôles à rejouer en intégration continue"><code>aiad-sdd gate status SPEC-012-1 --git   # auteur, message et signature du commit
+aiad-sdd verify SPEC-012-1
+aiad-sdd evidence pack SPEC-012-1
+aiad-sdd evidence check SPEC-012-1</code></pre>
+      <p>Fixez la version de l'outil dans le pipeline, par exemple celle de votre dépendance de développement, plutôt que <code>@latest</code>.</p>
+
+      <nav class="doc-pagination" aria-label="Pages voisines">
+        <a class="prev" href="mission.html"><span class="dir">← Précédent</span>Missions</a>
+        <a class="next" href="human-authorship.html"><span class="dir">Suivant →</span>Human Authorship</a>
+      </nav>
+    </article>
+  </div>

@@ -1,0 +1,116 @@
+<!--meta
+title: SDD Mode 2.0 : le framework qui trace l'intention jusqu'à la preuve | AIAD
+description: SDD Mode est le framework de développement de la méthode AIAD. Des fichiers dans votre dépôt et une ligne de commande sans dépendance, aiad-sdd. La 2.0 ajoute la Gate enregistrée par une personne, les preuves exécutées, les missions, un serveur MCP et le support de Kilo Code et OpenCode.
+alt: en/sdd-mode.html
+-->
+<header class="page-tete">
+  <p class="kicker">Le framework de développement</p>
+  <h1>SDD Mode 2.0</h1>
+  <p class="lede">Spec Driven Development : on écrit ce qu'on veut avant de l'obtenir. SDD Mode installe cette discipline dans votre dépôt, sous forme de fichiers lisibles et d'une ligne de commande. Il ne remplace pas votre agent de code, il l'encadre.</p>
+</header>
+
+<section class="section" aria-labelledby="s-install">
+  <div class="split">
+    <div>
+      <p class="kicker">Installation</p>
+      <h2 id="s-install">Une commande, aucun service</h2>
+      <p>Le paquet <code>aiad-sdd</code> n'a aucune dépendance et n'appelle aucun serveur. Il demande Node 22 ou plus récent. Tout ce qu'il crée vit dans le dossier <code>.aiad/</code> de votre dépôt et se relit sans lui.</p>
+      <p>Il fournit les règles à l'agent que vous utilisez : Claude Code, Cursor, Codex, Copilot, Gemini, Kiro, et depuis la 2.0 Kilo Code et OpenCode.</p>
+      <p><a href="demarrer.html">Le guide de démarrage</a></p>
+    </div>
+    <div>
+<pre class="terminal" tabindex="0" aria-label="Installation de SDD Mode"><code><span class="inv">$</span> npx aiad-sdd init
+<span class="dim"># crée .aiad/ et les commandes de votre agent</span>
+
+<span class="inv">$</span> npx aiad-sdd doctor
+<span class="dim"># vérifie l'installation</span>
+
+<span class="inv">$</span> npx aiad-sdd emit-rules --runtime all
+<span class="dim"># émet les règles pour chaque agent pris en charge</span></code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" aria-labelledby="s-nouveau">
+  <div class="inner">
+    <p class="kicker">Ce que la 2.0 apporte</p>
+    <h2 id="s-nouveau">Cinq capacités nouvelles</h2>
+    <div class="table-wrapper">
+      <table class="registre">
+        <caption>Capacités nouvelles de la 2.0, avec leur commande</caption>
+        <thead><tr><th scope="col">Capacité</th><th scope="col">Commande</th><th scope="col">Ce qu'elle change</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Gate enregistrée</th><td class="ref">aiad-sdd gate</td><td>L'ouverture d'une Gate devient un fichier : nom, date, note de qualité, empreinte de la SPEC. La commande est refusée à une session d'agent.</td></tr>
+          <tr><th scope="row">Preuves exécutées</th><td class="ref">aiad-sdd verify</td><td>Vos contrôles (lint, tests, analyse) sont déclarés une fois, puis lancés sans modèle. Sorties et codes de retour sont gardés.</td></tr>
+          <tr><th scope="row"><a href="concepts/preuves.html">Dossier de preuves</a></th><td class="ref">aiad-sdd evidence</td><td>Un dossier par changement réunit SPEC, Gate, preuve et journal, avec une empreinte par pièce. Il peut être signé et revérifié plus tard.</td></tr>
+          <tr><th scope="row"><a href="concepts/mission.html">Missions</a></th><td class="ref">aiad-sdd mission</td><td>Un Intent ambitieux s'exécute par vagues de lots, sous budget, avec des points humains. L'état se déduit des Gates et des preuves.</td></tr>
+          <tr><th scope="row">Serveur MCP</th><td class="ref">aiad-sdd mcp</td><td>Votre agent lit l'état du projet et lance les vérifications par un protocole standard. Aucun outil ne lui permet de décider.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>S'y ajoutent deux profils, <code>noyau</code> et <code>regule</code>, et les règles pour <a href="timonier.html">Kilo Code et OpenCode</a>.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="s-cycle">
+  <p class="kicker">Le cycle</p>
+  <h2 id="s-cycle">De l'intention au verrou</h2>
+  <p class="section-lede">Chaque étape produit un fichier. On ne saute pas d'étape, et chacune a sa page.</p>
+  <ol class="fil">
+    <li class="humain"><strong><a href="concepts/intent-statement.html">Intent</a></strong><span>Pourquoi, pour qui, jusqu'où.</span></li>
+    <li><strong><a href="concepts/research.html">Research</a></strong><span>Vérifier avant de s'engager.</span></li>
+    <li><strong><a href="concepts/spec.html">SPEC</a></strong><span>Un changement, ses critères.</span></li>
+    <li class="humain"><strong><a href="concepts/execution-gate.html">Gate</a></strong><span>Note de qualité, puis décision.</span></li>
+    <li><strong><a href="concepts/execution.html">Exécution</a></strong><span>L'agent, dans son périmètre.</span></li>
+    <li class="preuve"><strong><a href="concepts/validation.html">Validation</a></strong><span>Contrôles exécutés.</span></li>
+    <li class="preuve"><strong><a href="concepts/drift-lock.html">Drift Lock</a></strong><span>Code et SPEC restent liés.</span></li>
+  </ol>
+  <ul class="legende">
+    <li class="humain">Décision humaine, enregistrée</li>
+    <li class="preuve">Preuve exécutée, conservée</li>
+  </ul>
+</section>
+
+<section class="band band-night" aria-labelledby="s-depot">
+  <div class="inner">
+    <div class="split">
+      <div>
+        <p class="kicker">Dans votre dépôt</p>
+        <h2 id="s-depot">Tout est fichier</h2>
+        <p>Pas de base de données, pas de compte à créer. Le contenu de <code>.aiad/</code> se versionne avec le code, se relit dans une revue et se contrôle dans votre intégration continue.</p>
+        <p>Si vous arrêtez d'utiliser SDD Mode, vos Intents, vos SPEC et vos preuves restent là, en Markdown et en JSON.</p>
+      </div>
+      <div>
+<pre class="terminal" tabindex="0" aria-label="Arborescence du dossier .aiad"><code>.aiad/
+├── intents/     <span class="dim">le pourquoi, écrit par son auteur</span>
+├── research/    <span class="dim">les faits, sourcés</span>
+├── specs/       <span class="dim">un changement par fichier</span>
+├── gates/       <span class="dim">qui a ouvert, quand, sur quel texte</span>
+├── missions/    <span class="dim">lots, vagues, budget, points humains</span>
+├── evidence/    <span class="dim">sorties des contrôles, dossiers</span>
+├── audit/       <span class="dim">journal chaîné</span>
+├── gouvernance/ <span class="dim">règles injectées dans les sessions</span>
+├── verify.json  <span class="dim">vos contrôles</span>
+└── config.yml   <span class="dim">profil noyau ou regule</span></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="s-migrer">
+  <div class="split inverse">
+    <div class="prose">
+      <p class="kicker">Vous venez de la 1.x</p>
+      <h2 id="s-migrer">Rien ne casse, tout s'active</h2>
+      <p>La 2.0 lit vos projets existants. Les nouveautés ne s'imposent pas : une Gate enregistrée n'est exigée que si vous l'utilisez, et le profil par défaut reste <code>noyau</code>.</p>
+      <p>Un point à connaître : <code>emit-rules --runtime all</code> écrit désormais aussi les fichiers de Kilo Code et d'OpenCode. Si vous ne les voulez pas, nommez les agents un par un.</p>
+      <p><a href="nouveautes.html">Notes de version</a> · <a href="commandes/cli.html">Référence de la ligne de commande</a></p>
+    </div>
+    <aside class="note-marge">
+      <h3>Limites connues de la 2.0</h3>
+      <p>Les fichiers pour Kilo Code et OpenCode n'ont pas encore été chargés par une session réelle de ces outils.</p>
+      <p>La signature du dossier de preuves utilise un secret partagé, pas une clé publique.</p>
+      <p>La détection d'une session d'agent repose sur l'environnement d'exécution. Rejouez le contrôle de Gate dans votre intégration continue.</p>
+    </aside>
+  </div>
+</section>

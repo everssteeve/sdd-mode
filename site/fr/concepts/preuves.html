@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossier de preuves : verify, evidence et signature | SDD Mode</title>
+<meta name="description" content="aiad-sdd verify lance les contrôles que l'équipe a déclarés dans verify.json, sans modèle, et conserve sorties, codes de retour et empreintes. evidence pack assemble le dossier d'un changement, evidence check le revérifie. Verdicts, codes de sortie, signature HMAC et ses limites.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Dossier de preuves : verify, evidence et signature | SDD Mode">
+<meta property="og:description" content="aiad-sdd verify lance les contrôles que l'équipe a déclarés dans verify.json, sans modèle, et conserve sorties, codes de retour et empreintes. evidence pack assemble le dossier d'un changement, evidence check le revérifie. Verdicts, codes de sortie, signature HMAC et ses limites.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.aiad.ovh/fr/concepts/preuves.html">
+<link rel="canonical" href="https://www.aiad.ovh/fr/concepts/preuves.html">
+<link rel="alternate" hreflang="en" href="../../en/concepts/evidence.html">
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1d24'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f6f3ec' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23d9482b'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../index.html">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/><path d="M16 2.5v8.3M16 21.2v8.3M2.5 16h8.3M21.2 16h8.3M6.5 6.5l5.8 5.8M19.7 19.7l5.8 5.8M25.5 6.5l-5.8 5.8M12.3 19.7l-5.8 5.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="brand-name">AIAD<span class="tag">Méthode · SDD Mode · Timonier</span></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-principal">Menu</button>
+    <nav class="site-nav" id="nav-principal" aria-label="Navigation principale">
+      <ul>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">Méthode</button>
+          <ul class="submenu">
+            <li><a href="../methode.html">La méthode AIAD</a></li>
+            <li><a href="../big-picture.html">Big Picture</a></li>
+            <li><a href="../valeurs.html">Valeurs et piliers</a></li>
+            <li><a href="../equipe/responsabilites.html">Les 5 responsabilités</a></li>
+            <li><a href="../equipe/rituels.html">Boucles et rituels</a></li>
+            <li><a href="human-authorship.html">Human Authorship</a></li>
+            <li><a href="autonomie-agent.html">Autonomie de l'agent</a></li>
+            <li><a href="../metriques.html">Métriques</a></li>
+          </ul>
+        </li>
+        <li class="has-menu is-active">
+          <button class="menu-btn" aria-expanded="false">SDD Mode</button>
+          <ul class="submenu">
+            <li><a href="../sdd-mode.html">Le framework en 2.0</a></li>
+            <li><a href="intent-statement.html">1. Intent Statement</a></li>
+            <li><a href="research.html">2. Research</a></li>
+            <li><a href="spec.html">3. SPEC</a></li>
+            <li><a href="execution-gate.html">4. Execution Gate</a></li>
+            <li><a href="execution.html">5. Exécution</a></li>
+            <li><a href="validation.html">6. Validation</a></li>
+            <li><a href="drift-lock.html">7. Drift Lock</a></li>
+            <li><a href="mission.html">Missions <span class="nav-new">nouveau</span></a></li>
+            <li><a href="preuves.html" aria-current="page">Dossier de preuves <span class="nav-new">nouveau</span></a></li>
+            <li><a href="traceability.html">Traçabilité</a></li>
+            <li><a href="jnsp.html">JNSP</a></li>
+            <li><a href="context-budget.html">Budget de contexte</a></li>
+            <li><a href="../artefacts.html">Les artefacts</a></li>
+          </ul>
+        </li>
+        <li><a href="../timonier.html">Timonier <span class="nav-new">nouveau</span></a></li>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">Réglementaire</button>
+          <ul class="submenu">
+            <li><a href="../reglementaire/finance.html">Banque et finance <span class="nav-new">nouveau</span></a></li>
+            <li><a href="../gouvernance/index.html">Guides de gouvernance</a></li>
+          </ul>
+        </li>
+        <li class="has-menu">
+          <button class="menu-btn" aria-expanded="false">Référence</button>
+          <ul class="submenu">
+            <li><a href="../commandes/sdd.html">Commandes /sdd</a></li>
+            <li><a href="../commandes/aiad.html">Commandes /aiad</a></li>
+            <li><a href="../commandes/cli.html">CLI npx aiad-sdd</a></li>
+            <li><a href="../glossaire.html">Glossaire</a></li>
+            <li><a href="../bibliotheque-specs.html">Bibliothèque de SPECs</a></li>
+            <li><a href="../comparaison.html">Comparatif</a></li>
+            <li><a href="../nouveautes.html">Nouveautés</a></li>
+            <li><a href="../recherche.html">Recherche</a></li>
+            <li><a href="../a-propos.html">À propos</a></li>
+          </ul>
+        </li>
+        <li class="nav-cta"><a class="btn btn-primary btn-small" href="../demarrer.html">Démarrer</a></li>
+        <li class="lang-switch" aria-label="Choix de la langue">
+          <a href="preuves.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
+          <a href="../../en/concepts/evidence.html" hreflang="en" lang="en">EN</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+<div class="page-grid">
+
+<aside class="sidebar">
+    <nav aria-label="Navigation de la documentation">
+      <h2>Méthode</h2>
+      <ul>
+        <li><a href="../methode.html">La méthode AIAD</a></li>
+        <li><a href="../big-picture.html">Big Picture</a></li>
+        <li><a href="../valeurs.html">Valeurs et piliers</a></li>
+        <li><a href="../equipe/responsabilites.html">Les 5 responsabilités</a></li>
+        <li><a href="../equipe/rituels.html">Boucles et rituels</a></li>
+        <li><a href="human-authorship.html">Human Authorship</a></li>
+        <li><a href="autonomie-agent.html">Autonomie de l'agent</a></li>
+        <li><a href="../metriques.html">Métriques</a></li>
+      </ul>
+      <h2>SDD Mode</h2>
+      <ul>
+        <li><a href="../sdd-mode.html">Le framework en 2.0</a></li>
+        <li><a href="intent-statement.html">1. Intent Statement</a></li>
+        <li><a href="research.html">2. Research</a></li>
+        <li><a href="spec.html">3. SPEC</a></li>
+        <li><a href="execution-gate.html">4. Execution Gate</a></li>
+        <li><a href="execution.html">5. Exécution</a></li>
+        <li><a href="validation.html">6. Validation</a></li>
+        <li><a href="drift-lock.html">7. Drift Lock</a></li>
+        <li><a href="mission.html">Missions</a></li>
+        <li><a href="preuves.html" aria-current="page">Dossier de preuves</a></li>
+        <li><a href="traceability.html">Traçabilité</a></li>
+        <li><a href="jnsp.html">JNSP</a></li>
+        <li><a href="context-budget.html">Budget de contexte</a></li>
+        <li><a href="../artefacts.html">Les artefacts</a></li>
+      </ul>
+      <h2>Outil</h2>
+      <ul>
+        <li><a href="../timonier.html">Timonier</a></li>
+      </ul>
+      <h2>Réglementaire</h2>
+      <ul>
+        <li><a href="../reglementaire/finance.html">Banque et finance</a></li>
+        <li><a href="../gouvernance/index.html">Guides de gouvernance</a></li>
+      </ul>
+      <h2>Référence</h2>
+      <ul>
+        <li><a href="../commandes/sdd.html">Commandes /sdd</a></li>
+        <li><a href="../commandes/aiad.html">Commandes /aiad</a></li>
+        <li><a href="../commandes/cli.html">CLI npx aiad-sdd</a></li>
+        <li><a href="../glossaire.html">Glossaire</a></li>
+        <li><a href="../bibliotheque-specs.html">Bibliothèque de SPECs</a></li>
+        <li><a href="../comparaison.html">Comparatif</a></li>
+        <li><a href="../nouveautes.html">Nouveautés</a></li>
+        <li><a href="../recherche.html">Recherche</a></li>
+        <li><a href="../a-propos.html">À propos</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+    <article class="doc">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <ol>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../sdd-mode.html">SDD Mode</a></li>
+          <li aria-current="page">Dossier de preuves</li>
+        </ol>
+      </nav>
+
+      <p class="kicker">Nouveau en 2.0 · <code>aiad-sdd verify</code>, <code>aiad-sdd evidence</code></p>
+      <h1>Dossier de preuves : des faits exécutés, pas un récit</h1>
+      <p class="doc-lede">« Les tests passent » était une phrase de l'agent ou la relecture d'un modèle, sans trace. En 2.0, ce sont les sorties de commandes que l'équipe a déclarées, lancées sans modèle, avec leur code de retour et une empreinte. Un auditeur peut les relire sans croire personne sur parole.</p>
+
+      <h2 id="verify-json">Déclarer ses contrôles : verify.json</h2>
+      <p>Les contrôles (tests, lint, analyse statique, dépendances, secrets) se déclarent une fois dans <code>.aiad/verify.json</code>. <code>init</code> et <code>update</code> en créent un exemple s'il manque, sans jamais écraser le vôtre : adaptez-le à votre pile.</p>
+<pre class="terminal" tabindex="0" aria-label="Gabarit de verify.json"><code>{
+  "controles": [
+    { "id": "tests", "commande": "npm test", "obligatoire": true, "delai_s": 900 },
+    { "id": "lint", "commande": "npm run lint", "obligatoire": false }
+  ]
+}</code></pre>
+      <p>L'<code>id</code> suit <code>[a-z0-9-]+</code> et est unique. <code>obligatoire</code> vaut <code>true</code> par défaut, <code>delai_s</code> 900.</p>
+      <div class="callout warn">
+        <span class="callout-title">À relire comme du code</span>
+        <p>Ces commandes passent par un shell, comme des scripts npm. Même niveau de confiance : relisez-les en revue. Un contrôle trop faible, par exemple <code>exit 0</code>, produit une preuve verte et vide.</p>
+      </div>
+
+      <h2 id="verify">Lancer : aiad-sdd verify</h2>
+<pre class="terminal" tabindex="0" aria-label="Lancement des contrôles d'une SPEC"><code>aiad-sdd verify SPEC-012-1
+aiad-sdd verify SPEC-012-1 --only tests</code></pre>
+      <p>Les contrôles tournent dans l'ordre, dans le dossier du projet. Un contrôle en échec n'interrompt pas les suivants. Chaque exécution écrit dans <code>.aiad/evidence/&lt;SPEC&gt;/&lt;horodatage&gt;/</code> un journal par contrôle et un <code>preuve.json</code>, copié vers <code>derniere.json</code>. Un journal est plafonné à 1 Mo, mais l'empreinte SHA-256 porte sur la sortie complète.</p>
+
+      <h2 id="verdicts">Verdicts et codes de sortie</h2>
+      <div class="table-wrapper">
+        <table>
+          <caption class="visually-hidden">Verdicts de verify et codes de sortie</caption>
+          <thead><tr><th scope="col">Verdict</th><th scope="col">Sortie</th><th scope="col">Cas</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">PASS</th><td><code>0</code></td><td>Tous les contrôles réussissent.</td></tr>
+            <tr><th scope="row">CONDITIONAL</th><td><code>0</code></td><td>Seuls des contrôles facultatifs échouent. La preuve reste valide, avec un avertissement.</td></tr>
+            <tr><th scope="row">FAIL</th><td><code>1</code></td><td>Un contrôle obligatoire rend un code non nul ou dépasse son délai.</td></tr>
+            <tr><th scope="row">JNSP</th><td><code>2</code></td><td>Rien n'a pu être vérifié : SPEC introuvable, configuration invalide, aucun contrôle déclaré, ou exécution partielle laissant un contrôle obligatoire de côté (<code>derniere.json</code> n'est alors pas remplacée).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Un PASS n'est jamais rendu quand rien n'a tourné. Une preuve est <em>périmée</em> si la SPEC a changé depuis son exécution : le statut, la note SQS et les cases cochées ne comptent pas dans l'empreinte, tout autre changement oui.</p>
+
+      <h2 id="pieces">Ce que contient .aiad/evidence/&lt;SPEC&gt;/</h2>
+      <ul>
+        <li><code>&lt;horodatage&gt;/&lt;id&gt;.log</code> : la sortie de chaque contrôle ;</li>
+        <li><code>&lt;horodatage&gt;/preuve.json</code> : SPEC et son empreinte, Intent, date, commit git, propreté de l'arbre, puis par contrôle la commande, le code, la durée, l'empreinte de la sortie, enfin le verdict et la version de l'outil ;</li>
+        <li><code>derniere.json</code> : la copie de la dernière preuve valable ;</li>
+        <li><code>dossier.json</code> : le dossier, décrit ci-dessous.</li>
+      </ul>
+
+      <h2 id="dossier">Le dossier : evidence pack et evidence check</h2>
+<pre class="terminal" tabindex="0" aria-label="Assembler puis vérifier le dossier d'un changement"><code>aiad-sdd evidence pack SPEC-012-1
+aiad-sdd evidence check SPEC-012-1</code></pre>
+      <p><code>pack</code> réunit l'Intent, la SPEC, l'enregistrement de Gate, la preuve et chaque journal, avec une empreinte SHA-256 par pièce. Le dossier est <strong>complet</strong> si l'Intent et la SPEC sont présents, la Gate valide et la preuve valide. Un dossier incomplet est écrit quand même, avec le verdict FAIL et la liste de ce qui manque en phrases, par exemple « Gate absente » ou « preuve périmée : la SPEC a changé depuis l'exécution ».</p>
+      <p><code>check</code> recalcule chaque empreinte. Pièce modifiée ou supprimée, chemin hors du projet, signature invalide : FAIL, en nommant la pièce. Dossier absent : JNSP.</p>
+
+      <h2 id="signature">La signature HMAC, et ses limites</h2>
+      <p>Si la variable <code>AIAD_AUDIT_SECRET</code> contient au moins 16 caractères, le dossier porte une signature <code>hmac-sha256</code> qui couvre tout sauf elle-même. Sans clé, <code>signature</code> vaut <code>null</code>. Un dossier signé vérifié sans clé rend JNSP, jamais PASS. Un dossier non signé vérifié avec une clé rend FAIL : la signature a peut-être été retirée.</p>
+      <div class="callout warn">
+        <span class="callout-title">Ce que la signature ne prouve pas</span>
+        <ul>
+          <li>C'est un secret partagé, pas une clé publique : elle prouve l'intégrité à qui détient la clé, et qui la détient peut re-signer. Ce n'est pas non plus une attestation SLSA ou in-toto.</li>
+          <li>Sans clé, le dossier ne résiste pas à quelqu'un qui réécrit à la fois le dossier et ses pièces.</li>
+          <li>Une preuve atteste qu'une commande a rendu tel code à tel instant, pas que les tests sont bons ni qu'ils couvrent la SPEC.</li>
+          <li>Un dossier n'est pas une preuve de conformité à un texte réglementaire : il fournit des pièces relisibles, la qualification reste une décision humaine.</li>
+        </ul>
+      </div>
+
+      <h2 id="ci">En intégration continue</h2>
+      <p>Les trois commandes rendent 0, 1 ou 2 : une étape de pipeline s'arrête sur FAIL, et un JNSP (code 2) se distingue d'une erreur. Le contrôle opposable est celui que vous rejouez hors du poste de travail.</p>
+<pre class="terminal" tabindex="0" aria-label="Contrôles à rejouer en intégration continue"><code>aiad-sdd gate status SPEC-012-1 --git   # auteur, message et signature du commit
+aiad-sdd verify SPEC-012-1
+aiad-sdd evidence pack SPEC-012-1
+aiad-sdd evidence check SPEC-012-1</code></pre>
+      <p>Fixez la version de l'outil dans le pipeline, par exemple celle de votre dépendance de développement, plutôt que <code>@latest</code>.</p>
+
+      <nav class="doc-pagination" aria-label="Pages voisines">
+        <a class="prev" href="mission.html"><span class="dir">← Précédent</span>Missions</a>
+        <a class="next" href="human-authorship.html"><span class="dir">Suivant →</span>Human Authorship</a>
+      </nav>
+    </article>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <h2>Méthode</h2>
+      <ul>
+        <li><a href="../methode.html">La méthode AIAD</a></li>
+        <li><a href="../valeurs.html">Valeurs et piliers</a></li>
+        <li><a href="../equipe/responsabilites.html">Les 5 responsabilités</a></li>
+        <li><a href="../big-picture.html">Big Picture</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>SDD Mode</h2>
+      <ul>
+        <li><a href="../sdd-mode.html">Le framework en 2.0</a></li>
+        <li><a href="mission.html">Missions</a></li>
+        <li><a href="preuves.html" aria-current="page">Dossier de preuves</a></li>
+        <li><a href="../commandes/cli.html">CLI npx aiad-sdd</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Outil et réglementaire</h2>
+      <ul>
+        <li><a href="../timonier.html">Timonier</a></li>
+        <li><a href="../reglementaire/finance.html">Banque et finance</a></li>
+        <li><a href="../gouvernance/index.html">Guides de gouvernance</a></li>
+        <li><a href="../comparaison.html">Comparatif</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Projet</h2>
+      <ul>
+        <li><a href="../nouveautes.html">Nouveautés</a></li>
+        <li><a href="../a-propos.html">À propos</a></li>
+        <li><a href="https://github.com/everssteeve/sdd-mode">Code source</a></li>
+        <li><a href="https://www.npmjs.com/package/aiad-sdd">Paquet npm</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="legal">Méthode AIAD 2.0 · aiad-sdd v<!--VERSION:START-->2.0.0-rc.1<!--VERSION:END--> · Open source, licence MIT. Aide à la preuve, pas certificat de conformité.</p>
+</footer>
+
+<script src="../../assets/js/main.js" defer></script>
+</body>
+</html>

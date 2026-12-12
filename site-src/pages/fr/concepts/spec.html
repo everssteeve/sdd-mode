@@ -1,0 +1,147 @@
+<!--meta
+title: SPEC : la spécification vivante | SDD Mode
+description: La SPEC fait le pont entre l'intention humaine et l'implémentation par les agents IA. Spec as Living Invariant, 12 sections normalisées plus les sections « Points d'arrêt de l'agent » et « Périmètre d'exécution de l'agent », exigences critiques avec clause d'échec et humain qualifié (v1.10), 4 critères de qualité, variante EARS optionnelle (v1.11) et découpage atomique via /sdd split.
+alt: en/concepts/spec.html
+-->
+<div class="page-grid">
+
+{{lateral}}
+
+    <article class="doc">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <ol>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="../big-picture.html">Cycle SDD</a></li>
+          <li aria-current="page">SPEC</li>
+        </ol>
+      </nav>
+
+      <p class="kicker">Étape 3 du cycle · <code>/sdd spec</code></p>
+      <h1>SPEC : la spécification vivante</h1>
+      <p class="doc-lede">La SPEC fait le pont entre l'intention métier et l'implémentation concrète par les agents IA. C'est l'instruction de travail de l'agent pour une fonctionnalité donnée, et <strong>l'investissement au meilleur ROI du framework</strong> : une SPEC de qualité permet à un agent de générer plus de 80 % du code correct du premier coup.</p>
+
+      <h2 id="invariant">Spec as Living Invariant</h2>
+      <p>Le premier principe fondateur du SDD Mode positionne la SPEC comme un <strong>invariant vivant</strong> : elle n'est pas un document de passage, elle reste la source de vérité entre l'intention humaine et le code agent, avant, pendant et après l'implémentation. Trois postures existent dans l'écosystème spec-driven :</p>
+      <table>
+        <caption class="visually-hidden">Comparaison des trois postures spec-driven</caption>
+        <thead><tr><th scope="col">Posture</th><th scope="col">Devenir de la spec</th><th scope="col">Limite</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Spec-first</strong></td><td>Écrite d'abord, elle sert à la tâche en cours ; rien n'impose de la conserver ensuite</td><td>Obsolète dès la deuxième itération</td></tr>
+          <tr><td><strong>Spec-as-source</strong></td><td>La spec devient, dans la durée, le fichier source principal</td><td>Couplage rigide, le code réel diverge du générateur</td></tr>
+          <tr><td><strong>Spec-anchored (AIAD)</strong></td><td>Conservée une fois la tâche terminée, synchronisée avec le code à chaque PR</td><td>Exige la discipline du <a href="drift-lock.html">Drift Lock</a></td></tr>
+        </tbody>
+      </table>
+      <p><strong>Vocabulaire (doctrine v1.10).</strong> Ces trois niveaux viennent de l'article de Birgitta Böckeler publié sur martinfowler.com le 15 octobre 2025. Ce n'est pas une échelle de maturité : l'article est lui-même réservé sur l'approche, spécifications longues plus pénibles à relire que du code, sentiment de contrôle en partie illusoire puisque les agents n'appliquent pas toujours les instructions, et spec-as-source n'est pas un objectif d'AIAD. « SDD » employé seul ne dit plus de quel niveau on parle : dans un artefact AIAD, préciser <strong>spec-anchored</strong>.</p>
+      <h3 id="retrait">Le retrait tracé d'une exigence (doctrine v1.10)</h3>
+      <p>Une exigence ne disparaît jamais d'une SPEC sans avoir été déclarée retirée, avec son motif, dans la PR qui la retire. Dans le SDD Mode, ce retrait est aujourd'hui gardé par la revue de la PR, l'Anti-Drift Check et <code>/sdd trace --fail-on-gap</code>, qui échoue sur un trou de traçabilité non annoté. <strong>Limite connue :</strong> le paquet ne compare pas encore, exigence par exigence, la SPEC avant et après une PR ; un retrait non déclaré peut donc passer si la traçabilité reste cohérente. OpenSpec, lui, fait échouer sa validation dans ce cas depuis sa version 1.16.1 (novembre 2026) : il peut fournir ce contrôle sous AIAD (voir <a href="../a-propos.html#openspec">AIAD et OpenSpec</a>).</p>
+      <p>L'argument n'est pas que documentaire : une session ancrée sur une SPEC consomme en moyenne <strong>41,7 % de tokens en moins</strong> qu'une session sans spécification (R2Code, arXiv 2026). La SPEC est un point d'ancrage stable contre le <em>context rot</em>.</p>
+
+      <h2 id="sections">Les sections d'une SPEC</h2>
+      <p>Une SPEC AIAD est normalisée. Elle contient douze sections de base :</p>
+      <ol>
+        <li>le <strong>scope d'activation</strong>, injectée seule (par défaut) ou combinée avec d'autres SPECs (fonctionnalités transverses) ;</li>
+        <li>le <strong>contexte</strong>, référence à l'<a href="intent-statement.html">Intent Statement</a> parent, objectif, outcome attendu ;</li>
+        <li>le <strong>périmètre</strong>, in scope et out of scope explicites ;</li>
+        <li>les <strong>fichiers impactés</strong>, à créer ou à modifier, liste exhaustive ;</li>
+        <li>l'<strong>interface technique</strong>, endpoints, types, schémas de base de données ;</li>
+        <li>le <strong>comportement détaillé</strong>, flow nominal et cas limites (au moins 3 edge cases explicites) ;</li>
+        <li>les <strong>règles de validation</strong>, avec schémas ;</li>
+        <li>les <strong>règles métier</strong> à appliquer ;</li>
+        <li>les <strong>tests attendus</strong>, scénarios à implémenter ;</li>
+        <li>les <strong>exemples d'usage</strong>, concrets, requête/réponse ;</li>
+        <li>la <strong>Definition of Done</strong> (DoOD), les critères de « Done » ;</li>
+        <li>le <strong>Critère de Drift</strong>, la règle concrète pour détecter que la SPEC est devenue obsolète.</li>
+      </ol>
+      <pre><code>**Critère de Drift** : cette SPEC est en drift si le fichier
+`auth/validator.ts` est modifié sans mise à jour de la section
+Interface Technique.</code></pre>
+
+      <h3 id="sections-agent">Deux sections pour encadrer l'agent (doctrine v1.9)</h3>
+      <p>La doctrine v1.9 ajoute deux sections, désignées par leur libellé. Elles traduisent dans la SPEC ce que l'humain délègue réellement à l'agent, voir <a href="autonomie-agent.html">Autonomie de l'agent</a>.</p>
+      <table>
+        <caption>Les deux sections de SPEC qui encadrent l'agent</caption>
+        <thead><tr><th scope="col">Section</th><th scope="col">Statut</th><th scope="col">Contenu</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">« Points d'arrêt de l'agent »</th><td>Optionnelle</td><td>Quand l'agent doit revenir vers un humain pendant l'exécution, et sous quelle forme : <strong>approbation</strong> (action hors mandat ou irréversible), <strong>avis d'expert</strong> (décision qui dépasse la SPEC), <strong>pluralité de points de vue</strong> (plusieurs interprétations plausibles de l'intention), <strong>témoin</strong> (décision notable à porter à la connaissance de l'humain). Si la section est absente, les points d'arrêt par défaut du framework s'appliquent.</td></tr>
+          <tr><th scope="row">« Périmètre d'exécution de l'agent »</th><td>Conditionnelle</td><td>Requise seulement si l'agent dispose de credentials (cloud, API, SSH, base de données) <strong>ou</strong> d'un accès en écriture à une ressource partagée : isolation, sorties réseau autorisées, credentials présents, ressources partagées en écriture, espaces de coordination voulus, actions irréversibles possibles et leur classe de réversibilité. Sinon : écrire « Non applicable » et ne rien remplir.</td></tr>
+        </tbody>
+      </table>
+      <p>Une SPEC ne doit pas s'alourdir d'un champ rempli par rituel : hors des cas prévus, la section « Périmètre d'exécution de l'agent » tient en deux mots. Le mode de permission du harness n'y figure pas comme mesure de confinement, <a href="autonomie-agent.html#permission">un mode de permission n'est pas un contrôle</a>.</p>
+      <div class="callout info">
+        <span class="callout-title">Dans le paquet aiad-sdd : prochaine version, à paraître</span>
+        <p>Les gabarits de SPEC livrés par <code>/sdd spec</code> (prose et EARS) intègrent ces deux sections dans la prochaine version du paquet, à paraître. Par rapport à la doctrine, le tableau « Périmètre d'exécution de l'agent » du gabarit ajoute une ligne « Seuil d'arrêt », lue par le pré-contrôle de l'<a href="execution-gate.html#precheck">Execution Gate</a>, et ne comporte pas de ligne distincte « Espaces de coordination voulus ».</p>
+      </div>
+
+      <h3 id="exigences-critiques">Deux sections conditionnelles de plus (doctrine v1.10)</h3>
+      <p>Une exigence écrite dans une SPEC est traçable ; elle n'est pas pour autant appliquée. Une expérience de 2026 sur des exigences d'équité portées par la spécification (trois agents de code, quatre jeux de données ; preprint, non relu par les pairs) mesure que 97,22 % des exigences sont reprises dans la spec et 82,41 % dans le code, sans que les modèles produits soient significativement plus équitables. Depuis la v1.10, la doctrine ajoute donc deux sections, toutes deux conditionnelles, « Non applicable » sinon.</p>
+      <table>
+        <caption>Les deux sections conditionnelles ajoutées par la doctrine v1.10</caption>
+        <thead><tr><th scope="col">Section</th><th scope="col">Requise seulement si</th><th scope="col">Contenu</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">« Exigences critiques : contrôle et clause d'échec »</th><td>La SPEC porte au moins une exigence critique : sécurité, conformité, action de classe irréversible, ou engagement envers un tiers</td><td>Pour chaque exigence critique : le contrôle qui la vérifie, son type, <a href="validation.html#controles">appliqué ou déclaratif</a>, et la <strong>clause d'échec</strong> : <em>bloquer</em> la livraison, <em>escalader</em> à une personne nommée, ou <em>accepter par dérogation tracée</em> (qui, quand, pourquoi, jusqu'à quand)</td></tr>
+          <tr><th scope="row">« Humain qualifié »</th><td>La SPEC touche un domaine où une erreur atteint directement une personne : santé, droits et situation juridique, finances et crédit, emploi, logement, éducation, services et prestations essentiels</td><td>La personne qui supervise, ce qui la qualifie sur ce domaine, son autorité (arrêter, modifier, refuser), ce qu'elle voit avant de décider, la trace de sa décision, et la façon dont la personne concernée apprend que l'IA a été utilisée</td></tr>
+        </tbody>
+      </table>
+      <p>Une exigence critique sans clause d'échec est un souhait. Tout contrôle qui garde une action de classe irréversible est appliqué ; un contrôle déclaratif ne suffit que pour la classe réversible. L'<a href="autonomie-agent.html#humain-qualifie">humain qualifié</a> n'est pas une certification : dans une petite équipe, c'est la personne qui connaît le domaine et peut dire non. Ces deux sections figurent dans le gabarit de la doctrine (annexe A.4) ; elles ne sont pas encore dans les gabarits livrés par le paquet aiad-sdd.</p>
+      <div class="callout warn">
+        <span class="callout-title">Anti-pattern</span>
+        <p>La SPEC tentaculaire à vingt fonctionnalités, ou la SPEC vague type « Améliorer la performance ». Les deux sont inutilisables, et coûtent des heures de correction du code généré, là où corriger la SPEC aurait pris dix minutes.</p>
+      </div>
+
+      <h2 id="criteres">Les quatre critères de qualité</h2>
+      <table>
+        <caption class="visually-hidden">Les quatre critères d'une SPEC de qualité</caption>
+        <thead><tr><th scope="col">Critère</th><th scope="col">Bon exemple</th><th scope="col">Mauvais exemple</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Atomicité</strong></td><td>Une seule responsabilité fonctionnelle (1 SPEC = 1 PR)</td><td>Un module entier</td></tr>
+          <tr><td><strong>Précision</strong></td><td>« Retourner 400 si <code>title</code> vide ou &gt; 200 caractères »</td><td>« Gérer les erreurs »</td></tr>
+          <tr><td><strong>Testabilité</strong></td><td>« Accepter <code>test@example.com</code>, rejeter <code>invalid</code> »</td><td>« Tester la validation »</td></tr>
+          <tr><td><strong>Complétude</strong></td><td>Types, validation, edge cases et tests inclus</td><td>Le « happy path » seul</td></tr>
+        </tbody>
+      </table>
+      <p>Ces quatre critères alimentent directement le <a href="execution-gate.html">Spec Quality Score</a> évalué à <code>/sdd gate</code>. Une SPEC qui ne les satisfait pas ne doit jamais être soumise à un agent. Au-delà de <strong>200 lignes</strong>, la SPEC est trop grande : direction <a href="#split"><code>/sdd split</code></a>.</p>
+      <div class="callout success">
+        <span class="callout-title">Appui externe (doctrine v1.9)</span>
+        <p>En juillet 2026, Anthropic a publié une refonte de sa doctrine de context engineering pour ses modèles Claude 5 : suppression d'environ 80 % du system prompt de Claude Code sans perte mesurée selon l'éditeur, et bascule recommandée des consignes simples vers des <strong>références riches et vérifiables</strong> (suites de tests détaillées, code existant à porter). C'est une validation externe de la thèse du SQS : une bonne SPEC n'est pas une liste de contraintes plus longue, c'est un artefact riche et vérifiable. Le chiffre de 80 % est une mesure de l'éditeur, <strong>non audité</strong>.</p>
+      </div>
+
+      <h2 id="ears">La variante EARS (v1.11) : l'option anti-ambiguïté</h2>
+      <p>Depuis la v1.11, les critères d'acceptation peuvent être rédigés au format <strong>EARS</strong> (Easy Approach to Requirements Syntax) via <code>/sdd spec --ears</code>. La SPEC est alors basée sur le template <code>.aiad/specs/spec-ears-template.md</code> et déclare <code>Format : EARS</code> en entête, c'est ce signal qui active le linter strict <code>ears-validator</code> à la Gate. Chaque critère suit l'un des cinq patterns :</p>
+      <pre><code>Ubiquitous          The &lt;system&gt; SHALL &lt;response&gt;.
+Event-driven        WHEN &lt;trigger&gt;, the &lt;system&gt; SHALL &lt;response&gt;.
+State-driven        WHILE &lt;state&gt;, the &lt;system&gt; SHALL &lt;response&gt;.
+Optional feature    WHERE &lt;feature&gt;, the &lt;system&gt; SHALL &lt;response&gt;.
+Unwanted behaviour  IF &lt;condition&gt;, THEN the &lt;system&gt; SHALL &lt;response&gt;.</code></pre>
+      <p>Le linter applique les règles <strong>R1–R7</strong> : mots interdits (<code>should</code>, <code>might</code>, <code>fast</code>, <code>user-friendly</code>, <code>intuitive</code>…), un seul SHALL par critère, déclencheur explicite (WHEN/WHILE/IF/WHERE), sujet explicite, verbe observable (<code>return</code>, <code>log</code>, <code>reject</code>, jamais <code>understand</code>), quantification chiffrée (« within 200ms p95 », pas « rapidement ») et absence de conjonctions composées.</p>
+      <div class="callout success">
+        <span class="callout-title">Effet à la Gate</span>
+        <p>0 violation EARS → bonus garanti de <strong>+1 sur le critère SQS 2 (Testabilité)</strong>. Une seule violation → critère 2 forcé à 0 et Gate fermée, avec plan de remédiation R1–R7 critère par critère.</p>
+      </div>
+      <p>EARS reste <strong>optionnel</strong> : les formats prose et EARS cohabitent, aucune migration n'est imposée. À réserver aux SPECs où l'ambiguïté coûterait cher : <strong>sécurité, paiement, conformité réglementaire, contrats d'API publics</strong>. En contrepartie : environ +30 % de verbosité et une courbe d'apprentissage.</p>
+
+      <h2 id="reasons">Option REASONS Canvas (SPDD)</h2>
+      <p>Quand l'Intent parent est complexe ou ambigu, <code>/sdd spec</code> propose le <strong>REASONS Canvas</strong>, l'outil SPDD de Kevlin Henney, comme étape de cadrage : il structure la <em>justification</em> de l'intention avant de basculer au format de SPEC AIAD standard. Les deux approches sont compatibles : le Canvas enrichit le POURQUOI, il ne remplace pas le format de SPEC.</p>
+
+      <h2 id="split">Découper avec <code>/sdd split</code></h2>
+      <p>Quand la Gate échoue sur l'atomicité, que la SPEC dépasse 200 lignes, que l'agent exige plus de deux relances ou que le budget de contexte explose, on découpe. Trois patterns guident le découpage :</p>
+      <table>
+        <caption class="visually-hidden">Patterns de découpage d'une SPEC</caption>
+        <thead><tr><th scope="col">Pattern</th><th scope="col">Axe de découpe</th><th scope="col">Exemple</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Vertical</strong></td><td>Par couche technique</td><td>042a Backend · 042b Frontend · 042c Intégration</td></tr>
+          <tr><td><strong>Flux</strong></td><td>Par cas d'usage</td><td>042a Happy path · 042b Edge cases · 042c Error handling</td></tr>
+          <tr><td><strong>Contrat</strong></td><td>Interface d'abord, puis dépendances</td><td>042a Setup/contrat · 042b Logique · 042c Wiring</td></tr>
+        </tbody>
+      </table>
+      <p>Chaque sous-SPEC doit pouvoir passer la Gate indépendamment, et la somme des sous-SPECs couvre 100 % de la parente. Quand plusieurs SPECs sortent du découpage, <code>/sdd spec</code> produit un <strong>plan de parallélisme</strong> (waves et graphe de dépendances) validé par le PE avant la rédaction.</p>
+      <div class="callout info">
+        <span class="callout-title">Signal d'alarme</span>
+        <p>Plus de 5 sous-SPECs après découpage ? L'Intent est trop ambitieux : remonter à <code>/sdd intent</code> plutôt que de spécifier un monstre. Le découpage n'est pas un échec, c'est un signe de maturité du Product Engineer.</p>
+      </div>
+
+      <nav class="doc-pagination" aria-label="Pages voisines">
+        <a class="prev" href="research.html"><span class="dir">← Précédent</span>2. Phase Research</a>
+        <a class="next" href="execution-gate.html"><span class="dir">Suivant →</span>4. Execution Gate &amp; SQS</a>
+      </nav>
+    </article>
+  </div>
