@@ -47,19 +47,25 @@ test('eu-financial — 4 agents Tier 1 présents dans templates/', () => {
   }
 });
 
-test('AIAD-DORA — référence Règlement (UE) 2022/2554 et Article 14 reporting', () => {
+test('AIAD-DORA : recentré sur DORA art. 28 et RTS (UE) 2024/1774 art. 12, 16, 17', () => {
   const c = readFileSync(join(PACK_DIR, 'AIAD-DORA.md'), 'utf-8');
   assert.match(c, /Règlement \(UE\) 2022\/2554/);
-  assert.match(c, /Digital Operational Resilience Act/i);
-  assert.match(c, /17 janvier 2025/);
-  // Reporting d'incidents : pré-notif 4h, intermédiaire 72h
-  assert.match(c, /4 heures/);
-  assert.match(c, /72 heures/);
-  // TLPT 3 ans
-  assert.match(c, /TLPT/);
-  // Tiers TIC critiques
-  assert.match(c, /tiers TIC/i);
-  assert.match(c, /stratégie de sortie/i);
+  assert.match(c, /RTS \(UE\) 2024\/1774/);
+  for (const ref of ['28(1)(a)', '28(3)', '17(1)(b)', '17(1)(d)', '17(1)(e)', '17(1)(h)', '16(2)', '16(3)', '16(7)', '16(8)', 'art. 12']) {
+    assert.ok(c.includes(ref), `référence ${ref} absente`);
+  }
+  // Séparation des trois rôles
+  assert.match(c, /demandeur/);
+  assert.match(c, /exécutant/);
+  assert.match(c, /approbateur/);
+  // Chaque règle renvoie à la commande qui produit la trace
+  for (const cmd of ['aiad-sdd gate open', 'aiad-sdd gate status', 'aiad-sdd verify', 'aiad-sdd evidence pack', 'aiad-sdd evidence check', 'aiad-sdd audit verify']) {
+    assert.ok(c.includes(cmd), `commande ${cmd} absente`);
+  }
+  // Délais et durées non établis par l'étude : retirés
+  assert.doesNotMatch(c, /4 heures|72 heures|un mois|5 ans|17 janvier 2025/);
+  // Signalement d'incident : renvoi à la procédure de l'entité
+  assert.match(c, /procédure d'incident de l'entité/);
 });
 
 test('AIAD-PSD2 — SCA + Dynamic Linking + RTS 2018/389', () => {
@@ -69,9 +75,9 @@ test('AIAD-PSD2 — SCA + Dynamic Linking + RTS 2018/389', () => {
   assert.match(c, /Dynamic Linking/i);
   assert.match(c, /Connaissance.*Possession.*Inhérence/s);
   assert.match(c, /eIDAS/);
-  // Reporting Article 96
-  assert.match(c, /Article 96/);
-  assert.match(c, /4 heures/);
+  // Signalement d'incident : renvoi à la procédure de l'entité, sans délai chiffré
+  assert.match(c, /procédure d'incident de l'entité/);
+  assert.doesNotMatch(c, /4 heures|180 jours|30 €|50 €/);
 });
 
 test('AIAD-MICA — Règlement 2023/1114 + classification CASP/ART/EMT', () => {
@@ -96,7 +102,7 @@ test('AIAD-SFDR — Article 6 / 8 / 9 + PAI + Taxonomie UE', () => {
   assert.match(c, /Article 9/);
   // PAI
   assert.match(c, /PAI/);
-  assert.match(c, /14 indicateurs/);
+  assert.doesNotMatch(c, /14 indicateurs|95 %/);
   // Taxonomie UE 2020/852
   assert.match(c, /Taxonomie/i);
   assert.match(c, /2020\/852/);
@@ -110,13 +116,31 @@ test('chaque agent eu-financial — sections obligatoires (MISSION/DÉCLENCHEURS
     const c = readFileSync(join(PACK_DIR, a), 'utf-8');
     assert.match(c, /## MISSION/, `${a} : MISSION absente`);
     assert.match(c, /## DÉCLENCHEURS/, `${a} : DÉCLENCHEURS absente`);
-    assert.match(c, /## RÈGLES ABSOLUES — TOUJOURS/, `${a} : TOUJOURS absente`);
-    assert.match(c, /## RÈGLES ABSOLUES — JAMAIS/, `${a} : JAMAIS absente`);
+    assert.match(c, /## RÈGLES ABSOLUES [—-] TOUJOURS/, `${a} : TOUJOURS absente`);
+    assert.match(c, /## RÈGLES ABSOLUES [—-] JAMAIS/, `${a} : JAMAIS absente`);
     assert.match(c, /## PROTOCOLE DE SIGNALEMENT/, `${a} : PROTOCOLE absent`);
     assert.match(c, /## ARTICULATION/, `${a} : ARTICULATION absente`);
     assert.match(c, /Tier 1/, `${a} : Tier 1 absent`);
-    assert.match(c, /Droit de veto.*oui|droit de veto/i, `${a} : droit de veto absent`);
+    // Ces agents ne sont pas contrôlés par lib/veto.js : le texte le dit.
+    assert.match(c, /\*\*Droit de veto\*\* : non/, `${a} : statut du veto absent`);
+    assert.match(c, /Règles consultatives injectées en session, sans blocage automatique/, `${a} : mention consultative absente`);
+    assert.doesNotMatch(c, /Droit de veto\*\* : oui/, `${a} : veto encore annoncé`);
+    assert.match(c, /non relu[e]? par un juriste/, `${a} : avertissement absent`);
+    assert.doesNotMatch(c, /—/, `${a} : tiret cadratin`);
+    assert.doesNotMatch(c, /conforme DORA|certifié|garantit|tu garantis|Solution conforme|conformité aux articles/i, `${a} : vocabulaire de garantie`);
   }
+});
+
+test('eu-financial : MiCA, PSD2 et SFDR portent l\'avertissement de non-vérification', () => {
+  for (const a of ['AIAD-PSD2.md', 'AIAD-MICA.md', 'AIAD-SFDR.md']) {
+    const c = readFileSync(join(PACK_DIR, a), 'utf-8');
+    assert.match(c, /contenu non vérifié sur source primaire, non relu par un juriste/, `${a} : avertissement absent`);
+    assert.match(c, /référence[s]? non vérifiée[s]?, à confirmer par votre juriste/, `${a} : mention de référence non vérifiée absente`);
+  }
+});
+
+test('eu-financial : libellé du pack annonce une base de travail non relue', () => {
+  assert.match(PACKS['eu-financial'].description, /base de travail non relue par un juriste/);
 });
 
 test('installerPack eu-financial → 4 agents installés sans toucher eu-baseline', silencer(async () => {

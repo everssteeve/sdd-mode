@@ -205,7 +205,7 @@ test('listerAlertes — combinaison à risque AI Act incomplet + pack eu-financi
     aiAct: { latest: { nom: 'AUDIT-X', sectionsCount: 8, aCompleter: 6 } },
   }, [{ id: 'eu-financial', agents: ['AIAD-DORA'], file: '.aiad/gouvernance-packs/eu-financial' }]);
   const a = listerAlertes(d);
-  const risque = a.find((x) => x.titre.startsWith('Risque conformité EU élevé'));
+  const risque = a.find((x) => x.titre.startsWith('Champs de gouvernance non renseignés'));
   assert.ok(risque, 'alerte combinée absente');
   assert.equal(risque.gravite, 'bad');
   assert.match(risque.titre, /eu-financial/);
@@ -216,21 +216,21 @@ test('listerAlertes — pack eu-platforms ET aCompleter > 5 → alerte croisée 
     aiAct: { latest: { nom: 'X', sectionsCount: 8, aCompleter: 8 } },
   }, [{ id: 'eu-platforms', agents: ['AIAD-DSA'], file: '.aiad/gouvernance-packs/eu-platforms' }]);
   const a = listerAlertes(d);
-  assert.ok(a.some((x) => x.titre.startsWith('Risque conformité EU élevé')));
+  assert.ok(a.some((x) => x.titre.startsWith('Champs de gouvernance non renseignés')));
 });
 
 test('listerAlertes — pack EU mais aCompleter ≤ 5 → pas d\'alerte croisée', () => {
   const d = donneesPourAlertes({
     aiAct: { latest: { nom: 'X', sectionsCount: 8, aCompleter: 3 } },
   }, [{ id: 'eu-financial', agents: ['AIAD-DORA'], file: '.aiad/gouvernance-packs/eu-financial' }]);
-  assert.ok(!listerAlertes(d).some((x) => x.titre.startsWith('Risque conformité EU élevé')));
+  assert.ok(!listerAlertes(d).some((x) => x.titre.startsWith('Champs de gouvernance non renseignés')));
 });
 
 test('listerAlertes — aCompleter > 5 mais pack EU absent → pas d\'alerte croisée', () => {
   const d = donneesPourAlertes({
     aiAct: { latest: { nom: 'X', sectionsCount: 8, aCompleter: 8 } },
   }, [{ id: 'fr-anssi', agents: ['AIAD-RGS'], file: '.aiad/gouvernance-packs/fr-anssi' }]);
-  assert.ok(!listerAlertes(d).some((x) => x.titre.startsWith('Risque conformité EU élevé')));
+  assert.ok(!listerAlertes(d).some((x) => x.titre.startsWith('Champs de gouvernance non renseignés')));
 });
 
 // (#168) Quand on dépasse 5 alertes, le rendu repliable activé

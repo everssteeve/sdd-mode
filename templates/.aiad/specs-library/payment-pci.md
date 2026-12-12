@@ -61,9 +61,11 @@ avec les exports PSP (Balance + Payouts) et signaler tout écart > 0,01 €.
 
 **WHEN** un incident opérationnel ou de sécurité majeur affecte le service
 de paiement,
-**THE SYSTEM SHALL** notifier l'autorité compétente (ACPR en France) dans
-les **4 heures** après classification de l'incident (Article 96 PSD2 +
-DORA Article 18).
+**THE SYSTEM SHALL** déclencher la procédure d'incident de l'entité, qui
+fixe le destinataire et le délai du signalement à l'autorité compétente.
+Le délai chiffré que portait ce gabarit a été retiré ; les renvois
+« Article 96 PSD2 » et « DORA Article 18 » sont des références non
+vérifiées, à confirmer par votre juriste.
 
 ### R7 — Logs et anti-fraude
 
