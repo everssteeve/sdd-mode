@@ -3,7 +3,7 @@
 title: aiad-sdd — Documentation utilisateur
 generated-by: aiad-sdd docs
 version: 2.0.0-rc.1
-source-hash: 17a774b594af0303
+source-hash: e6a5afebe6653ef7
 ---
 
 # aiad-sdd — Documentation utilisateur (v2.0.0-rc.1)
@@ -109,9 +109,14 @@ aiad-sdd v2.0.0-rc.1 — Spec Driven Development pour Claude Code
     gate-precheck <spec>   Pré-contrôle déterministe de la Gate — périmètre d'exécution, seuil d'arrêt (exit 0/1/2) [--json]
     mini-gate <spec>       Mini-gate par tranche (§3.6) — --phase N (ou --all) → PASS|CONDITIONAL|FAIL|JNSP (exit 0/1/2)
     exec-status <spec>     Avancement d'un plan d'exécution phasé (§3.6) — marqueurs [ ][~][x][!][-] (--json)
+    gate <sub> <spec>      Enregistrement de Gate décidé par un humain — open|status|close|list (exit 0/1/2)
+    verify <spec>          Exécute les contrôles de .aiad/verify.json et conserve la preuve (exit 0/1/2)
+    evidence <sub> <spec>  Dossier de preuves d'un changement — pack|check (exit 0/1/2)
+    mission <sub> [id]     Missions : plan d'exécution borné d'un Intent — new|lot|budget|stop-criteria|checkpoint-plan|plan|approve|status|next|start|submit|log|checkpoint|suspend|resume|abandon|list
+    mcp                    Serveur MCP local (stdio) : état de la démarche pour les harness agentiques
     trace [options]       Génère la matrice Intent ↔ SPEC ↔ Code ↔ Tests
     dashboard [options]   Génère le dashboard HTML multi-pages dans dashboard/
-    emit-rules [options]  Régénère AGENTS.md, CLAUDE.md, .cursor/rules/, .codex/, GEMINI.md
+    emit-rules [options]  Régénère AGENTS.md, CLAUDE.md, .cursor/rules/, .codex/, GEMINI.md, .kilo/, .opencode/
     help                  Affiche cette aide
 
   Options init :
@@ -150,8 +155,33 @@ aiad-sdd v2.0.0-rc.1 — Spec Driven Development pour Claude Code
                           par le code mais absente de .aiad/specs/). À combiner avec --dry-run
                           pour aperçu, ou exécution directe pour générer les squelettes.
 
+  Options gate / verify / evidence / mission / mcp (SPEC-040) :
+    gate open <SPEC> --by <nom> --sqs <0-5> [--note <texte>]   Ouvre la Gate (humain seulement)
+    gate status <SPEC> [--git]   État de la Gate (alias : gate verify) · --git rejoue le contrôle du commit
+    gate close <SPEC> --by <nom> [--note <motif>]              Ferme la Gate (humain seulement)
+    gate list                    État de la Gate de chaque SPEC
+    verify <SPEC> [--only <id,id>]   Lance les contrôles déclarés (--only : sous-ensemble, preuve partielle)
+    evidence pack <SPEC>         Assemble .aiad/evidence/<SPEC>/dossier.json (Intent, SPEC, Gate, preuve)
+    evidence check <SPEC>        Recalcule les empreintes du dossier
+    mission new --title <t> --intent <INTENT-NNN> --by <auteur>   Crée un contrat brouillon à remplir
+    mission lot add <MISSION-ID> <LOT-ID> --spec <SPEC-ID> [--title <t>] [--after <LOT,LOT>]   Ajoute un lot (brouillon seulement)
+    mission lot remove <MISSION-ID> <LOT-ID>   Retire un lot (refusé si un autre lot en dépend)
+    mission budget <MISSION-ID> [--tokens n] [--hours n] [--cost n]   Fixe le budget (plafonds)
+    mission stop-criteria <MISSION-ID> --failures <n>   Arrêt après n échecs de vérification consécutifs
+    mission checkpoint-plan <MISSION-ID> <vague> [--remove]   Déclare (ou retire) un point humain après une vague
+    mission plan <MISSION-ID>      Vagues calculées, budget, points humains, erreurs de contrat restantes
+    mission approve|resume <MISSION-ID> --by <nom> [--note]       Humain seulement
+    mission suspend|abandon <MISSION-ID> --by <nom> --note <motif>   (abandon : humain seulement)
+    mission status|next <MISSION-ID>        État faisant foi · lots à lancer
+    mission start|submit <MISSION-ID> <LOT-ID>   Démarre un lot prêt · le soumet à la vérification
+    mission log <MISSION-ID> [--tokens n] [--hours n] [--cost n] [--note]   Consommation déclarée
+    mission checkpoint <MISSION-ID> <vague> --by <nom> [--note]   Franchit un point humain
+    mission list                 Missions du projet
+    mcp                          Serveur MCP stdio : rien d'autre que du JSON-RPC sur la sortie standard
+    --json (toutes) : résultat complet sur la sortie standard. Exit : 0 PASS, 1 FAIL ou erreur d'usage, 2 JNSP.
+
   Options emit-rules :
-    --runtime <list>      Runtimes ciblés — claude-code|cursor|codex|copilot|gemini|kiro|all
+    --runtime <list>      Runtimes ciblés — claude-code|cursor|codex|copilot|gemini|kiro|kilo|opencode|all
                           (séparés par virgule, défaut : all)
     --check               Mode CI — exit 1 si divergence avec AGENT-GUIDE
 
@@ -224,6 +254,7 @@ Disponibles via `/sdd <sub>` dans Claude Code après `aiad-sdd init`.
 | `/sdd gate` ([`gate.md`](./templates/.claude/sdd/gate.md)) | Valider une SPEC via l'Execution Gate (SQS >= 4/5) |
 | `/sdd init` ([`init.md`](./templates/.claude/sdd/init.md)) | Cadrage initial d'un projet SDD Mode (PRD + ARCHITECTURE + AGENT-GUIDE) |
 | `/sdd intent` ([`intent.md`](./templates/.claude/sdd/intent.md)) | Capturer une intention humaine sous forme d'Intent Statement |
+| `/sdd mission` ([`mission.md`](./templates/.claude/sdd/mission.md)) | Cadrer, découper en vagues et conduire une Mission, le contrat d'exécution d'un Intent ambitieux |
 | `/sdd prd` ([`prd.md`](./templates/.claude/sdd/prd.md)) | Assistant PRD — discovery produit guidé par un PM expérimenté pour renseigner .aiad/PRD.md |
 | `/sdd research` ([`research.md`](./templates/.claude/sdd/research.md)) | Phase Research — Discovery codebase + gate GO/NO-GO avant la SPEC |
 | `/sdd resume` ([`resume.md`](./templates/.claude/sdd/resume.md)) | Reprendre une session agent interrompue sans perdre le travail déjà fait |
@@ -232,6 +263,7 @@ Disponibles via `/sdd <sub>` dans Claude Code après `aiad-sdd init`.
 | `/sdd split` ([`split.md`](./templates/.claude/sdd/split.md)) | Découper une SPEC trop volumineuse en sous-SPECs atomiques |
 | `/sdd trace` ([`trace.md`](./templates/.claude/sdd/trace.md)) | Générer la matrice de traçabilité Intent ↔ SPEC ↔ Code ↔ Tests (annotations machine-vérifiables) |
 | `/sdd validate` ([`validate.md`](./templates/.claude/sdd/validate.md)) | Valider le code produit par un agent IA (technique + fonctionnel + gouvernance) |
+| `/sdd verify` ([`verify.md`](./templates/.claude/sdd/verify.md)) | Lancer l'exécuteur de preuves d'une SPEC, lire la preuve, ne jamais déclarer fait sans PASS |
 
 ## 3. Commandes slash AIAD
 
@@ -374,4 +406,4 @@ Un assistant par responsabilité AIAD, lancé en session principale (`claude --a
 
 ---
 
-*Document régénéré automatiquement — source-hash `17a774b594af0303`, package v2.0.0-rc.1.*
+*Document régénéré automatiquement — source-hash `e6a5afebe6653ef7`, package v2.0.0-rc.1.*

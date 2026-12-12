@@ -29,7 +29,7 @@ L'exécution agent est l'étape entre la **Gate OUVERTE** (SQS ≥ 4/5) et la **
 **Input** : ID SPEC en statut `ready` avec SQS ≥ 4/5.
 **Output** : prompt agent assemblé + budget calculé + statut SPEC → `in-progress` + lancement.
 
-1. **Vérifier les 5 prérequis** : SPEC présente / statut `ready` / SQS ≥ 4/5 / Intent actif / dépendances satisfaites. Abandon si un seul échoue.
+1. **Vérifier les 5 prérequis** : SPEC présente / statut `ready` / SQS ≥ 4/5 / Intent actif / dépendances satisfaites. Abandon si un seul échoue. **Avant d'écrire la moindre ligne de code, lance `npx aiad-sdd gate status <SPEC>`** : sans Gate ouverte et valide, ne lance rien (voir le tableau des prérequis).
 2. **Assembler le contexte** : permanent (AGENT-GUIDE condensé + ARCHITECTURE résumé) + tâche (SPEC + fichiers source listés).
 3. **Vérifier le budget** via la skill `context-budget` (estimation pré-session) — < ≈ 50K tokens (heuristique de sobriété assumée, non sourcée).
 4. **Qualifier la gouvernance** via la skill `regulatory-veto` — si VETO, ne pas lancer.
@@ -47,6 +47,7 @@ Affiche : *"Sonnet 4.6 est suffisant pour ce lancement d'exécution — pas beso
 |-----------|--------------|
 | SPEC existe | `.aiad/specs/SPEC-[NNN]` présente |
 | Statut `ready` | A passé l'Execution Gate |
+| **Gate enregistrée par un humain** | `npx aiad-sdd gate status <SPEC>` rend une Gate ouverte et valide (état `ouverte`). États `absente`, `invalidee` (SPEC modifiée depuis), `irreguliere`, `fermee` ou `inconnue` : ne pas lancer. L'agent n'ouvre pas la Gate : il demande à l'humain de lancer `npx aiad-sdd gate open <SPEC> --by <nom> --sqs <n>` lui-même. |
 | SQS ≥ 4/5 | Score enregistré dans `_index.md` |
 | Intent parent actif | Pas annulé |
 | **Discovery (§3.5)** | Research liée `GO`/`CONDITIONAL GO`, Discovery ancré — `npx aiad-sdd research <id>` (exit 0) |
@@ -121,7 +122,7 @@ Avant de lancer, découpe la SPEC en **tranches verticales testables** plutôt q
 
 | Résultat | Action |
 |----------|--------|
-| Toutes les tranches `[x]`, tests passent | `/sdd validate` |
+| Toutes les tranches `[x]`, tests passent | `/sdd verify` puis `/sdd validate` |
 | Tranche `FAIL` (tests non livrés/rouges) | Compléter la tranche avant la suivante |
 | Tranche `CONDITIONAL` | Lever la dette listée avant la gate finale |
 | Code partiel / erreurs | Évaluer SPEC vs agent. Relancer ou corriger |
@@ -130,7 +131,7 @@ Avant de lancer, découpe la SPEC en **tranches verticales testables** plutôt q
 
 ## Règles
 
-- Ne JAMAIS lancer un agent sans SPEC validée (SQS ≥ 4/5).
+- Ne JAMAIS lancer un agent sans SPEC validée (SQS ≥ 4/5) ni sans Gate enregistrée par un humain (`aiad-sdd gate status`).
 - Ne pas "tout injecter et espérer" — le budget de contexte est une responsabilité du PE.
 - Un agent qui dérive n'est pas en faute si la SPEC était imprécise — c'est un Human Learning.
 - > 2 relances → SPEC trop ambitieuse → `/sdd split`.

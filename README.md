@@ -249,12 +249,28 @@ npx aiad-sdd init --runtime cursor
 | `.cursor/rules/aiad-{rgpd,rgaa,ai-act,rgesn}.mdc` | Cursor — Tier 1 | Scopés via globs, `alwaysApply: false` |
 | `.codex/AGENT.md` | OpenAI Codex | Optionnel |
 | `GEMINI.md` | Google Gemini | Optionnel |
+| `.kilo/`, `kilo.jsonc` | Kilo Code (2.0) | Agents, commandes, serveur MCP, permissions ; non essayé dans un harness réel |
+| `.opencode/`, `opencode.jsonc` | OpenCode (2.0) | Idem |
 
 Chaque fichier émis porte un `source-hash` SHA-256 dans son frontmatter et le header `<!-- DO NOT EDIT — regenerate via /aiad-emit-rules -->`. Le workflow `aiad-emit-rules-check.yml` (déployé via `init --upgrade all`) bloque toute PR qui modifie l'AGENT-GUIDE sans régénérer les cibles, OU qui modifie manuellement un fichier dérivé.
 
 ### CLAUDE.md
 
 Un `CLAUDE.md` est créé (ou enrichi) avec le contexte SDD Mode complet : cycle de développement, hiérarchie documentaire, règles absolues, gouvernance.
+
+## Nouveautés 2.0
+
+La 2.0 rend plus difficile de déclarer « fait » sans preuve, et garde les décisions chez l'humain. Détail, migration et limites : [MIGRATION-2.0.md](MIGRATION-2.0.md).
+
+| Pour | Commande | Côté agent |
+|------|----------|------------|
+| Ouvrir une Gate, enregistrée par un humain | `npx aiad-sdd gate open <SPEC> --by <nom> --sqs <n>`, puis `gate status <SPEC>` | `/sdd gate` s'arrête et demande ; `/sdd exec` lit `gate status` |
+| Prouver qu'une SPEC tient | `npx aiad-sdd verify <SPEC>`, `evidence pack`, `evidence check` | `/sdd verify` |
+| Conduire un Intent ambitieux par lots | `npx aiad-sdd mission new`, `approve`, `next`, `checkpoint`, `status` | `/sdd mission` |
+| Donner l'état de la démarche à un harness | `npx aiad-sdd mcp` | outils en lecture, aucune décision |
+| Kilo Code et OpenCode | `npx aiad-sdd emit-rules --runtime kilo,opencode` | agents et commandes générés (non essayés en session réelle) |
+
+Les contrôles de preuve se déclarent dans `.aiad/verify.json` ; la clé `profil: regule` de `.aiad/config.yml` impose la séparation auteur/approbateur. Une Gate, l'approbation d'une mission et un point humain sont des décisions humaines : l'agent prépare, puis s'arrête.
 
 ## Cycle de développement
 

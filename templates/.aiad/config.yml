@@ -5,6 +5,15 @@
 #
 # Documentation : https://aiad.ovh
 
+# Profil du projet (2.0). Valeurs : noyau | regule. Absent = noyau.
+#   noyau  : équipe courante. Une Gate, l'approbation d'une mission et un point
+#            humain sont enregistrés par un humain, depuis son terminal.
+#   regule : en plus, séparation des tâches (l'approbateur n'est pas l'auteur de
+#            la SPEC ni de la mission) et, pour `gate status --git`, commit signé
+#            exigé sur l'enregistrement. Choix de l'équipe : ce n'est pas une
+#            conformité à un texte réglementaire.
+# profil: noyau
+
 hooks:
   # Hook pre-commit : vérifie le Drift Lock (code modifié sans SPEC mise à jour).
   #   block : refuse le commit en cas de drift potentiel (défaut, recommandé)

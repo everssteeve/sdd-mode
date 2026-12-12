@@ -1,6 +1,6 @@
 ---
 name: sdd
-description: Cycle SDD — prd arch init intent research spec gate exec validate drift trace fact security audit context resume split
+description: Cycle SDD — prd arch init intent research spec gate exec validate verify mission drift trace fact security audit context resume split
 ---
 
 # SDD Router
@@ -20,6 +20,8 @@ Tu es un Product Engineer AIAD. L'utilisateur a invoqué `/sdd` avec des argumen
 | `gate`          | Valider une SPEC via l'Execution Gate (SQS ≥ 4/5)             |
 | `exec`          | Lancer l'exécution agent post-Gate                            |
 | `validate`      | Valider le code produit par l'agent                           |
+| `verify`        | Lancer les preuves d'exécution d'une SPEC (PASS exigé pour « fait ») |
+| `mission`       | Conduire un Intent ambitieux par lots, vagues et points humains |
 | `drift-check`   | Vérifier la synchronisation artefacts/code (Drift Lock)       |
 | `trace`         | Matrice de traçabilité Intent ↔ SPEC ↔ Code ↔ Tests           |
 | `fact`          | Capturer un écart livré/désiré                                |
@@ -39,7 +41,7 @@ Tu es un Product Engineer AIAD. L'utilisateur a invoqué `/sdd` avec des argumen
 
 ## Notes d'architecture
 
-- **Pourquoi les corps sont hors de `.claude/commands/`** : Claude Code charge le frontmatter de chaque fichier de `commands/` (et de ses sous-dossiers) dans le system prompt à froid. En stockant les 13 prompts SDD dans `.claude/sdd/`, ils sont chargés **uniquement à la demande** via `Read` — c'est la condition pour atteindre la cible de -70% sur le cold-start.
+- **Pourquoi les corps sont hors de `.claude/commands/`** : Claude Code charge le frontmatter de chaque fichier de `commands/` (et de ses sous-dossiers) dans le system prompt à froid. En stockant les 19 prompts SDD dans `.claude/sdd/`, ils sont chargés **uniquement à la demande** via `Read` — c'est la condition pour atteindre la cible de -70% sur le cold-start.
 - Les anciens alias plats (`/sdd-init`, `/sdd-spec`, `/sdd-gate`, …) sont retirés depuis la v2.0. Si l'utilisateur en tape un, indique-lui la forme `/sdd <sub>`.
 - Aucun comportement métier n'est modifié — toute la logique reste dans les sous-commandes.
 

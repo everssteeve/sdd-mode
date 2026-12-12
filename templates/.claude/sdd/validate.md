@@ -29,6 +29,7 @@ La validation est **triple** : technique, fonctionnelle, gouvernance. Le code n'
 **Input** : SPEC-NNN implémentée + diff à valider.
 **Output** : verdict VALIDÉ / CORRECTIONS MINEURES / ÉCHEC + rapport triple.
 
+0. **Gate et preuves** : lis l'enregistrement de Gate (`npx aiad-sdd gate status <SPEC>`) et la dernière preuve (`/sdd verify <SPEC>`, `.aiad/evidence/<SPEC-ID>/derniere.json`). Gate non valide ou preuve absente, périmée ou non `PASS` : le verdict ne peut pas être VALIDÉ. Si un dossier existe, `npx aiad-sdd evidence check <SPEC>`.
 1. **Technique** : lance lint / types / tests / build et reporte en tableau.
 2. **Fonctionnel** : applique la skill `ears-validator` sur §3 ; coche chaque critère contre le code (pas seulement les tests).
 3. **Drift** : applique la skill `drift-detection`.
@@ -44,6 +45,10 @@ Affiche : *"Sonnet 4.6 est suffisant pour cette validation — pas besoin d'Opus
 ### Étape 1 — Identifier la SPEC et le code
 
 Demande quelle SPEC a été implémentée et identifie les fichiers modifiés (`git diff`, `git status`).
+
+### Étape 1 bis : Gate et dossier de preuves
+
+Lis `npx aiad-sdd gate status <SPEC>` (Gate ouverte par un humain, empreinte de la SPEC toujours valide) et la preuve de `/sdd verify <SPEC>`. Reporte les deux dans le rapport. Un VALIDÉ exige une Gate valide et une preuve `PASS` ; une preuve `CONDITIONAL` donne au mieux CORRECTIONS MINEURES, avec les contrôles facultatifs en échec listés. La preuve atteste l'exécution de commandes, pas la qualité des tests.
 
 ### Étape 2 — Validation Technique
 

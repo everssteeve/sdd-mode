@@ -38,7 +38,7 @@ L'Execution Gate est le **point de contrôle** entre une SPEC validée et le lan
    - Format `EARS` → mode **strict**. Si ≥ 1 violation → critère SQS 2 (Testabilité) = **0** forcé. Si 0 violation → **+1 bonus** sur critère 2 (plafonné à 1/1).
    - Format `prose` → mode indicatif (n'altère pas le SQS).
 4. Applique la skill `sqs-scoring` en lui passant le résultat du linter EARS.
-5. Si Gate **OUVERTE** → MAJ SPEC `ready` + `.aiad/specs/_index.md` + Context Engineering Budget pour la session agent.
+5. Si le scoring conclut à une Gate **OUVERTE** → c'est une **recommandation** : l'agent ne tient pas la Gate. Présente le score et demande à l'humain de l'enregistrer lui-même (étape 5 du mode guidé : `npx aiad-sdd gate open <SPEC> --by <nom> --sqs <n>`, que l'agent ne lance jamais). Une fois l'enregistrement fait : MAJ SPEC `ready` + `.aiad/specs/_index.md` + Context Engineering Budget pour la session agent.
 6. Si Gate **FERMÉE** → la skill produit le plan de remédiation. Statut reste `draft` ou `review`. Inviter à relancer après corrections (en mode EARS strict, lister les violations R1–R7 par critère).
 
 ## 📖 Mode guidé
@@ -86,9 +86,10 @@ npx aiad-sdd metrics record specs spec_id=SPEC-NNN-N-slug sqs_score=4 gate_resul
 
 `gate_result` vaut `open` ou `closed`. Une Gate `INCONNUE` s'enregistre `closed`.
 
-### Étape 5 — Si Gate OUVERTE
+### Étape 5 : si le scoring conclut à une Gate OUVERTE
 
-1. Statut SPEC → `ready`
+0. **Enregistrement humain (obligatoire avant `ready`)**. Ouvrir la Gate est une décision humaine, jamais celle de l'agent. Arrête-toi et dis : « Le score proposé est X/5. Pour ouvrir la Gate, lance toi-même, dans ton terminal : `npx aiad-sdd gate open <SPEC> --by "<ton nom>" --sqs <n>`. » La commande est refusée depuis une session d'agent, et en profil `regule` l'auteur de la SPEC ne peut pas être celui qui l'ouvre. L'enregistrement (`.aiad/gates/`) est lié à l'empreinte de la SPEC : modifier la SPEC ensuite l'invalide. Reprends quand l'humain confirme, puis vérifie : `npx aiad-sdd gate status <SPEC>` doit rendre une Gate ouverte et valide. Si l'état est `absente`, `invalidee` ou `irreguliere`, la Gate n'est pas ouverte.
+1. Statut SPEC → `ready` (seulement si `gate status` est valide)
 2. MAJ `.aiad/specs/_index.md` (score SQS, format)
 3. Préparer le Context Engineering Budget :
    - Liste des fichiers à injecter

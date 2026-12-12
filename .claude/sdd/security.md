@@ -28,7 +28,7 @@ Tu es un Product Engineer AIAD. L'utilisateur veut un audit de sécurité du cod
 **Input** : SPEC-NNN concernée + fichiers implémentés.
 **Output** : rapport persisté dans `.aiad/metrics/security/YYYY-MM-DD-SPEC-NNN.md`.
 
-1. Recommander Opus 4.8 si pas déjà actif.
+1. Recommander Opus 4.8 si pas déjà actif. Lire l'enregistrement de Gate (`npx aiad-sdd gate status <SPEC>`) et le dossier de preuves (`.aiad/evidence/<SPEC-ID>/`, `npx aiad-sdd evidence check <SPEC>` s'il existe) : les citer dans le rapport, et signaler comme risque une Gate absente ou invalidée, ou des contrôles de secrets et de dépendances absents de `.aiad/verify.json`.
 2. Parcourir les **4 axes** : OWASP / secrets / permissions agents / conformité.
 3. Pour l'axe 4 (conformité), appliquer la skill `regulatory-veto`.
 4. Produire le rapport : risques critiques / moyens / bonnes pratiques confirmées.

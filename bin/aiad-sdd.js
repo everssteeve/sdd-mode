@@ -299,6 +299,19 @@ const OPTIONS_SCHEMA = {
   diff: { type: 'string' },
   base: { type: 'string' },
   at: { type: 'string' },
+  // (SPEC-040) gate, verify, evidence, mission (lib/cli-v2.js)
+  by: { type: 'string' },
+  sqs: { type: 'string' },
+  note: { type: 'string' },
+  only: { type: 'string' },
+  git: { type: 'boolean' },
+  title: { type: 'string' },
+  tokens: { type: 'string' },
+  hours: { type: 'string' },
+  cost: { type: 'string' },
+  after: { type: 'string' },
+  failures: { type: 'string' },
+  remove: { type: 'boolean' },
 };
 
 let parsed;
@@ -416,9 +429,14 @@ const AIDE = `
     gate-precheck <spec>   Pré-contrôle déterministe de la Gate — périmètre d'exécution, seuil d'arrêt (exit 0/1/2) [--json]
     mini-gate <spec>       Mini-gate par tranche (§3.6) — --phase N (ou --all) → PASS|CONDITIONAL|FAIL|JNSP (exit 0/1/2)
     exec-status <spec>     Avancement d'un plan d'exécution phasé (§3.6) — marqueurs [ ][~][x][!][-] (--json)
+    gate <sub> <spec>      Enregistrement de Gate décidé par un humain — open|status|close|list (exit 0/1/2)
+    verify <spec>          Exécute les contrôles de .aiad/verify.json et conserve la preuve (exit 0/1/2)
+    evidence <sub> <spec>  Dossier de preuves d'un changement — pack|check (exit 0/1/2)
+    mission <sub> [id]     Missions : plan d'exécution borné d'un Intent — new|lot|budget|stop-criteria|checkpoint-plan|plan|approve|status|next|start|submit|log|checkpoint|suspend|resume|abandon|list
+    mcp                    Serveur MCP local (stdio) : état de la démarche pour les harness agentiques
     trace [options]       Génère la matrice Intent ↔ SPEC ↔ Code ↔ Tests
     dashboard [options]   Génère le dashboard HTML multi-pages dans dashboard/
-    emit-rules [options]  Régénère AGENTS.md, CLAUDE.md, .cursor/rules/, .codex/, GEMINI.md
+    emit-rules [options]  Régénère AGENTS.md, CLAUDE.md, .cursor/rules/, .codex/, GEMINI.md, .kilo/, .opencode/
     help                  Affiche cette aide
 
   Options init :
@@ -457,8 +475,33 @@ const AIDE = `
                           par le code mais absente de .aiad/specs/). À combiner avec --dry-run
                           pour aperçu, ou exécution directe pour générer les squelettes.
 
+  Options gate / verify / evidence / mission / mcp (SPEC-040) :
+    gate open <SPEC> --by <nom> --sqs <0-5> [--note <texte>]   Ouvre la Gate (humain seulement)
+    gate status <SPEC> [--git]   État de la Gate (alias : gate verify) · --git rejoue le contrôle du commit
+    gate close <SPEC> --by <nom> [--note <motif>]              Ferme la Gate (humain seulement)
+    gate list                    État de la Gate de chaque SPEC
+    verify <SPEC> [--only <id,id>]   Lance les contrôles déclarés (--only : sous-ensemble, preuve partielle)
+    evidence pack <SPEC>         Assemble .aiad/evidence/<SPEC>/dossier.json (Intent, SPEC, Gate, preuve)
+    evidence check <SPEC>        Recalcule les empreintes du dossier
+    mission new --title <t> --intent <INTENT-NNN> --by <auteur>   Crée un contrat brouillon à remplir
+    mission lot add <MISSION-ID> <LOT-ID> --spec <SPEC-ID> [--title <t>] [--after <LOT,LOT>]   Ajoute un lot (brouillon seulement)
+    mission lot remove <MISSION-ID> <LOT-ID>   Retire un lot (refusé si un autre lot en dépend)
+    mission budget <MISSION-ID> [--tokens n] [--hours n] [--cost n]   Fixe le budget (plafonds)
+    mission stop-criteria <MISSION-ID> --failures <n>   Arrêt après n échecs de vérification consécutifs
+    mission checkpoint-plan <MISSION-ID> <vague> [--remove]   Déclare (ou retire) un point humain après une vague
+    mission plan <MISSION-ID>      Vagues calculées, budget, points humains, erreurs de contrat restantes
+    mission approve|resume <MISSION-ID> --by <nom> [--note]       Humain seulement
+    mission suspend|abandon <MISSION-ID> --by <nom> --note <motif>   (abandon : humain seulement)
+    mission status|next <MISSION-ID>        État faisant foi · lots à lancer
+    mission start|submit <MISSION-ID> <LOT-ID>   Démarre un lot prêt · le soumet à la vérification
+    mission log <MISSION-ID> [--tokens n] [--hours n] [--cost n] [--note]   Consommation déclarée
+    mission checkpoint <MISSION-ID> <vague> --by <nom> [--note]   Franchit un point humain
+    mission list                 Missions du projet
+    mcp                          Serveur MCP stdio : rien d'autre que du JSON-RPC sur la sortie standard
+    --json (toutes) : résultat complet sur la sortie standard. Exit : 0 PASS, 1 FAIL ou erreur d'usage, 2 JNSP.
+
   Options emit-rules :
-    --runtime <list>      Runtimes ciblés — claude-code|cursor|codex|copilot|gemini|kiro|all
+    --runtime <list>      Runtimes ciblés — claude-code|cursor|codex|copilot|gemini|kiro|kilo|opencode|all
                           (séparés par virgule, défaut : all)
     --check               Mode CI — exit 1 si divergence avec AGENT-GUIDE
 
@@ -1232,6 +1275,13 @@ async function main() {
         }
       }
       exit(r.code);
+      break;
+    }
+
+    case 'gate': case 'verify': case 'evidence': case 'mission': case 'mcp': {
+      // SPEC-040 : toute la logique est dans lib/cli-v2.js (aucun process.exit dans lib).
+      const codeV2 = await (await import('../lib/cli-v2.js')).executerCommandeV2(command, { positionals: positionals.slice(1), values, projetDir: cwd() });
+      if (codeV2 !== 0) exit(codeV2);
       break;
     }
 
@@ -3860,7 +3910,7 @@ async function main() {
         'review', 'suggest-annotations', 'suggest-tests', 'export', 'storybook', 'cert',
         'marketplace', 'audit', 'provenance', 'hook-stats', 'dinum', 'sovereignty', 'adrs', 'dora', 'self-update', 'standup', 'brief', 'badge', 'gitlab', 'azure', 'webhooks', 'reflect', 'negotiate', 'refactor-spec', 'spec-version', 'archive', 'sla', 'completion', 'tour', 'pii-scan', 'backup', 'restore', 'offline', 'bitbucket', 'ci-template', 'github-app', 'anonymize', 'plugin', 'hooks-init', 'schema', 'org', 'rbac', 'tutorial', 'help', 'version',
         'canary', 'memory', 'cycle', 'statusline', 'cross-model', 'hooks-config', 'proportionality', 'sunset',
-        'track', 'footprint',
+        'track', 'footprint', 'gate', 'verify', 'evidence', 'mission', 'mcp',
       ];
       const indice = indiceVoulaisTuDire(command, COMMANDES_VALIDES, { max: 2 });
       const ligneIndice = indice ? `  ${indice}\n\n` : '';

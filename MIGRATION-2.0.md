@@ -85,6 +85,43 @@ Node 22 au minimum (Node 18 et 20 ne sont plus maintenus).
 
 Les guides RGAA, RGESN, AI Act et RGPD ont été corrigés après vérification sur les textes officiels (dates d'arrêtés, base légale et montants des sanctions, délais de signalement des incidents graves, seuils CSRD). `update` sauvegarde vos adaptations locales avant d'écraser ; reportez-les dans les guides mis à jour. Le détail figure dans le journal « Évolutions du document » de chaque guide.
 
+## Nouveautés et ce qu'elles changent pour un projet existant
+
+Rien ci-dessous n'est obligatoire : sans `profil`, sans `verify.json` et sans mission, votre cycle SPEC, Gate, exécution reste ce qu'il était. Le détail de chaque capacité est dans la SPEC citée.
+
+### L'ouverture de la Gate s'enregistre (SPEC-040-1)
+
+- **Avant** : « Gate ouverte » était une ligne de statut dans la SPEC, que n'importe quel agent pouvait écrire.
+- **Maintenant** : un humain lance `aiad-sdd gate open <SPEC> --by <nom> --sqs <n>`. L'enregistrement (`.aiad/gates/<SPEC>.json`) porte l'empreinte de la SPEC approuvée : modifier la SPEC l'invalide. `gate status <SPEC> [--git]`, `gate close` et `gate list` complètent. `/sdd exec` vérifie `gate status` avant d'écrire du code ; `/sdd gate` s'arrête et demande à l'humain de lancer l'enregistrement.
+- **À faire** : versionnez `.aiad/gates/`. Les SPEC déjà `ready` n'ont pas d'enregistrement : rouvrez leur Gate si vous voulez que `/sdd exec` les accepte.
+
+### Des preuves d'exécution (SPEC-040-2)
+
+`aiad-sdd verify <SPEC>` lance les contrôles que vous déclarez dans `.aiad/verify.json` (tests, lint, analyse statique, dépendances, secrets) et conserve la sortie, le code retour et une empreinte dans `.aiad/evidence/`. `evidence pack` et `evidence check` assemblent et vérifient le dossier d'une SPEC. `update` crée un `verify.json` d'exemple (`npm test`, `npm run lint`) s'il manque et n'écrase jamais le vôtre : **adaptez-le** à votre pile. Les commandes qu'il contient s'exécutent par un shell, comme des scripts npm : relisez-les en revue.
+
+### Les missions (SPEC-040-3)
+
+Pour un Intent trop ambitieux pour une SPEC : `aiad-sdd mission new`, puis `approve`, `next`, `start`, `submit`, `checkpoint`, `status`, `log`, `suspend`, `resume`, `abandon`, `list`. Un lot est une SPEC, les lots s'exécutent par vagues, sous un budget et des points humains. L'approbation du contrat et le franchissement d'un point humain sont des décisions humaines. Côté agent : `/sdd mission` et `/sdd verify`. `update` crée `.aiad/missions/_index.md` s'il manque.
+
+### Le profil (`noyau` ou `regule`)
+
+Clé `profil` de `.aiad/config.yml`, commentée dans le gabarit ; absente, elle vaut `noyau`. `regule` impose la séparation des tâches (l'approbateur d'une Gate n'est pas l'auteur de la SPEC, l'approbateur d'une mission n'est pas son auteur) et une signature valide sur le commit de l'enregistrement pour `gate status --git`. C'est un choix d'organisation du travail, pas une conformité à un texte. `update` ne modifie pas votre `config.yml` : ajoutez la clé vous-même. `doctor` indique le profil lu et la présence de `verify.json` (information, jamais bloquant).
+
+### Un serveur MCP local (SPEC-040-4)
+
+`aiad-sdd mcp` (transport stdio) donne à un harness l'état de la démarche. Ses outils n'ouvrent aucune Gate et n'approuvent rien.
+
+### Deux runtimes de plus pour `emit-rules` (SPEC-040-5)
+
+`emit-rules --runtime all` crée désormais, en plus des cibles existantes, `.kilo/`, `.opencode/`, `kilo.jsonc` et `opencode.jsonc` (agents, commandes slash, serveur MCP, permissions). Si vous avez déjà un `kilo.jsonc` ou un `opencode.jsonc`, seules les clés AIAD sont fusionnées ; un fichier avec commentaires ou au format V2 n'est pas touché, un fichier `aiad.<runtime>.exemple.jsonc` est écrit à côté. `emit-rules --check` sans `--runtime` ne contrôle que les cibles déjà présentes : un projet existant n'est pas mis en échec par ces nouveaux fichiers. Pour les éviter : `--runtime claude-code,cursor,…` sans `all`.
+
+### Limites à connaître
+
+- Aucun harness Kilo Code ou OpenCode réel n'a chargé les fichiers générés : les formats ont été relevés dans leur documentation le 2026-12-12, pas essayés en session.
+- Les signatures du dossier de preuves sont des HMAC (secret partagé `AIAD_AUDIT_SECRET`), pas des signatures à clé publique : qui détient le secret peut signer.
+- La détection d'une session d'agent lit des variables d'environnement (`CLAUDECODE`, `AIAD_AGENT_SESSION`, …). Elle écarte l'erreur honnête, pas la fraude : un processus peut les effacer. Le contrôle opposable est celui rejoué en intégration continue (`gate status --git`), qui lit l'auteur, le message et la signature du commit.
+- Une preuve atteste qu'une commande a rendu tel code à tel instant, pas que les tests sont bons.
+
 ## Revenir en arrière
 
 ```bash
@@ -92,14 +129,14 @@ npm install --save-dev aiad-sdd@1.21
 npx aiad-sdd update
 ```
 
-Aucun format d'artefact (`.aiad/intents/`, `.aiad/specs/`, métriques) n'est modifié par la 2.0 : vos Intents et vos SPEC restent lisibles par la 1.21.
+Aucun format d'artefact (`.aiad/intents/`, `.aiad/specs/`, métriques) n'est modifié par la 2.0 : vos Intents et vos SPEC restent lisibles par la 1.21. Les fichiers ajoutés (`.aiad/gates/`, `.aiad/evidence/`, `.aiad/missions/`, `.aiad/verify.json`, `.kilo/`, `.opencode/`, `kilo.jsonc`, `opencode.jsonc`) ne sont pas connus de la 1.21 (relecture non rejouée) ; supprimez-les à la main si vous les voulez partis.
 
 ## Ce que la 2.0 ne fait pas encore
 
 Dit sans détour, pour que vous sachiez sur quoi vous pouvez compter :
 
-- L'ouverture de la Gate n'est pas encore un enregistrement signé par un humain : c'est une ligne de statut dans la SPEC.
-- `/sdd validate` et `/sdd security` reposent sur une relecture par l'agent ; l'exécution déterministe des tests et des analyseurs, avec conservation des preuves, n'est pas livrée.
+- L'enregistrement de Gate n'est pas une signature à clé publique : sa valeur opposable dépend du contrôle `gate status --git` rejoué en intégration continue et, en profil `regule`, de la signature des commits.
+- `/sdd validate` et `/sdd security` lisent maintenant l'enregistrement de Gate et le dossier de preuves, mais le jugement de conformité aux critères reste une relecture par l'agent ; une preuve `PASS` atteste l'exécution de commandes, pas la qualité des tests.
 - Windows n'est pas testé ; le hook pre-commit exige bash.
 - Le comportement des agents de rôle n'est pas mesuré par des évaluations rejouables.
 - Les guides de gouvernance n'ont pas été relus en entier par un juriste.

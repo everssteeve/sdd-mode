@@ -127,6 +127,13 @@ test('init complet — snapshot strict des familles de fichiers', silencerStdout
         '.github/workflows/aiad-emit-rules-check.yml',
       ],
       'multi-runtime': ['AGENTS.md', 'CLAUDE.md'],
+      'contrôle humain 2.0 (missions, preuves, Gates)': [
+        '.aiad/verify.json',
+        '.aiad/gates/.gitkeep',
+        '.aiad/missions/_index.md',
+        '.claude/sdd/mission.md',
+        '.claude/sdd/verify.md',
+      ],
     };
 
     for (const [famille, attendus] of Object.entries(familles)) {

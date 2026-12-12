@@ -103,3 +103,8 @@
 | SPEC-039-2 | Contrôle humain — premiers verrous opposables | INTENT-039 | prose | — | draft | — |
 | SPEC-039-3 | Diagnostics vrais et intégration continue verte dès l'installation | INTENT-039 | prose | — | draft | — |
 | SPEC-039-4 | Guides de gouvernance — corrections vérifiées sur sources primaires | INTENT-039 | prose | — | draft | — |
+| SPEC-040-1 | Enregistrement de Gate lié à l'empreinte de la SPEC | INTENT-040 | prose | — | draft | — |
+| SPEC-040-2 | Preuves d'exécution et dossier de preuves — verify et evidence | INTENT-040 | prose | — | draft | — |
+| SPEC-040-3 | Missions — le contrat d'exécution d'un Intent ambitieux | INTENT-040 | prose | — | draft | — |
+| SPEC-040-4 | Serveur MCP local — l'état de la démarche pour tout harness agentique | INTENT-040 | prose | — | draft | — |
+| SPEC-040-5 | Runtimes Kilo Code et OpenCode — première marche de Timonier | INTENT-040 | prose | — | draft | — |

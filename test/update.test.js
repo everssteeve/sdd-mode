@@ -105,3 +105,26 @@ test('update --sans-gouvernance — ne touche pas la gouvernance', silencerStdou
     rmSync(dir, { recursive: true, force: true });
   }
 }));
+
+test('update — apporte verify.json, gates/ et missions/ à un projet 1.x sans écraser verify.json', silencerStdout(async () => {
+  const dir = projetTemp();
+  try {
+    await init(dir, {});
+    // Simule un projet 1.x : aucun des gabarits 2.0 n'existe.
+    rmSync(join(dir, '.aiad', 'verify.json'));
+    rmSync(join(dir, '.aiad', 'gates'), { recursive: true });
+    rmSync(join(dir, '.aiad', 'missions'), { recursive: true });
+    await update(dir, {});
+    assert.ok(existsSync(join(dir, '.aiad', 'verify.json')), 'verify.json créé');
+    assert.ok(existsSync(join(dir, '.aiad', 'gates', '.gitkeep')), 'gates/ créé');
+    assert.ok(existsSync(join(dir, '.aiad', 'missions', '_index.md')), 'missions/_index.md créé');
+
+    // Un verify.json propre à l'équipe n'est jamais écrasé.
+    const perso = '{ "controles": [{ "id": "mien", "commande": "make test" }] }\n';
+    writeFileSync(join(dir, '.aiad', 'verify.json'), perso);
+    await update(dir, {});
+    assert.equal(readFileSync(join(dir, '.aiad', 'verify.json'), 'utf-8'), perso);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}));

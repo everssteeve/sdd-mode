@@ -381,3 +381,28 @@ test('CLI doctor --quiet --strict-sante=999 (fail) → stderr message + exit 1',
     assert.match(r.stderr, /Strict santé échoué.*50.*80/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('doctor — verify.json et profil : contrôles informatifs, jamais bloquants', silencerStdout(async () => {
+  const dir = tmp();
+  try {
+    await init(dir, {});
+    let r = await diagnostiquer(dir);
+    assert.equal(trouverCheck(r, 'verify:config').ok, true);
+    assert.match(trouverCheck(r, 'profil').message, /non déclaré/);
+
+    rmSync(join(dir, '.aiad', 'verify.json'));
+    writeFileSync(join(dir, '.aiad', 'config.yml'), 'profil: regule\n');
+    r = await diagnostiquer(dir);
+    const v = trouverCheck(r, 'verify:config');
+    assert.equal(v.ok, false);
+    assert.equal(v.severity, 'info', 'absence de verify.json : informatif, non bloquant');
+    assert.equal(trouverCheck(r, 'profil').message, 'profil déclaré : regule');
+
+    writeFileSync(join(dir, '.aiad', 'verify.json'), '{ "controles": "non" }');
+    r = await diagnostiquer(dir);
+    assert.equal(trouverCheck(r, 'verify:config').severity, 'info');
+    assert.match(trouverCheck(r, 'verify:config').message, /invalide/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}));

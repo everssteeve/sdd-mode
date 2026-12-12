@@ -818,6 +818,16 @@ Exemples :
 
 ---
 
+## Nouveautés 2.0 : Gate enregistrée, preuves et missions
+
+Le parcours ci-dessus reste le même. La 2.0 ajoute trois choses, toutes optionnelles pour un projet qui démarre.
+
+- **La Gate s'enregistre.** Après `/sdd gate`, l'agent vous donne un score proposé et s'arrête. C'est vous qui ouvrez la Gate, dans votre terminal : `npx aiad-sdd gate open SPEC-001-1 --by "Votre Nom" --sqs 4`. `/sdd exec` lit ensuite `npx aiad-sdd gate status SPEC-001-1` avant d'écrire du code. Modifier la SPEC invalide l'enregistrement.
+- **Le « fait » demande une preuve.** Déclarez vos contrôles dans `.aiad/verify.json`, puis `/sdd verify` (ou `npx aiad-sdd verify SPEC-001-1`). Seul un `PASS` autorise l'agent à dire « vérifié ». `/sdd validate` et `/sdd security` lisent la preuve et l'enregistrement de Gate.
+- **Les gros Intents se conduisent par missions.** `/sdd mission` cadre un Intent ambitieux en lots (une SPEC chacun), les range en vagues et conduit la vague courante. Vous approuvez le contrat (`mission approve`) et franchissez les points humains (`mission checkpoint`) : l'agent ne le fait jamais.
+
+Détail et limites : [MIGRATION-2.0.md](MIGRATION-2.0.md).
+
 ## Référence rapide
 
 ### Index des commandes

@@ -7,6 +7,35 @@
 > Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 > Versionnage : [SemVer 2.0.0](https://semver.org/lang/fr/).
 
+## [Non publié] (2.0)
+
+> Ajouts de la 2.0 postérieurs à la 2.0.0-rc.1, pas encore publiés. Détail et limites : [MIGRATION-2.0.md](MIGRATION-2.0.md).
+
+### Ajouté
+
+- **gate** : enregistrement humain de la Gate, lié à l'empreinte de la SPEC (`aiad-sdd gate open | status | close | list`, enregistrements dans `.aiad/gates/`). Refusé depuis une session d'agent détectée par l'environnement ; en profil `regule`, l'approbateur n'est pas l'auteur de la SPEC.
+- **verify** : `aiad-sdd verify <SPEC>` lance les contrôles de `.aiad/verify.json` et conserve les preuves dans `.aiad/evidence/` ; `aiad-sdd evidence pack | check` assemble et vérifie le dossier de preuves.
+- **mission** : contrat d'exécution d'un Intent ambitieux (lots = SPEC en vagues, budget, critères d'arrêt, points humains) : `aiad-sdd mission new | approve | status | next | start | submit | log | checkpoint | suspend | resume | abandon | list`.
+- **mission** : composition du contrat d'un brouillon en ligne de commande, sans éditer `mission.json` : `aiad-sdd mission lot add | lot remove | budget | stop-criteria | checkpoint-plan | plan`. Chaque commande revalide le contrat et refuse ce qui le rendrait incohérent ; tout est refusé une fois la mission approuvée. Ce sont des gestes de préparation, ouverts aux agents ; `approve` reste humain.
+- **mcp** : `aiad-sdd mcp`, serveur MCP local (stdio) qui expose l'état de la démarche ; il n'ouvre aucune Gate et n'approuve rien.
+- **emit-rules** : runtimes `kilo` et `opencode`. `--runtime all` crée désormais `.kilo/`, `.opencode/`, `kilo.jsonc` et `opencode.jsonc`.
+- **commands** : `/sdd mission` et `/sdd verify`.
+- **config** : clé `profil` (`noyau` | `regule`) dans `.aiad/config.yml`, commentée dans le gabarit.
+- **init** : installe `.aiad/verify.json` (exemple), `.aiad/gates/` et `.aiad/missions/`.
+- **doctor** : deux contrôles informatifs, jamais bloquants (`verify:config`, `profil`).
+
+### Modifié
+
+- **commands** : `/sdd gate` s'arrête et demande à l'humain de lancer `gate open` ; `/sdd exec` vérifie `gate status` avant d'écrire du code ; `/sdd validate` et `/sdd security` lisent l'enregistrement de Gate et le dossier de preuves.
+- **update** : apporte `verify.json`, `gates/` et `missions/_index.md` aux projets 1.x, sans jamais écraser un fichier existant.
+- **emit-rules** : `--check` sans `--runtime` ne contrôle que les cibles déjà présentes (les nouveaux runtimes ne font pas échouer un projet existant).
+
+### Limites
+
+- Aucun harness Kilo Code ou OpenCode réel n'a chargé les fichiers générés.
+- Les signatures du dossier de preuves sont des HMAC (secret partagé), pas des signatures à clé publique.
+- La détection de session d'agent lit des variables d'environnement : elle n'est pas une barrière opposable. Le contrôle opposable est `gate status --git` rejoué en intégration continue.
+
 ## [2.0.0-rc.1] — 2026-11-17
 
 > Version candidate, publiée sur le canal `next` (`npm install aiad-sdd@next`). Elle n'est pas servie par défaut.
