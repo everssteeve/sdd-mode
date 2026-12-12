@@ -19,7 +19,8 @@ function donnees(racine, surcharge = {}) {
   return {
     projet: { nom: 'Mon App', version: '0.3.0', racine, genere: '2026-11-15T10:00:00.000Z' },
     fondamentaux: [{ nom: 'ARCHITECTURE.md', chemin: '.aiad/ARCHITECTURE.md', titre: 'Archi', present: true, rempli: true, tailleKo: 2 }],
-    intents: [{ id: 'INTENT-001', titre: 'A', statut: 'active', date: '2026-11-10' }, { id: 'INTENT-002', titre: 'B', statut: 'draft', date: '2026-11-12' }],
+    // Date relative : un Intent actif daté en dur devient « zombie » avec le temps et fausse le compte des signaux.
+    intents: [{ id: 'INTENT-001', titre: 'A', statut: 'active', date: new Date(Date.now() - 2 * 86400000).toISOString().slice(0, 10) }, { id: 'INTENT-002', titre: 'B', statut: 'draft', date: '2026-11-12' }],
     specs: [
       { id: 'SPEC-001-1-a', titre: 'Alpha', parentIntent: 'INTENT-001', statut: 'ready', sqs: 5 },
       { id: 'SPEC-001-2-b', titre: 'Beta <x>', parentIntent: 'INTENT-001', statut: 'draft', sqs: 3 },
