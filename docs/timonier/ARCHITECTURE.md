@@ -9,7 +9,7 @@
 
 ```
 +----------------------------------------------------------------+
-| Serveur d'équipe (marche 2, proposé)                           |
+| Serveur d'équipe (marche 2, prototype non publié)              |
 | registre, identité, politiques, agents en arrière-plan         |
 +----------------------------------------------------------------+
 | Application Timonier (marche 1, prototype non publié)          |

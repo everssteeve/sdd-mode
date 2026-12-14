@@ -12,7 +12,7 @@
   - *socle* : attendue du harness (OpenCode, Kilo ou Claude Code). Sauf mention, c'est une **hypothèse** à vérifier lors des essais : l'étude n'établit pour OpenCode que le cœur serveur, le SDK, les plugins et la TUI (§ 2.1).
   - *AIAD-SDD, livré* : présent dans le paquet `aiad-sdd`.
   - *marche 0, écrit* : écrit, testé et branché dans la ligne de commande le 2026-12-12, publié avec aiad-sdd 2.0.0. Essayé dans OpenCode 1.19.6 le 2026-12-14, pas dans Kilo Code.
-  - *marche 1* ou *marche 2* : proposé, non développé.
+  - *marche 1* ou *marche 2* : prototype local non publié pour une partie (garde de Gate, tableau de bord, registre d'équipe, journal commun, constats de séparation des tâches, exécutions hors poste sans bac à sable) ; le reste est proposé, non développé. Le SSO et les politiques d'organisation ne sont pas développés.
   - *hors périmètre* : avec la raison.
 
 ## 1. Fonctionnalités de référence du marché
