@@ -12,7 +12,7 @@
 | Serveur d'équipe (marche 2, proposé)                           |
 | registre, identité, politiques, agents en arrière-plan         |
 +----------------------------------------------------------------+
-| Application Timonier (marche 1, proposée)                      |
+| Application Timonier (marche 1, prototype non publié)          |
 | vue mission, file des décisions, journal, routage de modèles   |
 +----------------------------------------------------------------+
 | Harness : OpenCode / Kilo / Claude Code                        |
@@ -130,7 +130,7 @@ Règle de fork en marche 1 : diverger le moins possible, loger en plugin tout ce
 
 ## 10. Ce qui reste à prouver avant la marche 1
 
-1. Essais réels de la marche 0 dans OpenCode et dans Kilo : aucun n'est consigné à ce jour.
+1. Essais réels de la marche 0 : fait dans OpenCode 1.19.6 le 2026-12-14 (chargement des agents, commandes, permissions et du serveur MCP ; refus d'écriture sans Gate). Pas encore dans Kilo.
 2. Les points d'extension suffisent-ils pour la vue mission et la file des décisions ? Si oui, pas de fork.
 3. Coût d'un rebase sur OpenCode pendant sa refonte v2 : à mesurer.
 4. Format des agents, commandes et permissions de chaque harness : à lire dans leur documentation, l'étude ne le détaille pas.

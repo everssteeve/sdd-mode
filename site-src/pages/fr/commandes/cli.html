@@ -129,7 +129,7 @@ npx aiad-sdd emit-rules --check          # CI : ne contrôle que les cibles déj
       <p>Chaque runtime reçoit trois agents (<code>aiad-pe</code>, <code>aiad-relecteur</code>, <code>aiad-verificateur</code>), cinq commandes slash et une configuration (<code>kilo.jsonc</code> ou <code>opencode.jsonc</code>) qui déclare le serveur MCP et des permissions. Une configuration existante est fusionnée si c'est du JSON pur ; avec commentaires ou au format V2 d'OpenCode, elle n'est pas touchée et un fichier <code>aiad.&lt;runtime&gt;.exemple.jsonc</code> est écrit à côté.</p>
       <div class="callout warn">
         <span class="callout-title">Limites</span>
-        <p>Aucune session réelle de Kilo Code ou d'OpenCode n'a chargé ces fichiers. Les permissions d'un harness ne sont pas un contrôle opposable : un script lancé depuis le shell les contourne. Le contrôle opposable reste celui rejoué en intégration continue.</p>
+        <p>OpenCode 1.19.6 a chargé ces fichiers en session réelle le 14 décembre 2026 ; Kilo Code n'a pas encore été essayé. Les permissions d'un harness ne sont pas un contrôle opposable : un script lancé depuis le shell les contourne. Le contrôle opposable reste celui rejoué en intégration continue.</p>
       </div>
       <p>Toutes ces commandes acceptent <code>--json</code> (résultat complet sur la sortie standard) et suivent les <a href="#exit-codes">exit codes</a> 0, 1 et 2.</p>
 

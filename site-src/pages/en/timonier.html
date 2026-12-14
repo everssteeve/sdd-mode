@@ -1,6 +1,6 @@
 <!--meta
 title: Timonier: the Product Engineer's tool for steering agents | AIAD
-description: Timonier is the tool that equips the AIAD approach. Its first step arrives with aiad-sdd 2.0 and works in Kilo Code, OpenCode and Claude Code without modifying them. The later steps are proposals. What exists, what is proposed, and why we are not starting from a fork.
+description: Timonier is the tool that equips the AIAD approach. Its first step arrives with aiad-sdd 2.0 and works in Kilo Code, OpenCode and Claude Code without modifying them. The application exists as an unpublished prototype on OpenCode. What exists, what is proposed, and why we are not starting from a fork.
 alt: fr/timonier.html
 -->
 <header class="page-tete">
@@ -13,7 +13,7 @@ alt: fr/timonier.html
   <div class="split inverse">
     <div>
       <p class="kicker">Where we are</p>
-      <h2 id="t-etat">One step delivered, two proposed</h2>
+      <h2 id="t-etat">One step delivered, one prototype, one proposal</h2>
       <p class="section-lede">Each step is useful on its own. For each one we say what exists and what remains an intention.</p>
     </div>
     <aside class="note-marge">
@@ -30,13 +30,14 @@ alt: fr/timonier.html
 <pre class="terminal" tabindex="0" aria-label="Installing the Timonier Pack"><code><span class="inv">$</span> npx aiad-sdd emit-rules --runtime kilo
 <span class="inv">$</span> npx aiad-sdd emit-rules --runtime opencode
 <span class="inv">$</span> npx aiad-sdd mcp   <span class="dim"># local MCP server, launched by the harness</span></code></pre>
-        <p><strong>Known limit.</strong> The generated files follow the formats documented by Kilo and OpenCode, and are covered by tests. No real session of either tool has loaded them yet: that trial is the first exit criterion of this step.</p>
+        <p><strong>Real trial.</strong> On 14 December 2026, OpenCode 1.19.6 loaded the generated files: three agents, five commands, the permissions, the MCP server connected. <strong>Known limit.</strong> A single model and a single version were tried, and Kilo Code has not been tried yet.</p>
       </div>
     </li>
     <li>
       <div>
-        <h3>Timonier, the application <span class="etat propose">proposed</span></h3>
-        <p>A mission view and a queue of pending human decisions, on top of OpenCode's server core. It will only be built if step 0 shows what the extension points do not allow.</p>
+        <h3>Timonier, the application <span class="etat propose">prototype, unpublished</span></h3>
+        <p>An OpenCode distribution, with no fork. A plugin refuses code writes while no Gate is open, asking <code>aiad-sdd</code> for the verdict. A local, read-only board shows the decisions waiting for a person, the missions, the Gates and the agent's log.</p>
+        <p>Tried in a real session on 14 December 2026: with no Gate, the write is refused and logged; once a person has opened the Gate, it goes through. <strong>Known limits.</strong> A write made by a shell command escapes the guard, the guard does not tie the written file to the Gate's SPEC, and no mission has yet been run end to end by an agent.</p>
       </div>
     </li>
     <li>

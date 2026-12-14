@@ -129,7 +129,7 @@ npx aiad-sdd emit-rules --check          # CI: only checks targets already prese
       <p>Each runtime gets three agents (<code>aiad-pe</code>, <code>aiad-relecteur</code>, <code>aiad-verificateur</code>), five slash commands and a configuration (<code>kilo.jsonc</code> or <code>opencode.jsonc</code>) that declares the MCP server and permissions. An existing configuration is merged if it is plain JSON; with comments or in OpenCode's V2 format it is left untouched and an <code>aiad.&lt;runtime&gt;.exemple.jsonc</code> file is written beside it.</p>
       <div class="callout warn">
         <span class="callout-title">Limits</span>
-        <p>No real Kilo Code or OpenCode session has loaded these files. A harness's permissions are not an enforceable control: a script launched from the shell gets around them. The enforceable check remains the one replayed in continuous integration.</p>
+        <p>OpenCode 1.19.6 loaded these files in a real session on 14 December 2026; Kilo Code has not been tried yet. A harness's permissions are not an enforceable control: a script launched from the shell gets around them. The enforceable check remains the one replayed in continuous integration.</p>
       </div>
       <p>All these commands accept <code>--json</code> (full result on standard output) and follow <a href="#exit-codes">exit codes</a> 0, 1 and 2.</p>
 

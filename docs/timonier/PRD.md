@@ -1,7 +1,7 @@
 # Timonier : dossier de conception (PRD)
 
 **Date** : 2026-12-12
-**Statut** : proposition soumise à l'auteur. Rien n'est développé au-delà de la marche 0, elle-même écrite, testée et publiée avec aiad-sdd 2.0.0, sans essai dans un harness réel (§ 6).
+**Statut** : proposition soumise à l'auteur. La marche 0 est écrite, testée et publiée avec aiad-sdd 2.0.0, et essayée dans OpenCode 1.19.6 le 2026-12-14 (pas dans Kilo Code). La marche 1 existe en prototype local non publié (Timonier 0.1.0, distribution d'OpenCode sans fork, socle choisi par l'auteur le 2026-12-14). La marche 2 reste une proposition (§ 6).
 **Intent parent** : INTENT-040
 **Rédaction** : agent. Faits de marché : RESEARCH-042 (`.aiad/research/`), non contre-vérifié par un tiers.
 **Nom** : « Timonier », proposé (le cap est fixé par un humain, le timonier le tient). Nom npm libre le 2026-12-12 ; marques et domaines non vérifiés (RESEARCH-042 § 2.5).
