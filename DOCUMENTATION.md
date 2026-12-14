@@ -2,11 +2,11 @@
 ---
 title: aiad-sdd — Documentation utilisateur
 generated-by: aiad-sdd docs
-version: 2.0.0
-source-hash: 28dbcecbb813815b
+version: 2.0.1
+source-hash: 0b083574c736944c
 ---
 
-# aiad-sdd — Documentation utilisateur (v2.0.0)
+# aiad-sdd — Documentation utilisateur (v2.0.1)
 
 > Cette documentation est **régénérée à chaque changement** des sources de vérité (CLI, commandes slash, skills, gouvernance, conventions d'annotations). Toute édition manuelle sera écrasée. Pour modifier le contenu : édite la source puis relance `npx aiad-sdd docs`. Le mode `npx aiad-sdd docs --check` est utilisable en CI pour bloquer les PR qui désynchronisent la doc.
 
@@ -25,7 +25,7 @@ source-hash: 28dbcecbb813815b
 Sortie de `aiad-sdd help` (extraite du bin pour rester à jour) :
 
 ```
-aiad-sdd v2.0.0 — Spec Driven Development pour Claude Code
+aiad-sdd v2.0.1 — Spec Driven Development pour Claude Code
   https://aiad.ovh
 
   Commandes :
@@ -406,4 +406,4 @@ Un assistant par responsabilité AIAD, lancé en session principale (`claude --a
 
 ---
 
-*Document régénéré automatiquement — source-hash `28dbcecbb813815b`, package v2.0.0.*
+*Document régénéré automatiquement — source-hash `0b083574c736944c`, package v2.0.1.*

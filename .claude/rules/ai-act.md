@@ -5,7 +5,7 @@ paths:
   - "**/llm/**"
   - "**/models/**"
   - "**/agents/**"
-generated-by: aiad-emit-rules v2.0.0
+generated-by: aiad-emit-rules v2.0.1
 source-hash: d2be4814c73b1607
 ---
 

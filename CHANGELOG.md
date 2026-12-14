@@ -7,6 +7,12 @@
 > Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 > Versionnage : [SemVer 2.0.0](https://semver.org/lang/fr/).
 
+## [2.0.1] — 2026-12-14
+
+### Corrigé
+
+- **mission** : le lot d'exemple `L1` posé par `mission new` ne pouvait ni se retirer (« une mission porte au moins un lot ») ni se remplacer (« identifiant déjà pris »). `mission lot add <ID> L1 --spec <SPEC>` prend maintenant sa place, et `mission lot remove` peut vider un brouillon : le contrat est alors incomplet et `approve` le refuse toujours. Un vrai lot n'est jamais écrasé.
+
 ## [2.0.0] — 2026-12-12
 
 > Ajouts de la 2.0 postérieurs à la 2.0.0-rc.1. Détail et limites : [MIGRATION-2.0.md](MIGRATION-2.0.md).
