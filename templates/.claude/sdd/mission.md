@@ -55,7 +55,7 @@ Sans sous-usage, lis `npx aiad-sdd mission list` et demande à l'humain ce qu'il
 2. Propose le graphe dans le chat : lots, dépendances, vagues. Un lot qui n'en attend aucun va en vague 1 ; un lot suit la plus tardive de ses dépendances. Signale les lots d'une même vague qui touchent les mêmes fichiers.
 3. Propose, sans les imposer : un budget (au moins une dimension parmi tokens, durée, coût), un nombre d'échecs consécutifs avant arrêt (3 par défaut) et les vagues à clore par un point humain. Marque comme point humain toute vague après laquelle une erreur coûterait cher.
 4. Quand l'humain valide, compose le contrat avec les commandes, jamais en éditant `mission.json` (tu n'écris jamais `approbation`, `etats`, `points_franchis` ni `consommation`). Chaque commande revalide le contrat et refuse ce qui le rendrait incohérent :
-   - `npx aiad-sdd mission lot add <ID> <LOT> --spec <SPEC> [--title "<titre>"] [--after <LOT,LOT>]` : un lot par SPEC ; ajoute les vrais lots **avant** de retirer le lot d'exemple avec `npx aiad-sdd mission lot remove <ID> L1` ;
+   - `npx aiad-sdd mission lot add <ID> <LOT> --spec <SPEC> [--title "<titre>"] [--after <LOT,LOT>]` : un lot par SPEC ; le lot d'exemple `L1` du gabarit se remplace en ajoutant un lot `L1`, ou se retire avec `npx aiad-sdd mission lot remove <ID> L1` ;
    - `npx aiad-sdd mission lot remove <ID> <LOT>` : refusé tant qu'un autre lot l'attend ;
    - `npx aiad-sdd mission budget <ID> [--tokens n] [--hours n] [--cost n]` : au moins une dimension, nombre strictement positif ;
    - `npx aiad-sdd mission stop-criteria <ID> --failures <n>` : échecs consécutifs avant arrêt (entier ≥ 1) ;

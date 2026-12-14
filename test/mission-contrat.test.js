@@ -49,9 +49,45 @@ test('ajouterLot : ajoute le lot avec ses dépendances, son état initial et une
   assert.match(journal(), /Contrat \(brouillon\) : lot L2 \(SPEC-040-1\) ajouté, après L1 — par agent/);
 });
 
+test('ajouterLot : le lot d\'exemple du gabarit se remplace en réutilisant son identifiant, une seule fois', () => {
+  const r = ajouterLot(dir, id, { id: 'L1', spec: 'SPEC-040-1', titre: 'socle', maintenant });
+  assert.equal(r.verdict, 'PASS', r.motifs.join(' '));
+  const m = lireMission(dir, id);
+  assert.deepEqual(m.lots, [{ id: 'L1', spec: 'SPEC-040-1', titre: 'socle', depend: [] }]);
+  assert.deepEqual(m.etats, { L1: 'a-faire' });
+  assert.match(journal(), /lot L1 \(SPEC-040-1\) ajouté à la place du lot d'exemple/);
+  // Un vrai lot, lui, ne se remplace pas.
+  const encore = ajouterLot(dir, id, { id: 'L1', spec: 'SPEC-040-2', maintenant });
+  assert.equal(encore.verdict, 'FAIL');
+  assert.match(encore.motifs[0], /identifiant déjà pris/);
+  assert.equal(lireMission(dir, id).lots[0].spec, 'SPEC-040-1');
+});
+
+test('ajouterLot : remplacer le lot d\'exemple garde sa place et les lots qui l\'attendent', () => {
+  assert.equal(ajouterLot(dir, id, { id: 'L2', spec: 'SPEC-040-2', apres: ['L1'], maintenant }).verdict, 'PASS');
+  assert.equal(ajouterLot(dir, id, { id: 'L1', spec: 'SPEC-040-1', maintenant }).verdict, 'PASS');
+  assert.deepEqual(lireMission(dir, id).lots.map((l) => [l.id, l.spec, l.depend]), [['L1', 'SPEC-040-1', []], ['L2', 'SPEC-040-2', ['L1']]]);
+});
+
+test('retirerLot : le dernier lot d\'un brouillon se retire, le contrat reste incomplet et non approuvable', () => {
+  const r = retirerLot(dir, id, 'L1', { maintenant });
+  assert.equal(r.verdict, 'PASS', r.motifs.join(' '));
+  assert.equal(r.valide, false);
+  assert.ok(r.restant.some((e) => /Aucun lot/.test(e)));
+  assert.deepEqual(lots(), []);
+  assert.equal(fixerBudget(dir, id, { tokens: 1000, maintenant }).verdict, 'PASS');
+  const refus = approuverMission(dir, id, { par: 'Bob', env: {}, maintenant });
+  assert.equal(refus.verdict, 'JNSP');
+  assert.equal(lireMission(dir, id).approbation, null);
+  assert.ok(refus.motifs.some((e) => /Aucun lot/.test(e)), refus.motifs.join(' '));
+  assert.equal(ajouterLot(dir, id, { id: 'L1', spec: 'SPEC-040-1', maintenant }).verdict, 'PASS');
+  assert.deepEqual(validerContrat(lireMission(dir, id)), []);
+});
+
 test('ajouterLot : refuse sans rien écrire un doublon, un id hors format, une dépendance inconnue ou une SPEC vide', () => {
+  assert.equal(ajouterLot(dir, id, { id: 'L8', spec: 'SPEC-040-1', maintenant }).verdict, 'PASS');
   const avant = readFileSync(join(dossierMission(dir, id), 'mission.json'), 'utf-8');
-  for (const lot of [{ id: 'L1', spec: 'SPEC-040-1' }, { id: 'a b', spec: 'SPEC-040-1' }, { id: 'L9', spec: 'SPEC-040-1', apres: ['L404'] }, { id: 'L9', spec: ' ' }, { id: 'L9', spec: 'SPEC-040-1', apres: ['L9'] }, { spec: 'SPEC-040-1' }]) {
+  for (const lot of [{ id: 'L8', spec: 'SPEC-040-2' }, { id: 'a b', spec: 'SPEC-040-1' }, { id: 'L9', spec: 'SPEC-040-1', apres: ['L404'] }, { id: 'L9', spec: ' ' }, { id: 'L9', spec: 'SPEC-040-1', apres: ['L9'] }, { spec: 'SPEC-040-1' }]) {
     const r = ajouterLot(dir, id, { ...lot, maintenant });
     assert.equal(r.verdict, 'FAIL', JSON.stringify(lot));
     assert.equal(r.code, 1);
