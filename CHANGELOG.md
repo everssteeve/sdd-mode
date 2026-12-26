@@ -7,6 +7,18 @@
 > Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 > Versionnage : [SemVer 2.0.0](https://semver.org/lang/fr/).
 
+## [Non publié]
+
+### Corrigé
+
+- **doctor**, **status** : le gabarit livré `spec-ears-template.md` n'est plus compté comme une SPEC ; un projet neuf affiche 0 SPEC.
+- **doctor** : quand il ne reste que des avertissements (fondamentaux encore au gabarit, par exemple), le verdict l'annonce au lieu de parler d'« anomalies ». Le code de sortie ne change pas.
+- **init** : l'aide de `--runtime` cite aussi `kiro`, `kilo` et `opencode`, déjà acceptés.
+
+### Limites
+
+- **emit-rules** : les fichiers pour OpenCode ont été chargés par OpenCode 1.19.6 et 2.5.1. Ceux pour Kilo Code n'ont pas encore été essayés en session réelle.
+
 ## [2.0.1] — 2026-12-14
 
 ### Corrigé

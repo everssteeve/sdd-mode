@@ -145,7 +145,7 @@ test('intégration doctor — sortie change avec --lang', async () => {
     try { await doctor(dir, {}); }
     finally { process.stdout.write = origWrite; }
     assert.match(buf, /EU\/FR leadership metrics/);
-    assert.match(buf, /Project is healthy|Anomalies detected/);
+    assert.match(buf, /Project is healthy|No errors|Anomalies detected/);
   } finally {
     setLang('fr');
     rmSync(dir, { recursive: true, force: true });

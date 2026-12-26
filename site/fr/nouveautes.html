@@ -195,7 +195,7 @@ npx aiad-sdd doctor</code></pre>
 
       <h3 id="v2-limites">Limites connues</h3>
       <ul>
-        <li>Aucun harness Kilo Code ou OpenCode réel n'a chargé les fichiers générés : les formats ont été relevés dans leur documentation le 12 décembre 2026, pas essayés en session.</li>
+        <li>Kilo Code n'a pas encore chargé les fichiers générés : son format a été relevé dans sa documentation le 12 décembre 2026, pas essayé en session. OpenCode l'a été, en versions 1.19.6 et 2.5.1.</li>
         <li>Les signatures du dossier de preuves sont des HMAC à secret partagé (<code>AIAD_AUDIT_SECRET</code>), pas des signatures à clé publique : qui détient le secret peut signer.</li>
         <li>La détection d'une session d'agent lit des variables d'environnement. Elle écarte l'erreur honnête, pas la fraude. Le contrôle opposable est <code>gate status --git</code>, rejoué en intégration continue.</li>
         <li>Une preuve atteste qu'une commande a rendu tel code à tel instant, pas que les tests sont bons.</li>

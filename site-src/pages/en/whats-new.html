@@ -53,7 +53,7 @@ npx aiad-sdd doctor</code></pre>
 
       <h3 id="v2-limites">Known limits</h3>
       <ul>
-        <li>No real Kilo Code or OpenCode harness has loaded the generated files: the formats were taken from their documentation on 12 December 2026, not tried in a session.</li>
+        <li>Kilo Code has not loaded the generated files yet: its format was taken from its documentation on 12 December 2026, not tried in a session. OpenCode has, in versions 1.19.6 and 2.5.1.</li>
         <li>Evidence file signatures are shared-secret HMACs (<code>AIAD_AUDIT_SECRET</code>), not public-key signatures: whoever holds the secret can sign.</li>
         <li>Detecting an agent session reads environment variables. It catches an honest mistake, not fraud. The enforceable check is <code>gate status --git</code>, replayed in continuous integration.</li>
         <li>Evidence shows that a command returned a given code at a given moment, not that the tests are good.</li>

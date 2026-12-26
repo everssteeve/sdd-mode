@@ -3,7 +3,7 @@
 title: aiad-sdd — Documentation utilisateur
 generated-by: aiad-sdd docs
 version: 2.0.1
-source-hash: 0b083574c736944c
+source-hash: 596692253cac1aba
 ---
 
 # aiad-sdd — Documentation utilisateur (v2.0.1)
@@ -123,7 +123,7 @@ aiad-sdd v2.0.1 — Spec Driven Development pour Claude Code
     -i, --interactive     TUI interactive en français (4 questions, zero-dep)
     --minimal             Profil AIAD-Lean : 4 commandes (intent/spec/gate/drift-check)
     --upgrade <module>    Ajoute un module (rituals|metrics|gouvernance|all)
-    --runtime <list>      Cible IA — claude-code|cursor|codex|copilot|gemini|all
+    --runtime <list>      Cible IA — claude-code|cursor|codex|copilot|gemini|kiro|kilo|opencode|all
                           (séparés par virgule, défaut : claude-code)
     --sans-gouvernance    Initialise sans les agents de gouvernance
     --with-git-hooks      Installe le hook pre-commit (Drift Lock)
@@ -406,4 +406,4 @@ Un assistant par responsabilité AIAD, lancé en session principale (`claude --a
 
 ---
 
-*Document régénéré automatiquement — source-hash `0b083574c736944c`, package v2.0.1.*
+*Document régénéré automatiquement — source-hash `596692253cac1aba`, package v2.0.1.*

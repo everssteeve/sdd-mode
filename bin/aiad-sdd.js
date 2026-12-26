@@ -443,7 +443,7 @@ const AIDE = `
     -i, --interactive     TUI interactive en français (4 questions, zero-dep)
     --minimal             Profil AIAD-Lean : 4 commandes (intent/spec/gate/drift-check)
     --upgrade <module>    Ajoute un module (rituals|metrics|gouvernance|all)
-    --runtime <list>      Cible IA — claude-code|cursor|codex|copilot|gemini|all
+    --runtime <list>      Cible IA — claude-code|cursor|codex|copilot|gemini|kiro|kilo|opencode|all
                           (séparés par virgule, défaut : claude-code)
     --sans-gouvernance    Initialise sans les agents de gouvernance
     --with-git-hooks      Installe le hook pre-commit (Drift Lock)

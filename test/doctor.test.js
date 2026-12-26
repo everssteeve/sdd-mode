@@ -5,6 +5,7 @@ import { strict as assert } from 'node:assert';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
+import { execFileSync } from 'node:child_process';
 import { init } from '../lib/init.js';
 import { diagnostiquer, doctor, lireSanteDepuisDashboard, lirePublicationContextDepuisDashboard } from '../lib/doctor.js';
 
@@ -59,6 +60,9 @@ test('doctor — init complet → tous les checks structurels OK', silencerStdou
     const prd = trouverCheck(r, 'fondamental:PRD.md');
     assert.equal(prd.severity, 'warn');
     assert.match(prd.message, /template/);
+
+    // Le gabarit EARS livré n'est pas une SPEC du projet.
+    assert.equal(trouverCheck(r, 'cycle:specs').message, '0 SPEC(s)');
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -406,3 +410,22 @@ test('doctor — verify.json et profil : contrôles informatifs, jamais bloquant
     rmSync(dir, { recursive: true, force: true });
   }
 }));
+
+test('doctor — projet neuf : le verdict parle de points à compléter, pas d\'anomalies', async () => {
+  const dir = tmp();
+  const orig = process.stdout.write;
+  let sortie = '';
+  process.stdout.write = (c) => { sortie += c; return true; };
+  try {
+    execFileSync('git', ['init', '-q', dir]);
+    await init(dir, {});
+    sortie = '';
+    const r = await doctor(dir);
+    assert.equal(r.ok, false, 'le code de sortie ne change pas : les gabarits restent à remplir');
+    assert.match(sortie, /Aucune erreur/);
+    assert.doesNotMatch(sortie, /Anomalies/);
+  } finally {
+    process.stdout.write = orig;
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

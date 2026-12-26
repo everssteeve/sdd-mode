@@ -39,7 +39,7 @@ Il s'agit d'un **wrapper léger** sur la CLI `aiad-sdd emit-rules`. Suis cette p
 ### 1. Comprendre la demande
 
 Inspecte `$ARGUMENTS` :
-- `--runtime <list>` (claude-code|cursor|codex|copilot|gemini|all, virgule, défaut `all`)
+- `--runtime <list>` (claude-code|cursor|codex|copilot|gemini|kiro|kilo|opencode|all, virgule, défaut `all`)
 - `--check` → mode CI : ne rien écrire, exit 1 si divergence
 - vide → `npx aiad-sdd emit-rules` (régénère tout)
 

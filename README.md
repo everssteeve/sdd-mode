@@ -268,7 +268,7 @@ La 2.0 rend plus difficile de déclarer « fait » sans preuve, et garde les dé
 | Prouver qu'une SPEC tient | `npx aiad-sdd verify <SPEC>`, `evidence pack`, `evidence check` | `/sdd verify` |
 | Conduire un Intent ambitieux par lots | `npx aiad-sdd mission new`, `approve`, `next`, `checkpoint`, `status` | `/sdd mission` |
 | Donner l'état de la démarche à un harness | `npx aiad-sdd mcp` | outils en lecture, aucune décision |
-| Kilo Code et OpenCode | `npx aiad-sdd emit-rules --runtime kilo,opencode` | agents et commandes générés (non essayés en session réelle) |
+| Kilo Code et OpenCode | `npx aiad-sdd emit-rules --runtime kilo,opencode` | agents et commandes générés (essayés sur OpenCode 1.19.6 et 2.5.1 ; Kilo Code non essayé) |
 
 Les contrôles de preuve se déclarent dans `.aiad/verify.json` ; la clé `profil: regule` de `.aiad/config.yml` impose la séparation auteur/approbateur. Une Gate, l'approbation d'une mission et un point humain sont des décisions humaines : l'agent prépare, puis s'arrête.
 

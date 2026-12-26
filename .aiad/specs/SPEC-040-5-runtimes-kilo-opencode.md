@@ -51,7 +51,7 @@ date: "2026-12-12"
 - [x] CA-006 — aucun agent ni commande ne contient `gate open` hors d'une phrase qui dit que l'humain la lance et que l'agent s'en abstient (tests).
 - [x] CA-007 — idempotence, `--check` vert puis rouge après modification manuelle, `--check` sans `--runtime` muet sur un runtime jamais généré (tests).
 - [x] CA-008 — configuration préexistante : autres clés conservées, fusion idempotente ; JSONC avec commentaires intact avec exemple écrit à côté ; format V2 non fusionné (tests).
-- [ ] CA-009 — les agents, commandes et la configuration sont chargés sans erreur par une vraie session Kilo Code et par une vraie session OpenCode. **Non vérifié** : aucun des deux harness n'a été lancé.
+- [ ] CA-009 — les agents, commandes et la configuration sont chargés sans erreur par une vraie session Kilo Code et par une vraie session OpenCode. **Partiel** : OpenCode chargé le 2026-12-14 (1.19.6) et le 2026-12-26 (2.5.1) : trois agents, serveur MCP et permissions vus, `gate open`, `--no-verify` et écriture dans `.aiad/gouvernance/` refusés. Kilo Code n'a pas été lancé.
 
 ## 4. Déploiement et retour arrière
 
@@ -60,9 +60,8 @@ Livré dans la 2.0 : `lib/emit-rules-timonier.js` (module neuf), un branchement 
 ## 5. Limites connues
 
 - **Formats vérifiés le 2026-12-12** par Context7 (`/websites/kilo_ai`, `/websites/opencode_ai`, `/anomalyco/opencode`) sur les pages kilo.ai/docs (custom-modes, custom-subagents, workflows, agent-permissions, custom-rules, agents-md, MCP, settings) et opencode.ai/docs (agents, commands, permissions, mcp-servers, instructions, migrate-v1, config). Les pages web elles-mêmes n'ont pas été lues directement.
-- **NON essayé dans une vraie session Kilo ni OpenCode.** Restent incertains : la sémantique exacte du motif `**` dans les règles `edit`, le nom des outils MCP tel que le voient les permissions, le comportement par défaut d'une action sans règle selon la version, l'acceptation par Kilo d'une configuration qui contient en plus l'en-tête `//` (JSONC documenté pour `kilo.jsonc` et `opencode.jsonc`).
+- **NON essayé dans une vraie session Kilo.** Essayé avec OpenCode 1.19.6 et 2.5.1 (voir CA-009). Restent incertains pour Kilo : la sémantique exacte du motif `**` dans les règles `edit`, le nom des outils MCP tel que le voient les permissions, le comportement par défaut d'une action sans règle selon la version, l'acceptation par Kilo d'une configuration qui contient en plus l'en-tête `//` (JSONC documenté pour `kilo.jsonc` et `opencode.jsonc`).
 - Écart au relevé du 2026-12-12 : la documentation OpenCode décrit maintenant un format « V2 » (permissions en tableau `{action, resource, effect}`, `mcp.servers`, `agents`). Le format « V1 » (`permission`, `mcp.<nom>`, agents en Markdown) y est dit toujours supporté et est celui de Kilo ; on émet le V1. Une configuration OpenCode déjà en V2 n'est pas fusionnée (exemple écrit à côté). Kilo ne lit plus les dossiers `.opencode/` mais lit encore `opencode.json(c)` : avec les deux runtimes, les clés AIAD identiques fusionnent sans conflit.
 - Écart au brief : OpenCode reçoit `opencode.jsonc` (et non `opencode.json`) quand aucune configuration n'existe, pour pouvoir porter l'en-tête « généré » en commentaire.
 - **Les permissions d'un harness ne sont pas un contrôle opposable.** Un script lancé depuis le shell les contourne, de même que `git commit -n` (court de `--no-verify`, non couvert par le motif) ou une commande écrite autrement. Le contrôle opposable reste celui rejoué en intégration continue (`gate` enregistrée par un humain, `verify`, Drift Lock).
 - Un `AGENTS.md` régénéré par `emit-rules` écrase une édition manuelle, comme pour les autres runtimes.
-- Les chaînes d'aide de `bin/aiad-sdd.js` (liste des runtimes de `--runtime`) ne citent pas encore `kilo` ni `opencode` : hors périmètre de cette SPEC, à mettre à jour avec le CLI.
