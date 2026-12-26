@@ -524,7 +524,7 @@ Avant toute mise en service d'un agent à autonomie financière/opérationnelle 
 
 ### Articulation avec l'Execution Gate AIAD
 
-Si une SPEC implique un agent à autonomie financière/opérationnelle, l'**Execution Gate** (`/sdd-gate`) doit valider les **plafonds d'autonomie** en plus du SQS ≥ 4/5. Aucune délégation d'effet irréversible sans plafond documenté et procédure de rollback. C'est l'expression réglementaire de la **Valeur 6 — Responsabilité Partagée** : une autonomie déléguée sans responsable humain assumé est un défaut de gouvernance, pas une fonctionnalité.
+Si une SPEC implique un agent à autonomie financière/opérationnelle, l'**Execution Gate** (`/sdd gate`) doit valider les **plafonds d'autonomie** en plus du SQS ≥ 4/5. Aucune délégation d'effet irréversible sans plafond documenté et procédure de rollback. C'est l'expression réglementaire de la **Valeur 6 — Responsabilité Partagée** : une autonomie déléguée sans responsable humain assumé est un défaut de gouvernance, pas une fonctionnalité.
 
 > Cas terrain et incidents documentés (superseal, dépassements de coûts, incident OpenAI / Hugging Face) : `https://github.com/everssteeve/sdd-mode/blob/main/docs/legitimation/conformite-cas-2026.md`.
 
@@ -910,19 +910,19 @@ Un système IA conforme à l'AI Act est, par construction, aligné avec les vale
 
 | Article AI Act | Obligation principale | Artefact AIAD adressant l'obligation | Rituel AIAD associé |
 |---------------|----------------------|--------------------------------------|---------------------|
-| **Art. 5** — Pratiques interdites | Ne jamais implémenter les usages interdits | AGENT-GUIDE Gouvernance (droit de veto) | `/aiad-gouvernance` — validation avant PR |
-| **Art. 9** — Gestion des risques | Système de gestion des risques tout au long du cycle de vie | Intent Statement (CONTRAINTES) + SPEC (critère de drift) | `/sdd-gate` — validation du contexte de risque avant exec |
-| **Art. 10** — Données d'entraînement | Qualité et gouvernance des données | ARCHITECTURE.md (section données) | `/sdd-validate` — validation qualité |
-| **Art. 11** — Documentation technique | Documentation complète avant mise en service | PRD.md + ARCHITECTURE.md + AGENT-GUIDE.md + SPECs | `/aiad-status` — état des artefacts |
-| **Art. 12** — Journalisation | Enregistrement automatique des événements (journaux) du système à haut risque, sur toute sa durée de vie | **Aucun artefact AIAD ne remplit cette obligation** : elle se réalise dans le produit. `.aiad/metrics/` trace le cycle de développement, pas le fonctionnement du système d'IA. La SPEC doit exiger la journalisation | `/sdd-validate` — vérifier que la journalisation exigée par la SPEC est implémentée et testée |
+| **Art. 5** — Pratiques interdites | Ne jamais implémenter les usages interdits | AGENT-GUIDE Gouvernance (droit de veto) | `/aiad gouvernance` — validation avant PR |
+| **Art. 9** — Gestion des risques | Système de gestion des risques tout au long du cycle de vie | Intent Statement (CONTRAINTES) + SPEC (critère de drift) | `/sdd gate` — validation du contexte de risque avant exec |
+| **Art. 10** — Données d'entraînement | Qualité et gouvernance des données | ARCHITECTURE.md (section données) | `/sdd validate` — validation qualité |
+| **Art. 11** — Documentation technique | Documentation complète avant mise en service | PRD.md + ARCHITECTURE.md + AGENT-GUIDE.md + SPECs | `/aiad status` — état des artefacts |
+| **Art. 12** — Journalisation | Enregistrement automatique des événements (journaux) du système à haut risque, sur toute sa durée de vie | **Aucun artefact AIAD ne remplit cette obligation** : elle se réalise dans le produit. `.aiad/metrics/` trace le cycle de développement, pas le fonctionnement du système d'IA. La SPEC doit exiger la journalisation | `/sdd validate` — vérifier que la journalisation exigée par la SPEC est implémentée et testée |
 | **Art. 13** — Transparence | Information claire sur les capacités et limites | AGENT-GUIDE (section limites) + SPECs | Atelier d'Intention mensuel |
-| **Art. 14** — Supervision humaine | Mécanisme d'override humain effectif | Human Authorship (Intent Statement) + Execution Gate | `/sdd-gate` — refus si Human Authorship absent |
-| **Art. 15** — Précision & robustesse | Monitoring et dégradation gracieuse | `/sdd-context` (CE Budget audit) + Lessons Learned | `/aiad-retro` — suivi des dégradations |
+| **Art. 14** — Supervision humaine | Mécanisme d'override humain effectif | Human Authorship (Intent Statement) + Execution Gate | `/sdd gate` — refus si Human Authorship absent |
+| **Art. 15** — Précision & robustesse | Monitoring et dégradation gracieuse | `/sdd context` (CE Budget audit) + Lessons Learned | `/aiad retro` — suivi des dégradations |
 | **Art. 17** — Système qualité | Processus qualité documenté | SDD Mode complet (cycle Intent → Drift Lock) | Toutes les boucles SDD |
 | **Art. 26.6** — Conservation des journaux | Durée adaptée à la destination, au moins six mois, sauf disposition contraire | **Aucun artefact AIAD ne remplit cette obligation** : c'est une exigence d'exploitation du déployeur (politique de conservation). Les métriques de livraison ne sont pas ces journaux | Décision de mise en production — vérifier que la politique de conservation existe |
-| **Art. 27** — FRIA | Évaluation d'impact droits fondamentaux | PRD.md (section risques) + AIAD-RGPD.md | `/aiad-gouvernance` |
-| **Art. 50** — Transparence (chatbots) | Divulgation IA obligatoire — en vigueur depuis le **2 août 2026** | Checklist T1-T14 (section dédiée ci-dessous) | `/sdd-validate` — test divulgation |
-| **Art. 72** — Post-Market Monitoring | Plan de suivi post-déploiement | `.aiad/metrics/deployments/` | `/aiad-dora` (MTTR + Change Failure Rate) |
+| **Art. 27** — FRIA | Évaluation d'impact droits fondamentaux | PRD.md (section risques) + AIAD-RGPD.md | `/aiad gouvernance` |
+| **Art. 50** — Transparence (chatbots) | Divulgation IA obligatoire — en vigueur depuis le **2 août 2026** | Checklist T1-T14 (section dédiée ci-dessous) | `/sdd validate` — test divulgation |
+| **Art. 72** — Post-Market Monitoring | Plan de suivi post-déploiement | `.aiad/metrics/deployments/` | `/aiad dora` (MTTR + Change Failure Rate) |
 
 ---
 
@@ -956,7 +956,7 @@ Un système IA conforme à l'AI Act est, par construction, aligné avec les vale
 
 ### Étape 4 — Gouvernance et documentation
 
-- [ ] `/aiad-gouvernance` exécuté avant la mise en production du composant IA
+- [ ] `/aiad gouvernance` exécuté avant la mise en production du composant IA
 - [ ] Validation humaine formelle de la conformité (non déléguée à l'agent)
 - [ ] Déclaration de conformité rédigée si haut risque (template Annexe IV disponible dans ce document)
 - [ ] Enregistrement base de données UE planifié si haut risque (Art. 49)

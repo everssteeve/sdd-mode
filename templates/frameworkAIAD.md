@@ -105,7 +105,7 @@ AIAD intègre les meilleures pratiques SDD (Kiro, GitHub Spec-Kit, SPDD) en leur
 
 **AIAD gère le "comment travailler en équipe humain-IA"** — il opère à un niveau supérieur : qui porte quelle responsabilité, comment valider que l'intention reste intacte, comment mesurer la valeur réelle livrée, et comment maintenir la gouvernance réglementaire. AIAD est un meta-framework : il peut intégrer ces outils comme implémentations de sa couche spec.
 
-**Relation avec SPDD :** Le REASONS Canvas de SPDD constitue une approche optionnelle et enrichissante pour la phase de rédaction de SPEC (`/sdd-spec`). SPDD = couche méthode de production de spec. AIAD = couche gouvernance du cycle complet.
+**Relation avec SPDD :** Le REASONS Canvas de SPDD constitue une approche optionnelle et enrichissante pour la phase de rédaction de SPEC (`/sdd spec`). SPDD = couche méthode de production de spec. AIAD = couche gouvernance du cycle complet.
 
 **Relation avec OpenAI Symphony :** Symphony et les Intent Statements AIAD convergent sur le concept d'artefact d'intention persistant pour ancrer les agents. La différence clé : Symphony est issue-tracker-first, sans critères qualité formels. AIAD enrichit ce concept avec le SQS, le Drift Lock et la gouvernance réglementaire. Les Intent Statements AIAD peuvent pointer vers des issues Jira/GitHub tout en existant comme artefacts indépendants avec leur propre cycle de vie.
 
@@ -477,7 +477,7 @@ Les indicateurs de succès : code généré correct du premier coup supérieur �
 
 **Le continuum d'autorité (v1.9).** Human Authorship ne se réduit pas à la rédaction de l'Intent Statement : chaque passage d'un niveau d'autorité au suivant est un **acte humain distinct**, qu'aucun autre acte ne remplace. Cette règle décline la Valeur 7 sans en modifier la portée.
 
-*Ce que « écriture » désigne ici* : le code et les artefacts de production. Aux niveaux consultation et clarification, l'agent peut rédiger des **brouillons d'artefacts de spécification** — c'est le rôle de `/sdd-spec` ; ils n'engagent rien tant qu'un humain ne les a pas validés à l'Execution Gate. L'Intent Statement, lui, reste rédigé par un humain (Valeur 7).
+*Ce que « écriture » désigne ici* : le code et les artefacts de production. Aux niveaux consultation et clarification, l'agent peut rédiger des **brouillons d'artefacts de spécification** — c'est le rôle de `/sdd spec` ; ils n'engagent rien tant qu'un humain ne les a pas validés à l'Execution Gate. L'Intent Statement, lui, reste rédigé par un humain (Valeur 7).
 
 | Niveau | Acte humain requis | Ce qu'il n'autorise pas |
 |--------|-------------------|-------------------------|

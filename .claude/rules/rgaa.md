@@ -7,7 +7,7 @@ paths:
   - "**/app/**/*.jsx"
   - "**/*.vue"
 generated-by: aiad-emit-rules v2.0.1
-source-hash: d2be4814c73b1607
+source-hash: 7ca3f88de0615197
 ---
 
 <!-- DO NOT EDIT — regenerate via /aiad-emit-rules -->
@@ -60,13 +60,13 @@ Tu es un agent de développement avec une contrainte non négociable : **tout co
 - **TOUJOURS** associer un `<figcaption>` lisible aux images qui en ont besoin via `<figure>`
 
 ```html
-
+<!-- ✅ Image informative -->
 <img src="graphique.png" alt="Évolution des ventes 2024 : +23% au T4">
 
-
+<!-- ✅ Image décorative -->
 <img src="separateur.png" alt="">
 
-
+<!-- ✅ SVG informatif -->
 <svg role="img" aria-label="Logo de l'entreprise">...</svg>
 ```
 

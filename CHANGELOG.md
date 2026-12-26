@@ -14,6 +14,7 @@
 - **doctor**, **status** : le gabarit livré `spec-ears-template.md` n'est plus compté comme une SPEC ; un projet neuf affiche 0 SPEC.
 - **doctor** : quand il ne reste que des avertissements (fondamentaux encore au gabarit, par exemple), le verdict l'annonce au lieu de parler d'« anomalies ». Le code de sortie ne change pas.
 - **init** : l'aide de `--runtime` cite aussi `kiro`, `kilo` et `opencode`, déjà acceptés.
+- **gouvernance** : les légendes « ✅ / 🚫 » des exemples de code des guides RGAA et RGPD, supprimées à la publication, sont rétablies ; les commandes à plat retirées en 2.0 (`/sdd-spec`…) sont remplacées dans le framework et le guide AI Act.
 
 ### Limites
 
