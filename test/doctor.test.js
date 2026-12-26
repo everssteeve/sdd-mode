@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { init } from '../lib/init.js';
+import { getLang, setLang } from '../lib/i18n.js';
 import { diagnostiquer, doctor, lireSanteDepuisDashboard, lirePublicationContextDepuisDashboard } from '../lib/doctor.js';
 
 // (#222) Mock console.log/error/warn au lieu de process.stdout.write —
@@ -414,9 +415,11 @@ test('doctor — verify.json et profil : contrôles informatifs, jamais bloquant
 test('doctor — projet neuf : le verdict parle de points à compléter, pas d\'anomalies', async () => {
   const dir = tmp();
   const orig = process.stdout.write;
+  const langue = getLang();
   let sortie = '';
   process.stdout.write = (c) => { sortie += c; return true; };
   try {
+    setLang('fr'); // sinon la langue vient de l'environnement
     execFileSync('git', ['init', '-q', dir]);
     await init(dir, {});
     sortie = '';
@@ -426,6 +429,7 @@ test('doctor — projet neuf : le verdict parle de points à compléter, pas d\'
     assert.doesNotMatch(sortie, /Anomalies/);
   } finally {
     process.stdout.write = orig;
+    setLang(langue);
     rmSync(dir, { recursive: true, force: true });
   }
 });
