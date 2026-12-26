@@ -7,7 +7,7 @@
 > Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 > Versionnage : [SemVer 2.0.0](https://semver.org/lang/fr/).
 
-## [Non publié]
+## [2.0.2] — 2026-12-26
 
 ### Corrigé
 

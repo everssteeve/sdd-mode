@@ -6,7 +6,7 @@ disallowedTools: Edit, Write, Bash, NotebookEdit
 model: inherit
 memory: project
 paths: ["**/components/**","**/pages/**","**/views/**","**/app/**/*.tsx","**/app/**/*.jsx","**/*.vue"]
-generated-by: aiad-emit-rules v2.0.1
+generated-by: aiad-emit-rules v2.0.2
 source-hash: 7ca3f88de0615197
 intent_id: INTENT-033
 ---

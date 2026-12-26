@@ -5,7 +5,7 @@ paths:
   - "**/users/**"
   - "**/account/**"
   - "**/gdpr/**"
-generated-by: aiad-emit-rules v2.0.1
+generated-by: aiad-emit-rules v2.0.2
 source-hash: 7ca3f88de0615197
 ---
 
